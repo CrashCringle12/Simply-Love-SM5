@@ -12,7 +12,8 @@ local PlayerDefaults = {
 				NoteSkin = nil,
 				NoteSkinVariant = nil,
 				Mini = "0%",
-				BackgroundFilter = "Darker",
+				BackgroundFilter = "Dark",
+				BackgroundColor = "Dark",
 				VisualDelay = "0ms",
 
 				HideTargets = false,
