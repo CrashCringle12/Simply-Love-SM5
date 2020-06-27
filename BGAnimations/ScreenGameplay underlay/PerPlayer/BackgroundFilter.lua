@@ -1,18 +1,37 @@
 local player = ...
 local pn = ToEnumShortString(player)
 local mods = SL[pn].ActiveModifiers
-
 -- if no BackgroundFilter is necessary, it's safe to bail now
 if mods.BackgroundFilter == "Off" then return end
 if IsRoutine() and player ~= GAMESTATE:GetMasterPlayerNumber() then return end
 
 local FilterAlpha = BackgroundFilterValues()
+
+local FilterColors = {
+	Rainbow     = color("#000000"),
+	Pink        = color("#c9855e"),
+	Peach       = color("#c9855e"),
+	Gold        = color("#e29c18"),    -- Gold
+	Original    = color("#000000"),    -- Dark
+	Blue        = color("#123456"),    -- Blue
+	Light       = color("#FFFFFF"),    -- Light
+	Green       = color("#5CE087"),    -- Green
+	Grey        = color("#AAAAAA"),    -- Grey
+	Red         = color("#ff6347"),    -- Red
+}
 return Def.Quad{
 	InitCommand=function(self)
-		self:xy(GetNotefieldX(player), _screen.cy )
-			:diffuse(Color.Black)
-			:diffusealpha( FilterAlpha[mods.BackgroundFilter]/100 or 0 )
-			:zoomto( GetNotefieldWidth(), _screen.h )
+		if mods.BackgroundColor == Rainbow or mods.BackgroundColor == "Rainbow" then
+			self:xy(GetNotefieldX(player), _screen.cy )
+				:rainbow()
+				:diffusealpha( FilterAlpha[mods.BackgroundFilter] or 0 )
+				:zoomto( GetNotefieldWidth(), _screen.h )
+		else
+			self:xy(GetNotefieldX(player), _screen.cy )
+				:diffuse(FilterColors[mods.BackgroundColor and mods.BackgroundColor or "Original"] or color("#000000"))
+				:diffusealpha( FilterAlpha[mods.BackgroundFilter]/100 or 0 )
+				:zoomto( GetNotefieldWidth(), _screen.h )
+		end
 	end,
 	OffCommand=function(self) self:queuecommand("ComboFlash") end,
 	ComboFlashCommand=function(self)
