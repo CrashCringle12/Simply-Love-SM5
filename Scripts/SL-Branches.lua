@@ -343,3 +343,30 @@ Branch.AfterProfileSaveSummary = function()
 		return Branch.AfterInit()
 	end
 end
+
+Branch.AfterScreenAds = function()
+	local randomNum = math.random(0, 28)
+	if (AprilFools() and randomNum % 3 == 0) then
+		return "ScreenSponsors2"
+	else
+		return SL.Global.ScreenAfter.PlayerOptions
+	end
+end
+
+Branch.MaybeStartAnAd = function()
+	local randomNum = math.random(0, 16)
+	if (AprilFools() and randomNum % 3 == 0) then
+		return "ScreenSponsors"
+	else
+		return Branch.AllowScreenSelectProfile()
+	end
+end
+
+-- Branch.AfterCoronaLines = function()
+-- 	local randomNum = math.random(0, 16)
+-- 	if (AprilFools() and randomNum % 3 == 0) then
+-- 		return "ScreenSponsors"
+-- 	else
+-- 		return Branch.AllowScreenSelectProfile()
+-- 	end
+-- end

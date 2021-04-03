@@ -232,6 +232,9 @@ SL = {
 			color("#ff3030")	-- red (slightly lightened)
 		},
 	},
+    AprilFools = {
+        Ads = LoadAllAds(),
+    },
 	Preferences = {
 		Casual = {
 			TimingWindowAdd=0.0015,

@@ -470,7 +470,9 @@ end
 HolidayCheer = function()
 	return (PREFSMAN:GetPreference("EasterEggs") and MonthOfYear()==11)
 end
-
+AprilFools = function()
+	return (PREFSMAN:GetPreference("EasterEggs") and MonthOfYear()==3) and (DayOfMonth()>=1 and DayOfMonth()<=5)
+end
 DarkUI = function()
 	-- During the process of switching games, THEME:GetCurThemeName() will temporarily return "_fallback"
 	-- which will cause the ThemePrefs system to throw errors when a "RainbowMode" key isn't found
@@ -1067,3 +1069,20 @@ TotalCourseLengthPlayed = function(player)
 		return -1
 	end
 end
+
+
+LoadAllAds = function()
+	-- Get all .mp4 files from the BGAnimations/ScreenAds overlay/Ads directory
+	local path = THEME:GetCurrentThemeDirectory().."BGAnimations/ScreenAds overlay/Ads/"
+	local files = FILEMAN:GetDirListing(path)
+	local ads = {}
+	for i,filename in ipairs(files) do
+		if filename:match(".mp4") then
+			local fileNameWithoutDirectory = filename:match("([^/]+)$")
+			table.insert(ads, fileNameWithoutDirectory)
+		end
+	end
+	return ads
+end
+
+
