@@ -28,6 +28,9 @@ return Def.ActorFrame{
 	InitCommand=function(self)
 		self:SetUpdateFunction(Update)
 	end,
+	ViewGalleryCommand=function(self)
+		transitioning_out = true
+	end,
 	ShowPressStartForOptionsCommand=function(self)
 		transitioning_out = true
 	end

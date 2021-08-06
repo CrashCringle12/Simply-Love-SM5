@@ -142,7 +142,8 @@ local GlobalDefaults = {
 				ScreenEvaluation        = ThemePrefs.Get("ScreenEvaluationMenuTimer"),
 				ScreenEvaluationNonstop = ThemePrefs.Get("ScreenEvaluationNonstopMenuTimer"),
 				ScreenEvaluationSummary = ThemePrefs.Get("ScreenEvaluationSummaryMenuTimer"),
-				ScreenNameEntry         = ThemePrefs.Get("ScreenNameEntryMenuTimer"),
+				ScreenNameEntry = ThemePrefs.Get("ScreenNameEntryMenuTimer"),
+				ScreenViewGallery = ThemePrefs.Get("ScreenViewGalleryMenuTimer"),
 			}
 			self.TimeAtSessionStart = nil
 			self.SampleMusicLoops = ThemePrefs.Get("SampleMusicLoops")
