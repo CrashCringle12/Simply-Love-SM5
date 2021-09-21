@@ -313,6 +313,14 @@ SL_CustomPrefs.Get = function()
 			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values  = { true, false }
 		},
+
+		-- - - - - - - - - - - - - - - - - - - -
+		-- here in the darkness
+		HereInTheDarkness = {
+			Default = 0,
+			Choices = range(0, 23, 1),
+			Values  = range(0, 23, 1),
+		},
 		-- - - - - - - - - - - - - - - - - - - -
 		-- nice meme
 		-- 0 is off, 1 is visuals only, 2 is visuals and sound.
