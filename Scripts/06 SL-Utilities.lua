@@ -186,3 +186,23 @@ function deduplicate(array)
 
 	return res
 end
+-- GetPlayerOrMachineProfile(pn)
+-- This returns a profile, preferably a player one.
+-- If there isn't one, we fall back on the machine profile.
+function GetPlayerOrMachineProfile(pn)
+	if PROFILEMAN:IsPersistentProfile(pn) then
+		-- player profile
+		return PROFILEMAN:GetProfile(pn)
+	else
+		-- machine profile
+		return PROFILEMAN:GetMachineProfile()
+	end
+end
+
+function roundToDecimal(num, numDecimalPlaces)
+	local mult = 10^(numDecimalPlaces or 0)
+	return math.floor(num * mult + 0.5) / mult
+end
+
+
+
