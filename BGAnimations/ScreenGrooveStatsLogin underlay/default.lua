@@ -130,9 +130,7 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
     LoadFont("Common Normal")..{
       Text=SL[pn].ApiKey and THEME:GetString("ScreenSelectProfile", "ProfileConnected") or "",
       InitCommand=function(self)
-        if ThemePrefs.RainbowMode then
-          self:diffuse(Color.Black)
-        end
+        self:diffuse(Color.White)
       end,
       HideQrMessageCommand=function(self, params)
         if params.pn == pn then
