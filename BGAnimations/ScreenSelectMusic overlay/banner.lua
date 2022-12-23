@@ -9,8 +9,8 @@ local t = Def.ActorFrame{
 			self:zoom(0.7655)
 			self:xy(_screen.cx - 170, 96)
 		else
-			self:zoom(0.75)
-			self:xy(_screen.cx - 166, 96)
+			self:zoom(0.72)
+			self:xy(_screen.cx - 160, 96)
 		end
 	end
 }
@@ -28,6 +28,7 @@ t[#t+1] = Def.Sprite{
 		-- if ShowBanners preference is false, always just show the fallback banner
 		-- don't bother assessing whether to draw or not draw
 		if PREFSMAN:GetPreference("ShowBanners") == false then return end
+
 
 		if SongOrCourse and SongOrCourse:HasBanner() then
 			self:visible(false)
@@ -66,7 +67,6 @@ t[#t+1] = Def.ActorFrame{
 		end
 	}
 }
-
 if not GAMESTATE:IsCourseMode() then
 	t[#t+1] = Def.Sprite {
 		OnCommand=function(self)

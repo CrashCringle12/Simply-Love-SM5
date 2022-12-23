@@ -7,6 +7,7 @@ local af = Def.ActorFrame{
 		SL.Global.GameplayReloadCheck = false
 		self:queuecommand("CheckAnySongsAvailable")
 		generateFavoritesForMusicWheel()
+
 		-- While other SM versions don't need this, Outfox resets the
 		-- the music rate to 1 between songs, but we want to be using
 		-- the preselected music rate.
@@ -42,7 +43,6 @@ local af = Def.ActorFrame{
 		generateFavoritesForMusicWheel()
 		ApplyMods(params.Player)
 	end,
-
 	PlayerJoinedMessageCommand=function(self, params)
 		if not PROFILEMAN:IsPersistentProfile(params.Player) then
 			LoadGuest(params.Player)
@@ -77,6 +77,7 @@ local af = Def.ActorFrame{
 	-- allow stepcharts from multiple styles (single, double, routine) to coexist
 	-- in the same music wheel
 	LoadActor("./AutoSetStyle.lua"),
+
 	-- ---------------------------------------------------
 	-- next, load visual elements; the order of these matters
 	-- i.e. content in PerPlayer/Over needs to draw on top of content from PerPlayer/Under
@@ -86,6 +87,8 @@ local af = Def.ActorFrame{
 
 	-- number of steps, jumps, holds, etc., and high scores associated with the current stepchart
 	LoadActor("./PaneDisplay.lua"),
+	-- The grid for the difficulty picker (normal) or CourseContentsList (CourseMode)
+	LoadActor("./StepsDisplayList/default.lua"),
 
 	-- elements we need two of (one for each player) that draw underneath the StepsDisplayList
 	-- this includes the stepartist boxes, the density graph, and the cursors.
