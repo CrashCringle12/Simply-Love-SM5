@@ -1,3 +1,5 @@
+-- SM5 Favorites manager by leadbman & modified for RIO by Rhythm Lunatic
+-- Modified and implemented by Crash Cringle
 -- Inhibit Regular Expression magic characters ^$()%.[]*+-?)
 local function strPlainText(strText)
     -- Prefix every non-alphanumeric character (%W) with a % escape character,
@@ -35,12 +37,14 @@ addOrRemoveFavorite = function(player)
             -- Song found
             if checksong then
                 favoritesString = string.gsub(favoritesString, strPlainText(arr[3] .. "/" .. arr[4]) .. "\n", "")
+
                 -- We need to now remove the song from the global list of favorites to remove
                 -- any indicators in the music wheel.
                 -- Add some error handling *just in case* the song doesn't technically exist for some reason
                 if SONGMAN:FindSong(songDir) then
                     local song = SONGMAN:FindSong(songDir)
                     local foundIndex = FindInTable(song, SL[ToEnumShortString(player)].Favorites)
+
                     table.remove(SL[ToEnumShortString(player)].Favorites, foundIndex)
                 end
                 SCREENMAN:SystemMessage( songTitle .. " removed from " .. profileName .. "'s Favorites.")
@@ -102,7 +106,7 @@ generateFavoritesForMusicWheel = function()
                     for line in favs:gmatch("[^\r\n]+") do
                         --- If the line starts with "---" it's a header, so don't add it to the list of songs
                         if line:find("^---") then
-                            -- You could modify the FavoriteSongs.txt file to create custom sections when using the Preferred Sort (Favorites)
+                            -- You could modify the favorites.txt file to create custom sections when using the Preferred Sort (Favorites)
                             -- Any line that begins with --- will be treated as the start of a new section
                             -- i.e. ---Cringle's Super Cool Stamina Playlist
 
@@ -151,6 +155,7 @@ generateFavoritesForMusicWheel = function()
             if strToWrite ~= "" then
                 local path = getFavoritesPath(pn)
                 local file = RageFileUtil.CreateRageFile()
+
                 if file:Open(path, 2) then
                     file:Write(strToWrite)
                     file:Close()
