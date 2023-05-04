@@ -104,6 +104,8 @@ local PlayerDefaults = {
 			-- Whether or not the player is playing on pad.
 			self.IsPadPlayer = false
 			self.Favorites = {}
+			-- Contains the player's achievements
+			self.achievementData = {}
 		end
 	}
 }
@@ -476,6 +478,30 @@ SL = {
 		-- be loaded before this file.
 		UnlocksCache = LoadUnlocksCache(),
 	},
+    -- Load Valid Achievements from file
+    Accolades = {
+        Achievements = LoadAllAchievements(),
+        Unlocks = {
+            MenuActive = false,
+            Nav = {},
+            Downloaded = {},
+            LastDownloadTime = {},
+        },
+        ITLMapping = {
+            Data = LoadITLMapping(),
+            LastUpdated = 0,
+        },
+        Notifications = {
+            P1 = {
+				currentlyNotifying = false,
+                achievements = {},
+            },
+            P2 = {
+				currentlyNotifying = false,
+                achievements = {},
+            }
+        }
+    },
 	-- Stores all active/failed downloads.
 	-- Each entry is keyed on a string UUID which maps to a table with the
 	-- following keys:

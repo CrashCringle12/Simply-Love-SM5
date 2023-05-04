@@ -1,0 +1,66 @@
+{
+    "success": true,
+    "message": "",
+    "data": [
+        {
+            "id": 1,
+            "title": "Achievement 1",
+            "info": {
+                "0": {
+                    "id": 100,
+                    "requirements": [],
+                    "titleUnlocked": "",
+                    "satisfied": false,
+                    "percentEarned": 0
+                }
+            },
+            "highestTier": -1,
+            "playstyle": 1
+        },
+        {
+            "id": 2,
+            "title": "Achievement 2",
+            "info": {
+                "0": {
+                    "id": 200,
+                    "requirements": [],
+                    "titleUnlocked": "",
+                    "satisfied": false,
+                    "percentEarned": 0
+                }
+            },
+            "highestTier": -1,
+            "playstyle": 1
+        },
+        {
+            "id": 3,
+            "title": "Achievement 3",
+            "info": {
+                "0": {
+                    "id": 300,
+                    "requirements": [],
+                    "titleUnlocked": "",
+                    "satisfied": false,
+                    "percentEarned": 0
+                }
+            },
+            "highestTier": -1,
+            "playstyle": 1
+        },
+        {
+            "id": 4,
+            "title": "Achievement 4",
+            "info": {
+                "0": {
+                    "id": 400,
+                    "requirements": [],
+                    "titleUnlocked": "",
+                    "satisfied": false,
+                    "percentEarned": 0
+                }
+            },
+            "highestTier": -1,
+            "playstyle": 1
+        }
+    ]
+}
