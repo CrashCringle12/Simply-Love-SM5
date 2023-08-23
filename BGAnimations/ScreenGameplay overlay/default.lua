@@ -17,7 +17,6 @@
 ------------------------------------------------------------
 
 local af = Def.ActorFrame{}
-
 af[#af+1] = LoadActor("./WhoIsCurrentlyWinning.lua")
 af[#af+1] = LoadActor("./FailOnHoldStart.lua")
 
@@ -45,5 +44,6 @@ for player in ivalues( GAMESTATE:GetHumanPlayers() ) do
 	--        the Lua input callback logic shouldn't be duplicated for each player
 	af[#af+1] = LoadActor("./PerColumnJudgmentTracking.lua", player)
 end
+
 
 return af

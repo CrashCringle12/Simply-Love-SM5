@@ -89,14 +89,12 @@ for t in ivalues(sequential_offsets) do
 
 		-- get the appropriate color from the global SL table
 		c = colors[TimingWindow]
-
 		if mods.ShowFaPlusWindow and mods.ShowFaPlusPane then
 			abs_offset = math.abs(Offset)
 			if abs_offset > fa_window1 and abs_offset <= fa_window2 then
 				c = SL.JudgmentColors["FA+"][2]
 			end
 		end
-
 		-- get the red, green, and blue values from that color
 		r = c[1]
 		g = c[2]
