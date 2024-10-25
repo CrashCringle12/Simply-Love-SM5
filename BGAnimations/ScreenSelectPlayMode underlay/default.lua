@@ -18,7 +18,7 @@ local Update = function(af, delta)
 
 		-- queue the appropriate command to the faux playfield, if needed
 		if ScreenName=="ScreenSelectPlayMode2" then
-			if choices[cursor.index+1] == "Marathon" then
+			if choices[cursor.index+1] == "Marathon" or choices[cursor.index+1] == "Oni" then
 				af:queuecommand("FirstLoopMarathon")
 			else
 				af:queuecommand("FirstLoopRegular")

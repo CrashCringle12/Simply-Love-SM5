@@ -191,6 +191,7 @@ end
 Branch.AfterHeartEntry = function()
 	local pm = ToEnumShortString(GAMESTATE:GetPlayMode())
 	if( pm == "Regular" ) then return "ScreenEvaluationStage" end
+	if (pm == "Oni") then return "ScreenEvaluationNonstop" end
 	if( pm == "Nonstop" ) then return "ScreenEvaluationNonstop" end
 end
 
