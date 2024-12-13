@@ -12,7 +12,8 @@
 local speedmod_def = {
 	X = { upper=20,   increment=0.05 },
 	C = { upper=2000, increment=5 },
-	M = { upper=2000, increment=5 }
+	M = { upper=2000, increment=5 },
+	R = { upper=3000, increment=10}
 }
 -- Style Type is updated as you change difficulties so maintain behavior of the style type we came in with.
 local styleType = GAMESTATE:GetCurrentStyle():GetStyleType()
@@ -135,7 +136,11 @@ local CalculateScrollSpeed = function(player)
 	elseif SpeedModType=="M" then
 		bpms[1] = bpms[1] * (SpeedMod/bpms[2])
 		bpms[2] = SpeedMod
+	elseif SpeedModType=="R" then
 
+		bpms[1] = 720000/((bpms[1] * (SpeedMod/bpms[2])) * (2-mini))
+		
+		bpms[2] = 720000/(SpeedMod * (2-mini))
 	elseif SpeedModType=="C" then
 		bpms[1] = SpeedMod
 		bpms[2] = SpeedMod
@@ -163,6 +168,9 @@ local ChangeSpeedMod = function(pn, direction)
 
 	-- increment/decrement and apply modulo to wrap around if we exceed the upper_bound or hit 0
 	speedmod = ((speedmod+(increment*direction))-increment) % upper_bound + increment
+	-- If the speed mod is R we have a lower bound of 100 and should wrap when we hit that.
+
+
 	-- round the newly changed SpeedMod to the nearest appropriate increment
 	speedmod = increment * math.floor(speedmod/increment + 0.5)
 
@@ -373,6 +381,8 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 
 			elseif  SL[pn].ActiveModifiers.SpeedModType == "M" then
 				text = "M" .. tostring(SL[pn].ActiveModifiers.SpeedMod)
+			elseif  SL[pn].ActiveModifiers.SpeedModType == "R" then
+				text = tostring(SL[pn].ActiveModifiers.SpeedMod) .. "R"
 			end
 
 			if styleType == "StyleType_TwoPlayersSharedSides" then
@@ -403,8 +413,10 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 			end
 			local topscreen = SCREENMAN:GetTopScreen()
 			local row_index = topscreen:GetCurrentRowIndex(player)
-
-			if row_index == FindOptionRowIndex(topscreen, "SpeedMod") then
+			if row_index == FindOptionRowIndex(topscreen, "Mini") then
+				ChangeSpeedMod( pn, 0 )
+				self:queuecommand("Set"..pn)
+			elseif row_index == FindOptionRowIndex(topscreen, "SpeedMod") then
 				ChangeSpeedMod( pn, -1 )
 				self:queuecommand("Set"..original_pn)
 			end
@@ -424,8 +436,10 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 			end
 			local topscreen = SCREENMAN:GetTopScreen()
 			local row_index = topscreen:GetCurrentRowIndex(player)
-
-			if row_index == FindOptionRowIndex(topscreen, "SpeedMod") then
+			if row_index == FindOptionRowIndex(topscreen, "Mini") then
+				ChangeSpeedMod( pn, 0 )
+				self:queuecommand("Set"..pn)
+			elseif row_index == FindOptionRowIndex(topscreen, "SpeedMod") then
 				ChangeSpeedMod( pn, 1 )
 				self:queuecommand("Set"..original_pn)
 			end
