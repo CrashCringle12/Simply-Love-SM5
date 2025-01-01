@@ -446,7 +446,14 @@ local t = Def.ActorFrame {
 			{
 				{"", "CategoryPlaylists"},
 				AddPlaylists,
-			}
+			},
+			{ 
+				{"", "CategoryViews"},
+				{
+					{ {"NeedMoreRam", "ViewDownloads"}, DownloadsExist },
+					{ {"GrooveStats", "Leaderboard"}, function() return GAMESTATE:GetCurrentSong() ~= nil end },	
+				}
+			},
 		}
 		self:visible(false)
 	end,
