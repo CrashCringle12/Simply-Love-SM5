@@ -55,7 +55,7 @@ OperatorMenuOptionRows.EditorNoteskin = function()
 		Name = "EditorNoteSkin",
 		LayoutType = "ShowOneInRow",
 		SelectType = "SelectOne",
-		OneChoiceForAllPlayers = true,
+		OneChoiceForAllPlayers = false,
 		ExportOnChange = false,
 		Choices = skins,
 		LoadSelections = function(self, list, pn)
@@ -430,6 +430,7 @@ OperatorMenuOptionRows.CustomSongsMaxSeconds = function()
 		end,
 	}
 end
+
 
 OperatorMenuOptionRows.CustomSongsMaxMegabytes = function()
 	-- first, define a reasonable range of integers from [3,9]

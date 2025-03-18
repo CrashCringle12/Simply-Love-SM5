@@ -54,14 +54,13 @@ SelectMusicOrCourse = function()
 		if SL.Global.GameMode == "Casual" then
 			return "ScreenSelectMusicCasual"
 		end
-
 		return "ScreenSelectMusic"
 	end
 end
 
 Branch.AllowScreenSelectProfile = function()
 	if ThemePrefs.Get("AllowScreenSelectProfile") then
-		return "ScreenSelectProfile"
+			return "ScreenSelectProfile"
 	else
 		return Branch.AfterSelectProfile()
 	end
@@ -96,7 +95,7 @@ Branch.AllowScreenSelectColor = function()
 end
 
 Branch.AfterScreenSelectColor = function()
-	
+
 	if THEME:GetMetric("Common", "AutoSetStyle") == true then
 		local styles = { "single", "versus" }
 		-- If for any reason all the screens prior are skipped we may
@@ -107,6 +106,7 @@ Branch.AfterScreenSelectColor = function()
 	end
 
 	-- ------------------------------------------------------------
+
 	local preferred_style = ThemePrefs.Get("PreferredStyle")
 
 	if preferred_style ~= "none"
@@ -215,7 +215,6 @@ Branch.AfterSelectMusic = function()
 		if style == "routine" then
 			return "ScreenGameplayShared"
 		end
-
 		-- while everything else (single, versus, double, etc.) uses ScreenGameplay
 		return Branch.GameplayScreen()
 	end
