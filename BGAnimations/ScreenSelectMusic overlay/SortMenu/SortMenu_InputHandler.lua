@@ -191,6 +191,17 @@ local input = function(event)
 				elseif focus.new_overlay == "SetSummary" then
 					SCREENMAN:GetTopScreen():SetNextScreenName("ScreenEvaluationSummarySet")
 					SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToNextScreen")
+				elseif focus.new_overlay == "Achievements" then
+					SL.Global.AchievementMenuActive = true
+					overlay:queuecommand("DirectInputToEngineForAchievements")
+				elseif focus.new_overlay == "Unlocks" then
+					SL.Accolades.Unlocks.MenuActive = true
+					overlay:queuecommand("DirectInputToEngineForUnlocks")
+				elseif focus.new_overlay == "Gallery" then
+					ThemePrefs.Set("SortPlayer", event.PlayerNumber)
+					overlay:playcommand("ViewGallery")
+					screen:SetNextScreenName("ScreenViewGallery")
+					screen:StartTransitioningScreen("SM_GoToNextScreen")
 				elseif sortmenu.custom_functions[focus.new_overlay] ~= nil then
 					sortmenu.custom_functions[focus.new_overlay](event)
 				end
