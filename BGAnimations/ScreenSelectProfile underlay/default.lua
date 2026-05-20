@@ -11,7 +11,7 @@ local mpn = GAMESTATE:GetMasterPlayerNumber()
 
 -- a table of profile data (highscore name, most recent song, mods, etc.)
 -- indexed by "ProfileIndex" (provided by engine)
-local profile_data = LoadActor("./PlayerProfileData.lua")
+local profile_data, guest_data = LoadActor("./PlayerProfileData.lua")
 
 local scrollers = {}
 scrollers[PLAYER_1] = setmetatable({disable_wrapping=true}, sick_wheel_mt)
@@ -22,6 +22,8 @@ local readyPlayers = {
 	["P1"] = false,
 	["P2"] = false,
 }
+local selectionFinished = false
+
 -- ----------------------------------------------------
 
 local HandleStateChange = function(self, Player)
@@ -43,12 +45,15 @@ local HandleStateChange = function(self, Player)
 
 		if MEMCARDMAN:GetCardState(Player) == 'MemoryCardState_none' then
 			-- using local profile
+			joinframe:visible(false)
+			scrollerframe:visible(true)
+			seltext:visible(true)
 			usbsprite:visible(false)
 		else
 			-- using memorycard profile
 			joinframe:visible(false)
 			scrollerframe:visible(false)
-			seltext:settext(MEMCARDMAN:GetName(Player))
+			seltext:visible(true):settext(MEMCARDMAN:GetName(Player))
 			usbsprite:visible(true)
 
 			SCREENMAN:GetTopScreen():SetProfileIndex(Player, 0)
@@ -81,7 +86,7 @@ local t = Def.ActorFrame {
 			self:queuecommand("CheckMenuTimer")
 		end
 	end,
-	InitInputCommand=function(self) SCREENMAN:GetTopScreen():AddInputCallback( LoadActor("./Input.lua", {af=self, Scrollers=scrollers, ProfileData=profile_data}) ) end,
+	InitInputCommand=function(self) SCREENMAN:GetTopScreen():AddInputCallback( LoadActor("./Input.lua", {af=self, Scrollers=scrollers, ProfileData=profile_data, GuestData=guest_data}) ) end,
 
 	CheckMenuTimerCommand=function(self)
 		-- if the MenuTimer has reached 0, it's time to queue the OffCommand and force a transition to the next screen
@@ -115,11 +120,10 @@ local t = Def.ActorFrame {
 	-- sleep for 0.5 seconds to give the PlayerFrames time to tween out
 	-- and queue a call to Finish() so that the engine can wrap things up
 	OffCommand=function(self)
-		-- Update the lobby state in case we're online. This won't do anything
-		-- if we're not connected to a lobby.
 		-- Replace the screen with ScreenSelectMusic so we don't send ScreenSelectProfile as the
 		-- current screen to the lobby.
 		MESSAGEMAN:Broadcast("UpdateOnlineState", {screenName="ScreenSelectMusic"})
+		selectionFinished = true
 		self:sleep(0.5):queuecommand("Finish")
 	end,
 	FinishCommand=function(self)
@@ -146,6 +150,13 @@ local t = Def.ActorFrame {
 
 				-- local profile
 				elseif index > 0 then
+					-- Ensure we've unlocked the profile that we just switched away from so that it shows up in the profile scroller again
+					local old_index = SCREENMAN:GetTopScreen():GetProfileIndex(player)
+					if old_index and old_index > 0 then
+						profile_data[old_index].inUse = false
+						unlockProfile(profile_data[old_index])
+					end
+					
 					SCREENMAN:GetTopScreen():SetProfileIndex(player, index)
 
 				-- 0 here is my own stupid hardcoded number, defined over in PlayerFrame.lua for use with the "[Guest]" choice
@@ -223,6 +234,7 @@ local t = Def.ActorFrame {
 	end,
 	UnselectedProfileMessageCommand=function(self, params)
 		readyPlayers[ToEnumShortString(params.PlayerNumber)] = false
+		selectionFinished = false
 		HandleStateChange(self, params.PlayerNumber)
 	end,
 
@@ -234,7 +246,7 @@ local t = Def.ActorFrame {
 			return
 		end
 
-		if not (PreferredStyle=="single" or PreferredStyle=="double") or #GAMESTATE:GetHumanPlayers() > 1 then
+		if not (PreferredStyle=="single" or PreferredStyle=="double")  or #GAMESTATE:GetHumanPlayers() > 1 then
 			HandleStateChange(self, PLAYER_1)
 			HandleStateChange(self, PLAYER_2)
 		else
@@ -262,9 +274,20 @@ local t = Def.ActorFrame {
 		IsAction=true,
 		InvalidChoiceMessageCommand=function(self)
 			self:play()
-			if PREFSMAN:GetPreference("EasterEggs") and invalid_count then
+			if invalid_count then
 				invalid_count = invalid_count + 1
-				if invalid_count >= 10 then MESSAGEMAN:Broadcast("What"); invalid_count = nil end
+				if invalid_count >= 10 then 
+					if PREFSMAN:GetPreference("EasterEggs") then
+						MESSAGEMAN:Broadcast("What"); 
+					end
+					local p1_index = scrollers[PLAYER_1]:get_info_at_focus_pos().index
+					local p2_index = scrollers[PLAYER_2]:get_info_at_focus_pos().index
+					unlockProfile(profile_data[p1_index])
+					unlockProfile(profile_data[p2_index])
+					if p1_index > 0 then profile_data[p1_index].inUse = false end
+					if p2_index > 0 then profile_data[p2_index].inUse = false end
+					invalid_count = nil 
+				end
 			end
 		end
 	},
@@ -291,12 +314,12 @@ if SL.Global.FastProfileSwitchInProgress then
 end
 
 -- load PlayerFrames for both
-if not (PreferredStyle=="single" or PreferredStyle=="double")  or #GAMESTATE:GetHumanPlayers() > 1 then
-	t[#t+1] = LoadActor("PlayerFrame.lua", {Player=PLAYER_1, Scroller=scrollers[PLAYER_1], ProfileData=profile_data, Avatars=avatars})
-	t[#t+1] = LoadActor("PlayerFrame.lua", {Player=PLAYER_2, Scroller=scrollers[PLAYER_2], ProfileData=profile_data, Avatars=avatars})
+if not (PreferredStyle=="single" or PreferredStyle=="double") or #GAMESTATE:GetHumanPlayers() > 1 then
+	t[#t+1] = LoadActor("PlayerFrame.lua", {Player=PLAYER_1, Scroller=scrollers[PLAYER_1], ProfileData=profile_data, Avatars=avatars, GuestData=guest_data})
+	t[#t+1] = LoadActor("PlayerFrame.lua", {Player=PLAYER_2, Scroller=scrollers[PLAYER_2], ProfileData=profile_data, Avatars=avatars, GuestData=guest_data})
 -- load only for the MasterPlayerNumber
 else
-	t[#t+1] = LoadActor("PlayerFrame.lua", {Player=GAMESTATE:GetMasterPlayerNumber(), Scroller=scrollers[GAMESTATE:GetMasterPlayerNumber()], ProfileData=profile_data, Avatars=avatars})
+	t[#t+1] = LoadActor("PlayerFrame.lua", {Player=GAMESTATE:GetMasterPlayerNumber(), Scroller=scrollers[GAMESTATE:GetMasterPlayerNumber()], ProfileData=profile_data, Avatars=avatars, GuestData=guest_data})
 end
 
 LoadActor("./JudgmentGraphicPreviews.lua", {af=t, profile_data=profile_data})

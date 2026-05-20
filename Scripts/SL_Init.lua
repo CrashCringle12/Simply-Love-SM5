@@ -532,7 +532,19 @@ function InitializeSimplyLove()
 	SL.P1:initialize()
 	SL.P2:initialize()
 	SL.Global:initialize()
-
+	-- Temporary fix so late joining players aren't getting the last person's profile.
+	-- This obsoletes the handling for defaulting to the DefaultLocalProfile in SelectProfile
+	-- However, the addition of the ProfileSortOrder_Recent will ensure the last used profile is
+	-- always at the top of the list anyways
+	-- If the SelectProfile screen is not being used, we should continue to use the default profiles
+	if ThemePrefs.Get("AllowScreenSelectProfile") then
+		PREFSMAN:SetPreference("DefaultLocalProfileIDP1", "")
+		PREFSMAN:SetPreference("DefaultLocalProfileIDP2", "")
+	end
+	-- Make sure we reset to no preferred style on init
+	ThemePrefs.Set("PreferredStyle", "none")
+	THEME:ReloadMetrics()
+	
 	-- loop through every profile directory and set any session.lock files to empty if they contain a guid that matches a profile on this machine. This is to prevent profiles from being locked indefinitely if the game crashes while a profile is in use.
 	for i=1, PROFILEMAN:GetNumLocalProfiles() do
 		-- GetLocalProfileFromIndex() expects indices to start at 0

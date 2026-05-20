@@ -1,7 +1,24 @@
 local args = ...
 local af = args.af
 local scrollers = args.Scrollers
-local profile_data = args.ProfileData
+local localprofile_data = args.ProfileData
+local guest_data = args.GuestData
+local function getAPIKey()
+	local path = "/"..THEME:GetCurrentThemeDirectory().."Other/apiKey.txt"
+	local file = RageFileUtil.CreateRageFile()
+	if file:Open(path, 1) then
+		local apiKey = file:Read()
+		file:Close()
+		file:destroy()
+		-- trim whitespace
+		apiKey = apiKey:gsub("^%s*(.-)%s*$", "%1")
+		return apiKey
+	else
+		return ""
+	end
+
+end
+local apiKey = getAPIKey()
 
 -- a simple boolean flag we'll use to ignore input once profiles have been
 -- selected and the screen's OffCommand has been queued.
@@ -33,21 +50,100 @@ end
 -- (to achieve the desired transform behavior since I am not mathematically
 -- perspicacious enough to have done so otherwise).
 -- we'll use index_padding to get the correct info out of profile_data.
-local index_padding = 0
-for profile in ivalues(profile_data) do
+local index_padding = 1
+
+local profile_data = {guest_data}
+for profile in ivalues(localprofile_data) do
+	table.insert(profile_data, profile)
 	if profile.index == nil or profile.index <= 0 then
 		index_padding = index_padding + 1
 	end
 end
 
 local PreferredStyle = ThemePrefs.Get("PreferredStyle")
-
+local mpn = GAMESTATE:GetMasterPlayerNumber()
+local activeGenerations = 0
 local Handle = {}
+
+local function playProfileNameTTS(playerNumber)
+	if apiKey == "" then return end
+
+	local raw_name = profile_data[scrollers[playerNumber]:get_info_at_focus_pos().index+1].displayname
+	-- We need to clean this name up before sending it to TTS
+	-- Strip any trailing numbers if they're more than 3 digits
+	-- If there is a hyphen, space or underscore in the name (after the 3rd character), remove everything after it
+	-- If what we have left is less than 3 characters, use the whole name
+	-- Code:
+	local name = raw_name:gsub("(%d%d%d+)$", "") --:gsub("[- _].*$", "")
+	-- -- Remove any special characters at the end or beginning of the name
+	-- name = name:gsub("^[^%w]+", ""):gsub("[^%w]+$", "")
+	-- if #name < 3 then
+	-- 	name = raw_name
+	-- end
+	-- make the name all uppercase
+	-- name = name:upper()
+
+	if #name > 20 then
+		name = "YOU!!"
+	end
+	local voice = "echo"
+	-- Check if the name file already exists:
+	local path = "/"..THEME:GetCurrentThemeDirectory().."Sounds/Generated/"..voice.."/"..name .. ".mp3"
+	if not FILEMAN:DoesFileExist(path) and scrollers[playerNumber]:get_info_at_focus_pos().index > 0 then
+		--SM("File does not exist, generating")
+		-- If the file doesn't exist, generate it
+		if activeGenerations <= 2 then
+			activeGenerations = activeGenerations + 1
+			local uuid = CRYPTMAN:GenerateRandomUUID()
+			NETWORK:HttpRequest{
+			url = "https://api.openai.com/v1/audio/speech",
+			method = "POST",
+			downloadFile=name .. ".mp3",
+			headers = {
+				["Authorization"] = "Bearer "..apiKey,
+				["Content-Type"] = "application/json",
+			},
+			body = '{"model": "tts-1", "input": "...'..name..'!!!!!!!", "voice": "'..voice..'"}',
+			connectTimeout = 60,
+			transferTimeout = 1800,
+			onProgress = function(currentBytes, totalBytes)
+				--SM("Downloaded " .. currentBytes .. " of " .. totalBytes .. " bytes")
+			end,
+			onResponse = function(response)
+				--SM(response, 10)
+
+				if response.error ~= nil then
+					--SM("Error: " .. response.error)
+					return
+				end
+				if response.statusCode == 200 then
+					if response.headers["Content-Type"] == "audio/mpeg" then
+						--SM("Downloaded " .. response.body:len() .. " bytes")
+						FILEMAN:Copy("/Downloads/"..name .. ".mp3", path)
+						SOUND:PlayOnce(path)
+						activeGenerations = activeGenerations - 1
+					else
+						SM("Attempted to download from which is not audio!")
+					end
+				else
+				end
+			end,
+			}
+		end
+	else
+		SOUND:PlayOnce(path)
+	end
+end
+
+
 
 Handle.Start = function(event)
 	-- Nothing to do if the player has already selected a profile
-	if GAMESTATE:IsHumanPlayer(event.PlayerNumber) and readyPlayers[ToEnumShortString(event.PlayerNumber)] then return end
-
+	if GAMESTATE:IsHumanPlayer(event.PlayerNumber) and readyPlayers[ToEnumShortString(event.PlayerNumber)] then 
+		MESSAGEMAN:Broadcast("InvalidChoice", {PlayerNumber=event.PlayerNumber})
+		return 
+	end
+	
 	local topscreen = SCREENMAN:GetTopScreen()
 
 	-- if the input event came from a side that is not currently registered as a human player, we'll either
@@ -89,6 +185,7 @@ Handle.Start = function(event)
 	else
 
 		local other_player = event.PlayerNumber == PLAYER_1 and PLAYER_2 or PLAYER_1
+		playProfileNameTTS(event.PlayerNumber)
 
 		-- we only bother checking scrollers to see if both players are
 		-- trying to choose the same profile if there are scrollers because
@@ -107,9 +204,23 @@ Handle.Start = function(event)
 			MESSAGEMAN:Broadcast("InvalidChoice", {PlayerNumber=event.PlayerNumber})
 			return
 		end
+		-- If the profile is locked, reject the choice and play the "Common invalid" sound
+		-- otherswise, lock the profile to prevent other machines from using it.
+		if scrollers[event.PlayerNumber]:get_info_at_focus_pos().index > 0 then
+			local profile = profile_data[scrollers[event.PlayerNumber]:get_info_at_focus_pos().index+index_padding]
+			if isProfileLocked(profile) then
+				MESSAGEMAN:Broadcast("InvalidChoice", {PlayerNumber=event.PlayerNumber})
+				SM("Profile is in use on another machine!")
+				return
+			else
+				lockProfile(profile)
+			end
+		end
+
+		MESSAGEMAN:Broadcast("Cursor", {PlayerNumber=event.PlayerNumber})
 		readyPlayers[ToEnumShortString(event.PlayerNumber)] = true
 		MESSAGEMAN:Broadcast("SelectedProfile", {PlayerNumber=event.PlayerNumber})
-
+		
 		if readyPlayers["P1"] and readyPlayers["P2"] then
 			-- Set finished to true so that we don't process any more input
 			finished = true	
@@ -118,6 +229,8 @@ Handle.Start = function(event)
 			MESSAGEMAN:Broadcast("StartButton")
 			-- and queue the OffCommand for the entire screen
 			topscreen:queuecommand("Off"):sleep(0.4)
+		else
+			MESSAGEMAN:Broadcast("InvalidChoice", {PlayerNumber=event.PlayerNumber})
 		end
 	end
 end
@@ -140,6 +253,7 @@ Handle.MenuLeft = function(event)
 			local frame = af:GetChild(ToEnumShortString(event.PlayerNumber) .. 'Frame')
 			frame:GetChild("SelectedProfileText"):settext(data and data.displayname or "")
 			frame:playcommand("Set", data)
+			MESSAGEMAN:Broadcast("DirectionButton")
 		end
 	end
 end
@@ -189,7 +303,8 @@ Handle.Back = function(event)
 			readyPlayers[ToEnumShortString(event.PlayerNumber)] = false
 			MESSAGEMAN:Broadcast("BackButton", {PlayerNumber=event.PlayerNumber})
 			MESSAGEMAN:Broadcast("UnselectedProfile", {PlayerNumber=event.PlayerNumber})
-			return
+			-- Now we need to unlock this profile so it's available for other machines to use
+			unlockProfile(profile_data[scrollers[event.PlayerNumber]:get_info_at_focus_pos().index+index_padding])
 		end
 		
 		-- Otherwise they are unjoining.
