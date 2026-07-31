@@ -2,9 +2,10 @@ local player = ...
 local pn = ToEnumShortString(player)
 
 local mods = SL[pn].ActiveModifiers
-if SL.Global.GameMode == "Casual" then return end
-if not mods.ColumnCues then return end
 
+if SL.Global.GameMode ~= "Casual" then
+	if not mods.ColumnCues then return end
+end
 local columnMapping = GetColumnMapping(player)
 
 -- Disable column cues if we couldn't compute valid columnMapping
