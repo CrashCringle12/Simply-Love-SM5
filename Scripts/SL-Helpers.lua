@@ -1086,3 +1086,8 @@ LoadAllAds = function()
 end
 
 
+if not IsCouples then
+	IsCouples = function()
+		return GAMESTATE:GetCurrentStyle():GetStyleType() == "StyleType_TwoPlayersTwoSides"
+	end
+end
