@@ -84,18 +84,14 @@ local af = Def.ActorFrame{
     Text=THEME:GetString("ScreenSelectProfile", "LoginInstructions"),
     InitCommand=function(self)
       self:y(-150)
-      if ThemePrefs.Get("RainbowMode") then
-        self:diffuse(Color.Black)
-      end
+      self:diffuse(GetTextColorOverBackground())
     end,
   },
   LoadFont("Common Normal")..{
     Text=THEME:GetString("ScreenSelectProfile", "VisitWebsite"),
     InitCommand=function(self)
       self:y(-120)
-      if ThemePrefs.Get("RainbowMode") then
-        self:diffuse(Color.Black)
-      end
+      self:diffuse(GetTextColorOverBackground())
     end,
   },
 
