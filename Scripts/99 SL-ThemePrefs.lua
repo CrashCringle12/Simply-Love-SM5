@@ -127,9 +127,17 @@ SL_CustomPrefs.Get = function()
 			},
 			Values = { "none", "auto", "single", "versus", "double" }
 		},
+		RandomVisualStyle = {
+			Default = false,
+			Choices = {
+				THEME:GetString("ThemePrefs", "On"),
+				THEME:GetString("ThemePrefs", "Off")
+			},
+			Values 	= { true , false }
+		},
 		VisualStyle =
 		{
-			Default = "Technique",
+			Default = "PSU",
 			Choices = visualStyleChoices,
 			Values  = visualStyleValues
 		},
