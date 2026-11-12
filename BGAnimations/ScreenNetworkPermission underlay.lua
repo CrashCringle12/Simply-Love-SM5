@@ -1,5 +1,5 @@
-local paneWidth = math.min(640, _screen.w-40)
-local paneHeight = 400
+local paneWidth = math.min(450, _screen.w-40)
+local paneHeight = 350
 local borderWidth = 2
 local screen = "ScreenNetworkPermission"
 local spacingX = THEME:GetMetric(screen, "KeySpacingX")
@@ -12,29 +12,21 @@ local af = Def.ActorFrame{
 	},
 	Def.Quad{
 		InitCommand=function(self)
-			self:Center():zoomto(paneWidth+borderWidth, paneHeight+borderWidth):diffuse(Color.White)
+			self:xy(_screen.cx, _screen.cy-25):zoomto(paneWidth+borderWidth, paneHeight+borderWidth):diffuse(Color.White)
 		end,
-		PinEntryCommand=function(self) self:y(_screen.cy-25):zoomto(452, 352) end,
-		ManageCommand=function(self) self:y(_screen.cy):zoomto(paneWidth+borderWidth, paneHeight+borderWidth) end
 	},
 	Def.Quad{
-		InitCommand=function(self) self:Center():zoomto(paneWidth, paneHeight):diffuse(Color.Black) end,
-		PinEntryCommand=function(self) self:y(_screen.cy-25):zoomto(450, 350) end,
-		ManageCommand=function(self) self:y(_screen.cy):zoomto(paneWidth, paneHeight) end
+		InitCommand=function(self) self:xy(_screen.cx, _screen.cy-25):zoomto(paneWidth, paneHeight):diffuse(Color.Black) end,
 	},
 	Def.Quad{
 		InitCommand=function(self)
 			self:xy(_screen.cx, _screen.cy-154):zoomto(paneWidth-28, borderWidth):diffuse(GetCurrentColor())
 		end,
-		PinEntryCommand=function(self) self:zoomto(422, borderWidth) end,
-		ManageCommand=function(self) self:zoomto(paneWidth-28, borderWidth) end
 	}
 }
 
 -- Only presentation changes here; the engine keeps the PIN and handles input.
 local keypad = Def.ActorFrame{
-	PinEntryCommand=function(self) self:visible(true) end,
-	ManageCommand=function(self) self:visible(false) end,
 	Def.Quad{
 		InitCommand=function(self) self:xy(_screen.cx, _screen.cy-75):zoomto(232, 42):diffuse(Color.White) end
 	},
