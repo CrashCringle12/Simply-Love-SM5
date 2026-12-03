@@ -1,0 +1,375 @@
+CABBY FEATURE BRANCH INVENTORY
+Prepared locally on 2026-12-02. No pushes were performed.
+
+Repository: C:/Users/lamar/AppData/Roaming/ITGmania/Themes/Simply-Love-SM5
+Source origin/psu-cabby: 0e647fa3add183e4b603a55e31e1064904b2bd0d
+Theme base upstream/itgmania-beta: 19fe945e59f255945ef8c7bae3e3e445ab1d7a06
+Engine base upstream/beta: 2b3bf05e07dcd434b2b7c1d63d5ac4222bb6f146
+Original Cabby history: 702 commits outside current theme beta, including merges/repeated upstream work.
+New integration: 74 linear feature commits plus documentation, directly on current theme beta.
+
+RESULT AND PRESERVATION
+Local psu-cabby and codex/psu-cabby-condensed point at the condensed integration.
+codex/backup/psu-cabby-before-split preserves the original local branch tip.
+codex/backup/origin-psu-cabby-before-split preserves the source remote-tracking tip.
+codex/psu-cabby-rebuild retains the intermediate beta/style integration and conflict resolutions.
+The original working checkout remains on lastSecondHint; the engine checkout remains on dancingBot.
+The new psu-cabby checkout is C:/Games/ITGmania/.tools/psu-cabby-rebuild.
+Untracked files in the original checkouts were neither imported nor removed.
+
+FEATURE BRANCHES
+Each branch contains as many focused commits as the feature needs; small changes remain a single commit.
+Some parents contain prerequisite features. Multiple prerequisites are combined in content-preserving dependency merge commits.
+Use git log --oneline PARENT..BRANCH and git diff PARENT BRANCH to review just that feature. A diff from beta also includes its prerequisites.
+The full psu-cabby branch uses a linear copy of these feature commits for straightforward rebasing.
+
+codex/cabby/achievements-unlocks  [b9b82bd9e1e4]
+  Achievement packs, notifications, persistent achievement data, ITL mapping/API refresh, profile achievements/unlocks screens, and unlock modules.
+  Theme prerequisites: profile-locking, profile-utilities, visualstyles3, sort-menu-views.
+  Feature commits: 4
+    8754422e5ca3 2023-05-04T14:36:58-04:00 Add achievement packs and profile achievement data [source c619e0b401aa]
+    46b4b7c9b8eb 2024-04-01T14:01:56-04:00 Show achievement notifications during gameplay and evaluation [source cbea3776d9c4]
+    98754f12ec70 2026-04-09T22:56:01-04:00 Add unlock support [source 66fddd1240ef]
+    b9b82bd9e1e4 2025-03-18T22:27:43-04:00 Move Achievements to its own dedicated Screen [source f7ead069a64c]
+
+codex/cabby/animated-avatars  [26941778f481]
+  Allow movie/MP4 profile avatars in addition to bitmap images.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    26941778f481 2021-04-02T21:18:45-04:00 Allow mp4 files to be used as profile avatars [source 64d7a8dbd61b]
+
+codex/cabby/april-fools  [8c0eec218db5]
+  April 1-5 sponsor/ad interstitials and screen branching. Media in the ignored Ads directory remains external.
+  Theme prerequisites: profile-utilities.
+  Feature commits: 2
+    3a99bce7189e 2021-04-01T10:27:23-04:00 Add sponsor screens and April Fools ad overlays [source fa33cd18613f]
+    8c0eec218db5 2021-04-02T21:01:22-04:00 Add handling for April Fools ads between screens [source 386ebea9d024]
+
+codex/cabby/attract-content  [731003b877e8]
+  Standalone everyone.dance actor content.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    731003b877e8 2021-08-05T09:32:40-04:00 Add everyone.dance actor [source 876debcc1a62]
+
+codex/cabby/background-colors  [173cc41c54d1]
+  Player-selectable background-filter colors, opacity/default changes, and statistics-panel alpha changes.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    8bf6a7b4b43b 2020-06-26T21:35:52-04:00 Add BackgroundColor to saved player options [source 07e4da9a2ce3]
+    173cc41c54d1 2020-06-26T21:35:52-04:00 Use the selected background color during gameplay [source 07e4da9a2ce3]
+
+codex/cabby/bookkeeping  [67efbe76f1cc]
+  Custom bookkeeping presentation and service-menu placement.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    67efbe76f1cc 2023-02-17T16:20:10-05:00 Add bookkeeping to the OperatorMenu [source be87e8ab28ca]
+
+codex/cabby/cabinet-settings  [244988eacb94]
+  Cabinet defaults, text changes, compatibility-check bypasses, editor noteskin setting, and remaining small legacy adjustments.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 3
+    cbcd8600a615 2020-03-29T23:58:42-04:00 Update cabinet strings and theme settings [source ae5b4a87a498]
+    ddf07aa110f5 2023-08-23T16:43:39-04:00 Clean up remaining gameplay and evaluation changes [source edf5d5d95b6a]
+    244988eacb94 2025-03-18T15:28:56-04:00 Restore cabinet defaults and editor settings [source ae018004635a]
+
+codex/cabby/casual-overhaul  [afe5e72db5fe]
+  Casual song wheel and player panes, sorting/jump controls, gameplay demo, shared options, casual groups, wider timing windows, and casual column cues.
+  Theme prerequisites: visualstyles3.
+  Feature commits: 4
+    5e15d5a92b94 2026-07-24T12:33:37-04:00 Rework the casual music wheel [source c4e5e043ac1b]
+    b1a0dbc69286 2026-07-24T20:23:19-04:00 Add player panes and gameplay demo to casual mode [source 71e854f9a262]
+    a1ea130f1fe1 2026-07-31T17:29:52-04:00 Add more controls to casual mode [source 9aed3484721c]
+    afe5e72db5fe 2026-07-31T17:25:24-04:00 Update casual groups, timing windows, and column cues [source 07decc3ba170]
+
+codex/cabby/chart-radar  [e9b8da21146d]
+  GrooveRadar artwork and layout metrics used by the enhanced score pane.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    e9b8da21146d 2024-12-31T15:27:52-05:00 Add GrooveRadar graphics and layout [source f04b244ca6e7]
+
+codex/cabby/couples-menu  [285e0588c0c1]
+  Expose couple/routine/all styles in the change-style menu and the IsCouples compatibility helper.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    285e0588c0c1 2026-10-15T07:42:54-04:00 Show couples in the change style menu (no longer exclusive to all styles) [source 2970738719b2]
+
+codex/cabby/credits-menu  [6f8ca29353bd]
+  Custom acknowledgments/credits menu, screens, media, and music.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    c4913a0cf84e 2021-08-08T14:45:56-04:00 Add custom acknowledgments screens and media [source 531d4028316f]
+    6f8ca29353bd 2018-04-30T23:44:06-04:00 Add AcknowledgmentsMenu to the OperatorMenu [source 1d7926c514cb]
+
+codex/cabby/discord-presence  [9d0d4e35d806]
+  Historical Discord presence module; all its Lua is commented out at the source tip. INACTIVE, preserved rather than enabled.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    9d0d4e35d806 2022-09-13T00:24:43-04:00 Keep the old Discord presence module commented out for now [source 2703c15ede40]
+
+codex/cabby/extra-styles  [bb2689657470]
+  PSU, Lucky, GotEm, Ice_Cream, Spades, Boba, ITL, Rights, Lefts, DBZ as a folder module; style discovery bridge, PSU default, and retained legacy copies of assets.
+  Theme prerequisites: visualstyles3, modules.
+  Feature commits: 2
+    a6e8686a3360 2026-11-09T14:32:08-05:00 Add extra VisualStyles as a module [source 08c2e7aa3846]
+    bb2689657470 2026-11-09T14:32:08-05:00 Load module VisualStyles before initializing ThemePrefs [source 08c2e7aa3846]
+
+codex/cabby/favorites  [0e2b76adf946]
+  Favorite update notifications, wheel/favorite graphics adjustments, and bundled favorite lists.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    b2111def4be1 2020-11-03T18:23:41-05:00 Add cabinet favorite song lists [source 56f5aa3bfe9f]
+    0e2b76adf946 2023-03-31T18:47:07-04:00 Update favorites in the music wheel when they change [source 08b7b3868b42]
+
+codex/cabby/gauntlet-mode  [64edbc9b0811]
+  Gauntlet/Oni menu placeholder, battery-life actor, and mode text/branching. WIP: the Oni choice intentionally stays on the menu.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    723a8a014fd1 2024-04-01T08:49:39-04:00 Add battery life display for Gauntlet mode [source 784197dc4187]
+    64edbc9b0811 2024-10-24T21:38:49-04:00 Add Gauntlet to the play mode menu (still WIP) [source 2ffb9471f950]
+
+codex/cabby/groovestats-fix  [1531c7254192]
+  GrooveStats login text color and loading-spinner sizing on narrow screens.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    1531c7254192 2022-12-22T19:30:40-05:00 Fix GrooveStats login text and loading spinner size in 4:3 [source 305fd7c38186]
+
+codex/cabby/here-in-the-darkness  [481ce0a5918a]
+  Here in the Darkness story, selection screen, media, and theme preference.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    97728e0bc05b 2021-08-08T14:45:56-04:00 Add Here In The Darkness screens and media [source 531d4028316f]
+    481ce0a5918a 2021-09-21T14:40:06-04:00 Add HereInTheDarkness preference and screen metrics [source 38c1c9caa68f]
+
+codex/cabby/itl-ranking  [c75a656c421f]
+  Module that generates an ITL ranking-point-sorted playlist using locally cached ITL data.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    c75a656c421f 2026-03-31T20:32:02-04:00 Re-add ITL Ranking Sort [source eb391cc0e6ec]
+
+codex/cabby/judgments-fonts  [282cd7a44b40]
+  Additional fonts, judgment graphics, and hold judgment assets.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    22a4c380e139 2019-08-30T17:51:42-04:00 Add more judgment and hold judgment graphics [source 106d70ded835]
+    282cd7a44b40 2024-03-23T20:41:19-04:00 Add a bunch of fonts [source c9e147b7b348]
+
+codex/cabby/legacy-artifacts  [195caa181028]
+  Preserved development artifacts, old documentation/screenshots/data, stray files, and unused nested evaluation assets; not an independent user-facing feature.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    b40de453aca7 2019-07-09T15:47:29-04:00 Keep remaining local development files [source d0ad7c3a12c8]
+    195caa181028 2022-05-09T10:28:21-04:00 Keep cabinet documentation and reference data [source 43f6f79c8690]
+
+codex/cabby/local-leaderboards  [62991acdd580]
+  Machine/nearby ITL leaderboard display, leaderboard widgets, and preference for local records.
+  Theme prerequisites: score-pane.
+  Feature commits: 2
+    486f220f1e01 2024-03-12T04:35:48-04:00 Add leaderboard on screen [source ce9acc373689]
+    62991acdd580 2024-03-12T04:35:48-04:00 Add handling for local leaderboards in SelectMusic [source ce9acc373689]
+
+codex/cabby/local-lobbies  [2b42190f22eb]
+  Select local versus online lobby targets; configurable local host/port in Other/OnlineLobbies.ini.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    3fdd790e7df6 2026-09-30T21:30:54-04:00 Add configurable host and port for local lobbies [source da69f53900d4]
+    2b42190f22eb 2026-09-30T21:30:54-04:00 Add local lobbies to the SortMenu [source da69f53900d4]
+
+codex/cabby/modules  [027598da7cda]
+  Folder-module discovery, shared discovery utility, ModuleInfo metadata, browser UI, GitHub provider, translations, and service-menu entry.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 3
+    8ec5dd3a01c3 2026-11-09T14:25:08-05:00 Load folder modules and share module discovery [source ae12154f42d7]
+    7244cdc6c4cd 2026-10-24T11:23:07-04:00 Add GitHub provider for module downloads [source 448e17a7f6c1]
+    027598da7cda 2026-10-24T11:23:07-04:00 Add Module Browser to the OperatorMenu [source 448e17a7f6c1]
+
+codex/cabby/music-wheel  [7cd8a57877f4]
+  Classic/alternate cursors, step-artist/grid layout, song/banner presentation, and other wheel UI changes.
+  Theme prerequisites: visualstyles3.
+  Feature commits: 2
+    41cf98a4ee3b 2022-12-23T00:06:53-05:00 Add classic cursors and step artist displays [source e4801a9614b6]
+    7cd8a57877f4 2022-12-23T00:06:53-05:00 Update music wheel layout and song information [source e4801a9614b6]
+
+codex/cabby/package-export  [32ff39fa1f27]
+  Lua package selection, metadata editor, export/progress UI, and screen metrics. Requires the custom engine export API.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    1c63589fe45a 2026-06-26T21:08:30-04:00 Rework the Export Packages screen in Lua [source 4efeb7bdd4c2]
+    32ff39fa1f27 2026-06-26T21:08:30-04:00 Add package export strings and screen metrics [source 4efeb7bdd4c2]
+
+codex/cabby/profile-locking  [f5aec2402b97]
+  session.lock read/write helpers and clearing this machine's stale locks at initialization. Profile UI hooks live in profile-select.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    c39d1e53938f 2026-05-20T14:18:12-04:00 Add a session.lock for use determining if a profile is in use on another machine. [source b753c48a8ceb]
+    f5aec2402b97 2026-05-20T14:18:12-04:00 Clear stale profile locks on initialization [source b753c48a8ceb]
+
+codex/cabby/profile-select  [6204271a9858]
+  Cabby profile scroller/player panels, achievements/ranks integration, gameplay demo, profile lock UI/hooks, and late-join/default-profile reset.
+  Theme prerequisites: achievements-unlocks, profile-locking, profile-utilities, visualstyles3.
+  Feature commits: 3
+    57933d1da9b5 2022-08-08T13:55:43-04:00 Rework profile data and scroller [source d2f3ca9087cf]
+    9b56a0e9d6ac 2022-08-14T13:06:43-04:00 Update SelectProfile player panes and gameplay demo [source eb3f26b51a2f]
+    6204271a9858 2026-05-20T14:18:12-04:00 Handle profile locking and late joining in SelectProfile [source b753c48a8ceb]
+
+codex/cabby/profile-utilities  [6fcf5acee5e1]
+  Shared GetPlayerOrMachineProfile and roundToDecimal helpers.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    6fcf5acee5e1 2021-12-11T16:27:54-05:00 Add shared profile and rounding helpers [source f9def0a8695a]
+
+codex/cabby/pump-scoring  [19285e26a275]
+  Pump-specific held-note score/grade weights and hold-life behavior.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    19285e26a275 2020-12-02T22:17:09-05:00 Adjust hold scoring and life changes for pump [source 2d2ab54d74f9]
+
+codex/cabby/r-speed-mod  [b30640c8fc9f]
+  Reaction-speed option, conversion to M-mod in gameplay, and modifier display.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    eed480fcbac3 2024-12-13T00:40:27-05:00 Add R Mod kudos to mike [source cb98c7c62b18]
+    b30640c8fc9f 2024-12-13T00:40:27-05:00 Show R mod in PlayerOptions [source cb98c7c62b18]
+
+codex/cabby/random-wheel  [7fb984e05d35]
+  Configurable portal/roulette items, random item behavior/colors, roulette music reference, and timer behavior.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 2
+    c9a569384e5d 2023-01-26T20:50:36-05:00 Add RandomButtonBehavior and roulette timer behavior [source aab784388154]
+    7fb984e05d35 2026-01-31T20:14:04-05:00 Update Random, Portal, and Roulette wheel items [source c2952cb0250d]
+
+codex/cabby/recommendations  [d7af38eaff4f]
+  Experimental local recommendation model, curriculum, and recommendation module/UI. Requires custom last-played history binding.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 3
+    1e8d85bf3df2 2026-09-19T17:08:38-04:00 Add recommendation curriculum [source 8c0fd9c9d66d]
+    2d5834704247 2026-09-19T17:08:38-04:00 Add local song recommendation model [source 8c0fd9c9d66d]
+    d7af38eaff4f 2026-09-19T17:08:38-04:00 Add recommendations to the music wheel [source 8c0fd9c9d66d]
+
+codex/cabby/score-pane  [7d0a2c22a3a8]
+  Expanded music-selection score pane: world/player/machine GS and EX records, extra statistics, and layout changes.
+  Theme prerequisites: chart-radar.
+  Feature commits: 1
+    7d0a2c22a3a8 2024-03-09T02:01:20-05:00 Show world, player, and machine GS and EX scores in PaneDisplay [source 65855a1247f9]
+
+codex/cabby/screenshot-gallery  [c32f67350687]
+  Profile screenshot paths/capture handling, gallery screen, timer, and gallery menu input.
+  Theme prerequisites: visualstyles3, achievements-unlocks, sort-menu-views.
+  Feature commits: 3
+    3b0db0d0d645 2021-08-05T09:33:56-04:00 Save screenshots by profile and date [source 01cbd1aa773a]
+    6a2f02435b6e 2021-08-06T12:18:40-04:00 Add Gallery screen for profile screenshots [source 321bfa9b774a]
+    c32f67350687 2021-08-06T13:52:09-04:00 Add Gallery to the SortMenu and preserve the menu timer [source 16342d12b7b5]
+
+codex/cabby/sort-menu-views  [e588f1a86af0]
+  Shared Views category structure in the sort menu. Individual gallery and achievement entries live with their features.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    e588f1a86af0 2024-12-31T21:47:55-05:00 Add a Views category to the SortMenu [source 363df09219c9]
+
+codex/cabby/sync-tools  [059703c9a646]
+  Expose machine-sync test from the operator menu; sync display/layout and language strings.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    059703c9a646 2023-02-17T16:20:10-05:00 Add machine sync test to the OperatorMenu [source be87e8ab28ca]
+
+codex/cabby/upsrt-preview  [faf3d5613598]
+  UPSRT preview screen and bundled artwork/audio.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    faf3d5613598 2023-01-15T20:30:07-05:00 Add UPSRT Preview [source 0ae2fdafd1a7]
+
+codex/cabby/visualstyles3  [12834840a75b]
+  Drop-in style definitions, asset/background/sound loading, title metadata, contrast helpers, rainbow eligibility, and migrated stock styles.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 4
+    6bf16c57b09f 2026-11-09T11:30:28-05:00 Add drop-in VisualStyles [source 81d5a0f28aea]
+    c4ec63d2aab4 2026-11-09T11:31:27-05:00 Load backgrounds by VisualStyle [source bf19b881e4f6]
+    306e9a48454e 2026-11-09T11:32:05-05:00 Use VisualStyle assets and text colors throughout the theme [source 7511f900ce83]
+    12834840a75b 2026-11-09T11:37:41-05:00 Move sounds into VisualStyles [source e0963555f08e]
+
+codex/cabby/wheel-date-sorts  [d73b2ebf2a0d]
+  Year and Newest sorts in the music-wheel sort menu and default-sort choices.
+  Theme prerequisites: none beyond theme beta.
+  Feature commits: 1
+    d73b2ebf2a0d 2026-09-19T19:54:19-04:00 Add sort by year and recently added to the theme [source d5fa43e1c38d]
+
+ADDITIONAL ISOLATED MODULE FEATURE
+codex/cabby/pane-modules  [3f7460361c]
+  Evaluation-pane registration/replacement and robust pane navigation, extracted from d9dc03ade8.
+  One commit on theme beta; excludes unrelated routine/Discord/network-permission history.
+  Not added to psu-cabby: this feature was not in the requested source Cabby tip.
+  Existing PaneModules and ModuleBrowser branches are preserved.
+
+ENGINE DEPENDENCIES OUTSIDE UPSTREAM BETA
+1. Theme codex/cabby/wheel-date-sorts:
+   Requires SORT_YEAR/SORT_NEWEST and date/index/cache support absent from engine beta.
+   Existing engine origin/sortByDates (local sortByDates) contains f7fcac840e, Add Support for Sort by Year and Sort by Recently Added.
+   That existing engine branch has NOT been rebased as part of this theme split.
+2. Theme codex/cabby/package-export:
+   Requires the rewritten ExportPackages Lua API, including GetAvailableCategories, selection, metadata, and export operations.
+   Engine beta still has the older native ScreenOptionsExportPackage implementation, not this Lua API.
+   Existing engine origin/fixPackages (local fixPackages) contains the rewrite; relevant commit b6130c1a3e and follow-up 53e71c304c.
+   That existing engine branch has NOT been rebased as part of this theme split.
+3. Theme codex/cabby/recommendations:
+   Requires HighScoreList:GetLastPlayed(); the recommendation code calls this directly.
+   HighScoreList:GetNumTimesPlayed() is checked before use and falls back to stored score counts, but complete play history needs the binding.
+   NEW engine codex/cabby/recommendation-api  [9792e8a24f42] adds only these two bindings in one commit on current upstream/beta.
+   Optional GetProfileGuid/GetFGChanges/GetChartKey metadata paths are guarded; the new helper branch does not add them.
+The full psu-cabby integration includes all three dependent theme features, so stock upstream engine beta alone is insufficient.
+Other extracted theme features did not reveal additional mandatory non-beta engine APIs in the static audit.
+Modules use the existing theme module loader, NETWORK, file and actor APIs; the local lobby feature still needs a matching running lobby service.
+Dormant Discord code mentions old custom Discord APIs, but does not execute or require them while commented out.
+
+ALREADY UPSTREAM OR REVERTED: DO NOT MAINTAIN DUPLICATE PATCHES
+Per-style player-option strings and conditional advanced-option visibility are already in current theme beta.
+Core routine/couples handling, series sorting, top-grade sorting, and module/sort-menu foundations are already in the selected beta baselines.
+Only the remaining couple/routine menu exposure and Cabby-specific differences were extracted.
+NFC experiments are reverted at origin/psu-cabby. No active NFC feature was invented from the reverted commits.
+The old Protobuf preference commit is no longer an effective source-tip change after the broad reverts, so no Protobuf branch was fabricated.
+The experimental package commits were reverted, but the effective source tree still contains the separate export UI; it is preserved and flagged above.
+Inactive Discord and WIP Gauntlet code are preserved with explicit status, not presented as newly working features.
+Legacy/unused assets and development artifacts are retained in dedicated content branches rather than silently deleted.
+
+VISUAL STYLE INTEGRATION DETAILS
+Applied the five visualStyles3 feature commits: 81d5a0f28a, bf19b881e4, 7511f900ce, e0963555f0, 454c564262.
+Applied only module commits ae12154f42, 0d5c702c7c, 448e17a7f6; unrelated ModuleBrowser network-permission commits were excluded.
+Applied extraStyles commits dcc7d59ce9 and 08c2e7aa38.
+Updated converted definitions to visualStyles3 textColorOverBackground / GetTextColorOverBackground naming.
+Converted Cabby-only profile/casual/gallery consumers to VisualStyleAsset and removed hard-coded custom title-logo overrides.
+Retained legacy asset copies for traceability; the new module definitions drive active custom styles.
+Beta conflict decisions: use engine chart breakdown, retain the casual overhaul header, preserve Cabby Oni placeholder alongside Premium Free, reuse shared selection background.
+
+VALIDATION AND LIMITS
+Lua parser checks passed for the integrated changed Lua and all feature/prerequisite variants.
+All 21 stock/custom style definitions resolved their explicitly declared background and sound files.
+The final feature union matches the manually reviewed beta + Cabby + styles integration, ignoring one CRLF-only file difference.
+Verified unchanged feature tip trees after splitting/rewording history, beta ancestry, and clean generated worktrees.
+Pane-module Lua syntax and required engine getter declarations were checked separately.
+No full engine compile or in-game runtime/UI smoke test was performed. Existing experimental behaviors are preserved.
+git diff --check reports inherited whitespace in legacy Cabby content; those unrelated files were not reformatted.
+The original engine submodule metadata is inaccessible under normal status; status checks used --ignore-submodules and no submodules were changed.
+
+AUTHOR DATES AND COMMIT ORDER
+Feature steps preserve their source author date, timezone, name, and email. Committer dates reflect this cleanup.
+Source hashes and original subjects are recorded for each step in Cabby-Feature-Manifest.json.
+A condensed step can include later fixes from several originals. Its representative author date is the original introduction of the logical step; additional sources are listed rather than inventing a date for every line.
+The combined history chooses the oldest available independent feature block, while prerequisites and the coherent implementation steps inside a feature remain first.
+Author dates can therefore move backwards: dependencies and commit parents take precedence over timestamps. Synthetic prerequisite merges and documentation retain the cleanup date.
+The engine recommendation-api branch also preserves the author date of the original HighScoreList binding patch. PaneModules already retained its original author date.
+The pre-date-rewrite combined history is preserved at codex/backup/psu-cabby-before-date-rewrite; old feature tips and the engine helper are retained under refs/codex/history-before-date-rewrite/.
+
+FUTURE MAINTENANCE
+In the isolated psu-cabby worktree, fetch upstream, then:
+  git rebase upstream/itgmania-beta
+For an individual feature with no prerequisites, rebase its codex/cabby/* branch on upstream/itgmania-beta.
+For a feature with prerequisites, refresh those first and rebase --onto the refreshed prerequisite/dependency parent, using the recorded immediate parent in Cabby-Feature-Manifest.json.
+If rebuilding the combined branch, cherry-pick each feature range PARENT..BRANCH in manifest linear order; do not cherry-pick prerequisite/dependency merge commits.
+Shared service-menu/preference lines can still conflict when upstream edits those same lines. The split reduces history and conflict scope; it cannot guarantee zero conflicts.
+The feature split is not an automatic runtime compatibility guarantee for every optional combination.
+Before future rebases, create a new local backup and run in-game checks with the matching engine prerequisites.
+Commit messages use the descriptive Add/Fix/Show/Move style from the original Cabby history; the generated Cabby: labels were removed.
+The pre-rewrite combined branch is preserved at codex/backup/psu-cabby-before-history-rewrite. Individual pre-rewrite feature tips are retained under refs/codex/history-before-rewrite/.
+Do not rerun the extraction script against moving references without reviewing the new tree and ownership decisions.
+
+LOCAL AUDIT ARTIFACTS
+C:/Games/ITGmania/.tools/cabby-feature-split contains split.py, edits.json, ownership.txt, syntax-failures.json, and the extraction manifest.
+Cabby-Feature-Manifest.json records exact feature tips, dependency parents, and the order of the linear integration.

@@ -1,0 +1,4142 @@
+{
+  "base": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+  "source": "0e647fa3add183e4b603a55e31e1064904b2bd0d",
+  "integration": "b5e8111f9a65fe7d1b4be234665c02dd2eeaf3d4",
+  "features": [
+    {
+      "feature": "legacy-artifacts",
+      "branch": "codex/cabby/legacy-artifacts",
+      "commit": "195caa181028aaa95ab9926e3772ff9a4c4a9785",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "legacy-artifacts"
+      ],
+      "commits": [
+        {
+          "commit": "b40de453aca7cadf82fd45d98495a162b162de65",
+          "message": "Keep remaining local development files",
+          "author_date": "2019-07-09T15:47:29-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "d0ad7c3a12c8516eb5a79f08052f57da393afb8b",
+              "author_date": "2019-07-09T15:47:29-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Creation of new psu branch"
+            },
+            {
+              "commit": "7caaf474a99219c548c944e4693a69dff11ce060",
+              "author_date": "2021-08-05T09:37:34-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "gitignore"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "195caa181028aaa95ab9926e3772ff9a4c4a9785",
+          "message": "Keep cabinet documentation and reference data",
+          "author_date": "2022-05-09T10:28:21-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "43f6f79c8690af353c8863daa8fdaa4bdf101e43",
+              "author_date": "2022-05-09T10:28:21-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add Documentation Images, Fix issue with previous merge where visualstyles were unavailable"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "judgments-fonts",
+      "branch": "codex/cabby/judgments-fonts",
+      "commit": "282cd7a44b40b872147c3e38d0eb7f7ede707b24",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "judgments-fonts"
+      ],
+      "commits": [
+        {
+          "commit": "22a4c380e13963fd70fe36639280df035e8bad8d",
+          "message": "Add more judgment and hold judgment graphics",
+          "author_date": "2019-08-30T17:51:42-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "106d70ded8359aa792b054270c20a6ad8a922388",
+              "author_date": "2019-08-30T17:51:42-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Cabby judgement fonts and CasualMode songs"
+            },
+            {
+              "commit": "947d5eccba79db46f069bd5aceb19b9ee60cbe85",
+              "author_date": "2021-08-05T10:32:21-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix some font issues"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "282cd7a44b40b872147c3e38d0eb7f7ede707b24",
+          "message": "Add a bunch of fonts",
+          "author_date": "2024-03-23T20:41:19-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "c9e147b7b3481753d255e38ed416b58ff1aadb5e",
+              "author_date": "2024-03-23T20:41:19-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a bunch of fonts"
+            },
+            {
+              "commit": "106d70ded8359aa792b054270c20a6ad8a922388",
+              "author_date": "2019-08-30T17:51:42-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Cabby judgement fonts and CasualMode songs"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "cabinet-settings",
+      "branch": "codex/cabby/cabinet-settings",
+      "commit": "244988eacb9440b8d14adf56134739e3c041b682",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "cabinet-settings"
+      ],
+      "commits": [
+        {
+          "commit": "cbcd8600a615df1cfdf09bb1ad6fcfa0c9493dc8",
+          "message": "Update cabinet strings and theme settings",
+          "author_date": "2020-03-29T23:58:42-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ae5b4a87a498fcc3a3d9a304078975a968082428",
+              "author_date": "2020-03-29T23:58:42-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add our local changes to the en.ini back"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "ddf07aa110f5045c1ecaabf747acdf07e7b82796",
+          "message": "Clean up remaining gameplay and evaluation changes",
+          "author_date": "2023-08-23T16:43:39-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "edf5d5d95b6adf265c0d5a8c9b3e2262892498b4",
+              "author_date": "2023-08-23T16:43:39-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Handle getting the player's AF in Edit Mode in Player judgement"
+            },
+            {
+              "commit": "f04b244ca6e751a5a318008cea37a9ea096442bd",
+              "author_date": "2024-12-31T15:27:52-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Remaining support for Couples/Routine mode"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "244988eacb9440b8d14adf56134739e3c041b682",
+          "message": "Restore cabinet defaults and editor settings",
+          "author_date": "2025-03-18T15:28:56-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ae018004635a4d8936251595198e2139fefbee6a",
+              "author_date": "2025-03-18T15:28:56-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Better support for AutoSetStyle (Treat it like its own Style), Merge fixes"
+            },
+            {
+              "commit": "251769addfe0625903f90264951a53dbb0122ca1",
+              "author_date": "2023-03-13T23:15:23-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "lamp test (this history will not exist soon)"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "background-colors",
+      "branch": "codex/cabby/background-colors",
+      "commit": "173cc41c54d17b1aaf113889bb1ca62ccfe14a49",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "background-colors"
+      ],
+      "commits": [
+        {
+          "commit": "8bf6a7b4b43b6d57e3b1ac2bee8316578d4ff43d",
+          "message": "Add BackgroundColor to saved player options",
+          "author_date": "2020-06-26T21:35:52-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "07e4da9a2ce3106e312819bb7dd89c06082aefd1",
+              "author_date": "2020-06-26T21:35:52-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Code Clean-up, Background Colors, and Black Lives Matter"
+            },
+            {
+              "commit": "ed2fba68499a9d1646449dc4fddc4a304060f7a6",
+              "author_date": "2024-03-23T10:57:39-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Readd BackgroundColor"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "173cc41c54d17b1aaf113889bb1ca62ccfe14a49",
+          "message": "Use the selected background color during gameplay",
+          "author_date": "2020-06-26T21:35:52-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "07e4da9a2ce3106e312819bb7dd89c06082aefd1",
+              "author_date": "2020-06-26T21:35:52-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Code Clean-up, Background Colors, and Black Lives Matter"
+            },
+            {
+              "commit": "174d3871be02896f0c0a704744b7596f26caf8c6",
+              "author_date": "2024-01-13T22:47:24-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Reduce the alpha of the StepStatistic Quads as it completely blocks background in all scenarios."
+            },
+            {
+              "commit": "72dd51df47f15223592ba283105f9f45541f932b",
+              "author_date": "2026-01-29T12:48:57-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Make StepStatistics' quads' alpha be based on the players' background filters"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "favorites",
+      "branch": "codex/cabby/favorites",
+      "commit": "0e2b76adf946047ab834471bec581f5bd2163311",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "favorites"
+      ],
+      "commits": [
+        {
+          "commit": "b2111def4be19ad1d56daa41dc969d8f147e6dae",
+          "message": "Add cabinet favorite song lists",
+          "author_date": "2020-11-03T18:23:41-05:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "56f5aa3bfe9f61f3b66b250f63f76cbab5f7bd8d",
+              "author_date": "2020-11-03T18:23:41-05:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Well this actually worked, Gets the ability to favorite songs per profile funcitoning"
+            },
+            {
+              "commit": "776df02807bf87d9cf68dd41dc136f80232fa8e8",
+              "author_date": "2020-10-17T18:26:22-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Initial Commit for Profile Favorites"
+            },
+            {
+              "commit": "cbea3776d9c46b6701b46a410d44e55870ea8e33",
+              "author_date": "2024-04-01T14:01:56-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Trial improvements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "0e2b76adf946047ab834471bec581f5bd2163311",
+          "message": "Update favorites in the music wheel when they change",
+          "author_date": "2023-03-31T18:47:07-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "08b7b3868b42d50a4b8f4e9f9278030e2a43b284",
+              "author_date": "2023-03-31T18:47:07-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add support for Favorites in the music wheel and Evaluation screen."
+            },
+            {
+              "commit": "de41fde9d7f15ac7dae6df64d549b71a2242188f",
+              "author_date": "2022-12-23T10:17:31-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Give players a way to see if a song is in their favorites in the  MusicWheel."
+            },
+            {
+              "commit": "e0416919e8536980c48a15f97ac0ae4859bd7e49",
+              "author_date": "2026-01-12T22:14:07-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Rename FavoriteSongs to favorites for consistency with upstream"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "pump-scoring",
+      "branch": "codex/cabby/pump-scoring",
+      "commit": "19285e26a275de536b4061e71fcd471a9baf5e57",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "pump-scoring"
+      ],
+      "commits": [
+        {
+          "commit": "19285e26a275de536b4061e71fcd471a9baf5e57",
+          "message": "Adjust hold scoring and life changes for pump",
+          "author_date": "2020-12-02T22:17:09-05:00",
+          "author_name": "SheepyChris",
+          "author_email": "12992355+SheepyChris@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "2d2ab54d74f90a4b6252f6070feb5af7416f07a7",
+              "author_date": "2020-12-02T22:17:09-05:00",
+              "author_name": "SheepyChris",
+              "author_email": "12992355+SheepyChris@users.noreply.github.com",
+              "subject": "Workaround for Pump hold accuracy issue in SM5"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "animated-avatars",
+      "branch": "codex/cabby/animated-avatars",
+      "commit": "26941778f481b02b04895380434bbd620611e115",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "animated-avatars"
+      ],
+      "commits": [
+        {
+          "commit": "26941778f481b02b04895380434bbd620611e115",
+          "message": "Allow mp4 files to be used as profile avatars",
+          "author_date": "2021-04-02T21:18:45-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "64d7a8dbd61b386ffbe4d16b059b5630c3436b7c",
+              "author_date": "2021-04-02T21:18:45-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Allow Avatar \"images\" to be videos"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "attract-content",
+      "branch": "codex/cabby/attract-content",
+      "commit": "731003b877e860983914a17cbe5406819240f13f",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "attract-content"
+      ],
+      "commits": [
+        {
+          "commit": "731003b877e860983914a17cbe5406819240f13f",
+          "message": "Add everyone.dance actor",
+          "author_date": "2021-08-05T09:32:40-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "876debcc1a6279c62c86a0359f24948edc4d01b4",
+              "author_date": "2021-08-05T09:32:40-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Everyone.dance and beginnings"
+            },
+            {
+              "commit": "da5cddca5f0e6fde253461eaef5d06cb975aa8f4",
+              "author_date": "2021-08-05T09:33:24-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "More everyone.dance oop"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "credits-menu",
+      "branch": "codex/cabby/credits-menu",
+      "commit": "6f8ca29353bdc4154319dc94256346de4d0625c9",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "credits-menu"
+      ],
+      "commits": [
+        {
+          "commit": "c4913a0cf84e91cbde4582a9f7b83552304081e8",
+          "message": "Add custom acknowledgments screens and media",
+          "author_date": "2021-08-08T14:45:56-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "531d4028316fc9626ed8972ed8e3cee120d447ab",
+              "author_date": "2021-08-08T14:45:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Hitd/Acknowledgements"
+            },
+            {
+              "commit": "4ea131171d09143ff9476aa1495723dcde54e3a6",
+              "author_date": "2023-02-18T14:03:35-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix SL Acknowledgements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "6f8ca29353bdc4154319dc94256346de4d0625c9",
+          "message": "Add AcknowledgmentsMenu to the OperatorMenu",
+          "author_date": "2018-04-30T23:44:06-04:00",
+          "author_name": "Dan Guzek",
+          "author_email": "dguzek@gmail.com",
+          "original_sources": [
+            {
+              "commit": "1d7926c514cb98660c0442d1c294b15b6d42f55c",
+              "author_date": "2018-04-30T23:44:06-04:00",
+              "author_name": "Dan Guzek",
+              "author_email": "dguzek@gmail.com",
+              "subject": "add screens for SM credits and SL credits"
+            },
+            {
+              "commit": "531d4028316fc9626ed8972ed8e3cee120d447ab",
+              "author_date": "2021-08-08T14:45:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Hitd/Acknowledgements"
+            },
+            {
+              "commit": "4ea131171d09143ff9476aa1495723dcde54e3a6",
+              "author_date": "2023-02-18T14:03:35-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix SL Acknowledgements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "here-in-the-darkness",
+      "branch": "codex/cabby/here-in-the-darkness",
+      "commit": "481ce0a5918aa458897750c7e3a573f67ad2deb8",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "here-in-the-darkness"
+      ],
+      "commits": [
+        {
+          "commit": "97728e0bc05b93e102c6277ed2572710846addb3",
+          "message": "Add Here In The Darkness screens and media",
+          "author_date": "2021-08-08T14:45:56-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "531d4028316fc9626ed8972ed8e3cee120d447ab",
+              "author_date": "2021-08-08T14:45:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Hitd/Acknowledgements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "481ce0a5918aa458897750c7e3a573f67ad2deb8",
+          "message": "Add HereInTheDarkness preference and screen metrics",
+          "author_date": "2021-09-21T14:40:06-04:00",
+          "author_name": "quietly turning",
+          "author_email": "quietly.turning@gmail.com",
+          "original_sources": [
+            {
+              "commit": "38c1c9caa68f66e5b43b952fa63108eaac9e37c2",
+              "author_date": "2021-09-21T14:40:06-04:00",
+              "author_name": "quietly turning",
+              "author_email": "quietly.turning@gmail.com",
+              "subject": "fix Lua errors for ScreenOptionsService"
+            },
+            {
+              "commit": "531d4028316fc9626ed8972ed8e3cee120d447ab",
+              "author_date": "2021-08-08T14:45:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Hitd/Acknowledgements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "profile-utilities",
+      "branch": "codex/cabby/profile-utilities",
+      "commit": "6fcf5acee5e1abc6067c45851de40bce2187c841",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "profile-utilities"
+      ],
+      "commits": [
+        {
+          "commit": "6fcf5acee5e1abc6067c45851de40bce2187c841",
+          "message": "Add shared profile and rounding helpers",
+          "author_date": "2021-12-11T16:27:54-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "f9def0a8695a3141965b634b1289417c11231991",
+              "author_date": "2021-12-11T16:27:54-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "temp"
+            },
+            {
+              "commit": "eb3f26b51a2ff15e071f85a683724b5912afcc50",
+              "author_date": "2022-08-14T13:06:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Enhancements of Select Profile II"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "april-fools",
+      "branch": "codex/cabby/april-fools",
+      "commit": "8c0eec218db5b76f56fee803d603dce491057a9c",
+      "parent": "6fcf5acee5e1abc6067c45851de40bce2187c841",
+      "dependencies": [
+        "profile-utilities"
+      ],
+      "closure": [
+        "april-fools",
+        "profile-utilities"
+      ],
+      "commits": [
+        {
+          "commit": "3a99bce7189e40b8cfad8407af6eef0758155721",
+          "message": "Add sponsor screens and April Fools ad overlays",
+          "author_date": "2021-04-01T10:27:23-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "fa33cd18613f0ec7189cca9c698f94553e4b6303",
+              "author_date": "2021-04-01T10:27:23-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "The Adpocalypse rages on"
+            },
+            {
+              "commit": "f88d31dd1ef0a33174efeff5bcebe91de448662a",
+              "author_date": "2021-04-01T11:50:31-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Added Salem's Sponsor Message"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "8c0eec218db5b76f56fee803d603dce491057a9c",
+          "message": "Add handling for April Fools ads between screens",
+          "author_date": "2021-04-02T21:01:22-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "386ebea9d024061e5a658d008d96f6d0f996ce19",
+              "author_date": "2021-04-02T21:01:22-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Only on April Fools Day"
+            },
+            {
+              "commit": "197ca32bbd179f06da49c75c59fe09195419f25b",
+              "author_date": "2021-04-02T21:02:20-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "April Fools"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "discord-presence",
+      "branch": "codex/cabby/discord-presence",
+      "commit": "9d0d4e35d8064b436a576877776edb6bae076f86",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "discord-presence"
+      ],
+      "commits": [
+        {
+          "commit": "9d0d4e35d8064b436a576877776edb6bae076f86",
+          "message": "Keep the old Discord presence module commented out for now",
+          "author_date": "2022-09-13T00:24:43-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "2703c15ede406dd6b5b20a351439f8f4bc149112",
+              "author_date": "2022-09-13T00:24:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Begin creation of discord presence module"
+            },
+            {
+              "commit": "2e83db3e5d2bfd183378fc1e531c20d9dee6c829",
+              "author_date": "2022-04-04T16:30:49-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix Visual Styles and Emojis, comment out discord code so people who dont have the SM build are okay."
+            },
+            {
+              "commit": "57ecfc9c472f72af1a7aa67dcbf04be957b91454",
+              "author_date": "2022-09-16T23:59:41-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Discord presencec is now in a \"stable\" state that I'm sorta happy with. A lot more work can be done to really clean this up, but as it stands it seems to work well."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "groovestats-fix",
+      "branch": "codex/cabby/groovestats-fix",
+      "commit": "1531c72541929ff389f770994ecceee627dc1d57",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "groovestats-fix"
+      ],
+      "commits": [
+        {
+          "commit": "1531c72541929ff389f770994ecceee627dc1d57",
+          "message": "Fix GrooveStats login text and loading spinner size in 4:3",
+          "author_date": "2022-12-22T19:30:40-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "305fd7c3818661285b6926f0666f8f9e1177ab4e",
+              "author_date": "2022-12-22T19:30:40-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Tidied up ScreenSelectMusic for 4:3 (at least in ITG mode)"
+            },
+            {
+              "commit": "6ba2d2e930be1b2c63761a7212c36c81876a09cc",
+              "author_date": "2026-01-10T18:19:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix visual issues"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "upsrt-preview",
+      "branch": "codex/cabby/upsrt-preview",
+      "commit": "faf3d56135984994183004ea29635363837365b1",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "upsrt-preview"
+      ],
+      "commits": [
+        {
+          "commit": "faf3d56135984994183004ea29635363837365b1",
+          "message": "Add UPSRT Preview",
+          "author_date": "2023-01-15T20:30:07-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "0ae2fdafd1a7c868134ded12d0c04abad10aa3a9",
+              "author_date": "2023-01-15T20:30:07-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add UPSRT3 Preview"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "random-wheel",
+      "branch": "codex/cabby/random-wheel",
+      "commit": "7fb984e05d357ec3870fbcdc7d54e6f553fba607",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "random-wheel"
+      ],
+      "commits": [
+        {
+          "commit": "c9a569384e5d42b173abe839a54cca72124d6bb9",
+          "message": "Add RandomButtonBehavior and roulette timer behavior",
+          "author_date": "2023-01-26T20:50:36-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "aab7843881543d5e953e20b57c13763646144f59",
+              "author_date": "2023-01-26T20:50:36-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Prep for random/portal additions"
+            },
+            {
+              "commit": "dfd70e999e94a693055ce3429a31657deb6bdbc5",
+              "author_date": "2026-01-15T13:13:09-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix Routine mods sometimes not aligning. Ensure they're always the same."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "7fb984e05d357ec3870fbcdc7d54e6f553fba607",
+          "message": "Update Random, Portal, and Roulette wheel items",
+          "author_date": "2026-01-31T20:14:04-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "c2952cb0250d7e3c951d46c7abee4f1f55f37efa",
+              "author_date": "2026-01-31T20:14:04-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Update colors of Random Music Wheel Items"
+            },
+            {
+              "commit": "a8fbed2b277d2ce6c3e0e4e87e5bc1653cbc9ced",
+              "author_date": "2026-01-31T21:55:47-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add roulette music"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "bookkeeping",
+      "branch": "codex/cabby/bookkeeping",
+      "commit": "67efbe76f1cc8b832ecb00bd3348998700090d7c",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "bookkeeping"
+      ],
+      "commits": [
+        {
+          "commit": "67efbe76f1cc8b832ecb00bd3348998700090d7c",
+          "message": "Add bookkeeping to the OperatorMenu",
+          "author_date": "2023-02-17T16:20:10-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "be87e8ab28caaa1f796bfeff49cfbeba3e6b687c",
+              "author_date": "2023-02-17T16:20:10-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add bookingkeeping and Sync test"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "sync-tools",
+      "branch": "codex/cabby/sync-tools",
+      "commit": "059703c9a64611fbd45b2beef58d15265f6f6307",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "sync-tools"
+      ],
+      "commits": [
+        {
+          "commit": "059703c9a64611fbd45b2beef58d15265f6f6307",
+          "message": "Add machine sync test to the OperatorMenu",
+          "author_date": "2023-02-17T16:20:10-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "be87e8ab28caaa1f796bfeff49cfbeba3e6b687c",
+              "author_date": "2023-02-17T16:20:10-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add bookingkeeping and Sync test"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "gauntlet-mode",
+      "branch": "codex/cabby/gauntlet-mode",
+      "commit": "64edbc9b081108737c84bc7a2ec489e5ff58f67b",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "gauntlet-mode"
+      ],
+      "commits": [
+        {
+          "commit": "723a8a014fd14a6443874d59b760ab8986e2f160",
+          "message": "Add battery life display for Gauntlet mode",
+          "author_date": "2024-04-01T08:49:39-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "784197dc418757cffddd0714123db86fed35ffbb",
+              "author_date": "2024-04-01T08:49:39-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "quick save as im in rush"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "64edbc9b081108737c84bc7a2ec489e5ff58f67b",
+          "message": "Add Gauntlet to the play mode menu (still WIP)",
+          "author_date": "2024-10-24T21:38:49-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "2ffb9471f950103315cd137c13d96db536b7c9ee",
+              "author_date": "2024-10-24T21:38:49-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "wip stuff dont use me"
+            },
+            {
+              "commit": "538de861009c213c8a335029a27449731ee2322e",
+              "author_date": "2026-01-10T16:30:48-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Let's reword the Oni Description and actually prevent its usage"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "r-speed-mod",
+      "branch": "codex/cabby/r-speed-mod",
+      "commit": "b30640c8fc9f583d2ceeac223cdd14122e6e892d",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "r-speed-mod"
+      ],
+      "commits": [
+        {
+          "commit": "eed480fcbac382a4632847360e511d04ca10433e",
+          "message": "Add R Mod kudos to mike",
+          "author_date": "2024-12-13T00:40:27-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "cb98c7c62b1812ce8b55c0b76a9fcbc06c31b7a1",
+              "author_date": "2024-12-13T00:40:27-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add R Mod kudos to mike"
+            },
+            {
+              "commit": "62ac2fdf4dba7133f3b9af52f881b76de6a379c7",
+              "author_date": "2026-07-04T19:49:46-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add missing R mod stuff"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "b30640c8fc9f583d2ceeac223cdd14122e6e892d",
+          "message": "Show R mod in PlayerOptions",
+          "author_date": "2024-12-13T00:40:27-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "cb98c7c62b1812ce8b55c0b76a9fcbc06c31b7a1",
+              "author_date": "2024-12-13T00:40:27-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add R Mod kudos to mike"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "chart-radar",
+      "branch": "codex/cabby/chart-radar",
+      "commit": "e9b8da21146d1f30d35e0d81b503c83ed7c9b6b7",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "chart-radar"
+      ],
+      "commits": [
+        {
+          "commit": "e9b8da21146d1f30d35e0d81b503c83ed7c9b6b7",
+          "message": "Add GrooveRadar graphics and layout",
+          "author_date": "2024-12-31T15:27:52-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "f04b244ca6e751a5a318008cea37a9ea096442bd",
+              "author_date": "2024-12-31T15:27:52-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Remaining support for Couples/Routine mode"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "score-pane",
+      "branch": "codex/cabby/score-pane",
+      "commit": "7d0a2c22a3a81e6b9a80064b1c85b59ddf3114a6",
+      "parent": "e9b8da21146d1f30d35e0d81b503c83ed7c9b6b7",
+      "dependencies": [
+        "chart-radar"
+      ],
+      "closure": [
+        "chart-radar",
+        "score-pane"
+      ],
+      "commits": [
+        {
+          "commit": "7d0a2c22a3a81e6b9a80064b1c85b59ddf3114a6",
+          "message": "Show world, player, and machine GS and EX scores in PaneDisplay",
+          "author_date": "2024-03-09T02:01:20-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "65855a1247f9c1846ee6f6295ff9888c9b4d212d",
+              "author_date": "2024-03-09T02:01:20-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix random bugs from merge/upstream, Adjust what is displayed in PaneDisplay"
+            },
+            {
+              "commit": "74f636fdfa2c331825b32314af680a1860816595",
+              "author_date": "2022-04-04T14:48:02-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "PaneDisplay was bothering me a lot, so this is a lil better."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "local-leaderboards",
+      "branch": "codex/cabby/local-leaderboards",
+      "commit": "62991acdd580ff21b3491d73fc8304294c48b340",
+      "parent": "7d0a2c22a3a81e6b9a80064b1c85b59ddf3114a6",
+      "dependencies": [
+        "score-pane"
+      ],
+      "closure": [
+        "chart-radar",
+        "local-leaderboards",
+        "score-pane"
+      ],
+      "commits": [
+        {
+          "commit": "486f220f1e01145ecc558c31903f296ef275355c",
+          "message": "Add leaderboard on screen",
+          "author_date": "2024-03-12T04:35:48-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ce9acc373689ddd3ba3b74b6f19d215acf3c3823",
+              "author_date": "2024-03-12T04:35:48-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Allow viewing the Local Leaderboard in the music wheel"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            },
+            {
+              "commit": "f04b244ca6e751a5a318008cea37a9ea096442bd",
+              "author_date": "2024-12-31T15:27:52-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Remaining support for Couples/Routine mode"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "62991acdd580ff21b3491d73fc8304294c48b340",
+          "message": "Add handling for local leaderboards in SelectMusic",
+          "author_date": "2024-03-12T04:35:48-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ce9acc373689ddd3ba3b74b6f19d215acf3c3823",
+              "author_date": "2024-03-12T04:35:48-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Allow viewing the Local Leaderboard in the music wheel"
+            },
+            {
+              "commit": "4e8863f34a085ec42c6771bc9ce353f41f25b889",
+              "author_date": "2024-12-31T15:32:04-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Rename Local Leaderboard --> Machine's Bests. Use 2 spaces to avoid crampness"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "sort-menu-views",
+      "branch": "codex/cabby/sort-menu-views",
+      "commit": "e588f1a86af08341ea1de67ef095abec4a7ad0c9",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "sort-menu-views"
+      ],
+      "commits": [
+        {
+          "commit": "e588f1a86af08341ea1de67ef095abec4a7ad0c9",
+          "message": "Add a Views category to the SortMenu",
+          "author_date": "2024-12-31T21:47:55-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "363df09219c97e72d15082d49346f08168dcf8e4",
+              "author_date": "2024-12-31T21:47:55-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add Subcategories to the SortMenu"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "itl-ranking",
+      "branch": "codex/cabby/itl-ranking",
+      "commit": "c75a656c421f15d48c26aa8605a6163c6a8d78e5",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "itl-ranking"
+      ],
+      "commits": [
+        {
+          "commit": "c75a656c421f15d48c26aa8605a6163c6a8d78e5",
+          "message": "Re-add ITL Ranking Sort",
+          "author_date": "2026-03-31T20:32:02-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "eb391cc0e6ec18373a3ee5c34a45007477fa0b7c",
+              "author_date": "2026-03-31T20:32:02-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Re-add ITL Ranking Sort"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "profile-locking",
+      "branch": "codex/cabby/profile-locking",
+      "commit": "f5aec2402b976ddb9aea960d0a14ecddae00dda1",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "profile-locking"
+      ],
+      "commits": [
+        {
+          "commit": "c39d1e53938f121d6bab96ec61d40f67ebf8c26a",
+          "message": "Add a session.lock for use determining if a profile is in use on another machine.",
+          "author_date": "2026-05-20T14:18:12-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "b753c48a8ceb7f4767580a878a945e2325188169",
+              "author_date": "2026-05-20T14:18:12-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a session.lock for use determining if a profile is in use on another machine."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "f5aec2402b976ddb9aea960d0a14ecddae00dda1",
+          "message": "Clear stale profile locks on initialization",
+          "author_date": "2026-05-20T14:18:12-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "b753c48a8ceb7f4767580a878a945e2325188169",
+              "author_date": "2026-05-20T14:18:12-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a session.lock for use determining if a profile is in use on another machine."
+            },
+            {
+              "commit": "6429bcdd081db3f2783ee750dee7eeb6cce3141c",
+              "author_date": "2026-05-24T14:27:53-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "unlock profile in more places"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "package-export",
+      "branch": "codex/cabby/package-export",
+      "commit": "32ff39fa1f27bfe21dca7e4301c16e7438279a20",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "package-export"
+      ],
+      "commits": [
+        {
+          "commit": "1c63589fe45ac82404f9bf0cf7d06e57a41474b1",
+          "message": "Rework the Export Packages screen in Lua",
+          "author_date": "2026-06-26T21:08:30-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "4efeb7bdd4c2ce67c502fd5091381addbebe78bb",
+              "author_date": "2026-06-26T21:08:30-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "packages"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "32ff39fa1f27bfe21dca7e4301c16e7438279a20",
+          "message": "Add package export strings and screen metrics",
+          "author_date": "2026-06-26T21:08:30-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "4efeb7bdd4c2ce67c502fd5091381addbebe78bb",
+              "author_date": "2026-06-26T21:08:30-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "packages"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "recommendations",
+      "branch": "codex/cabby/recommendations",
+      "commit": "d7af38eaff4fcc7f92b72cfad4df1411df9764d3",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "recommendations"
+      ],
+      "commits": [
+        {
+          "commit": "1e8d85bf3df26f9aeef670c6eaf9a36c53510611",
+          "message": "Add recommendation curriculum",
+          "author_date": "2026-09-19T17:08:38-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "8c0fd9c9d66d9553b910e3df669ce3c0e758b3f2",
+              "author_date": "2026-09-19T17:08:38-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "2d5834704247b4a74504b93ccc9ff7a1ca166f77",
+          "message": "Add local song recommendation model",
+          "author_date": "2026-09-19T17:08:38-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "8c0fd9c9d66d9553b910e3df669ce3c0e758b3f2",
+              "author_date": "2026-09-19T17:08:38-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs"
+            },
+            {
+              "commit": "a137a17f157a6a86b31b56dd544c115ba303927c",
+              "author_date": "2026-09-19T20:01:55-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs pt 2"
+            },
+            {
+              "commit": "b318af8e27e9cb9ab933ddd7561f3b1721ae6999",
+              "author_date": "2026-09-19T21:26:56-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs once again!"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "d7af38eaff4fcc7f92b72cfad4df1411df9764d3",
+          "message": "Add recommendations to the music wheel",
+          "author_date": "2026-09-19T17:08:38-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "8c0fd9c9d66d9553b910e3df669ce3c0e758b3f2",
+              "author_date": "2026-09-19T17:08:38-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "wheel-date-sorts",
+      "branch": "codex/cabby/wheel-date-sorts",
+      "commit": "d73b2ebf2a0d1dedf53c77a4193763eb44e5c014",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "wheel-date-sorts"
+      ],
+      "commits": [
+        {
+          "commit": "d73b2ebf2a0d1dedf53c77a4193763eb44e5c014",
+          "message": "Add sort by year and recently added to the theme",
+          "author_date": "2026-09-19T19:54:19-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "d5fa43e1c38d3b4fb455bee1d64c68064d2ebfec",
+              "author_date": "2026-09-19T19:54:19-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add sort by year stuffs"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "local-lobbies",
+      "branch": "codex/cabby/local-lobbies",
+      "commit": "2b42190f22ebc5d12c530979bae273671ae316bb",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "local-lobbies"
+      ],
+      "commits": [
+        {
+          "commit": "3fdd790e7df686dd794bf825dba2c712f280adb1",
+          "message": "Add configurable host and port for local lobbies",
+          "author_date": "2026-09-30T21:30:54-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "da69f53900d4fcf958180d8478ac6f216e9b0f3d",
+              "author_date": "2026-09-30T21:30:54-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add local lobbies for ze space (hopefully less desyncing)"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "2b42190f22ebc5d12c530979bae273671ae316bb",
+          "message": "Add local lobbies to the SortMenu",
+          "author_date": "2026-09-30T21:30:54-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "da69f53900d4fcf958180d8478ac6f216e9b0f3d",
+              "author_date": "2026-09-30T21:30:54-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add local lobbies for ze space (hopefully less desyncing)"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "couples-menu",
+      "branch": "codex/cabby/couples-menu",
+      "commit": "285e0588c0c1c871010e3229a190111e20921c72",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "couples-menu"
+      ],
+      "commits": [
+        {
+          "commit": "285e0588c0c1c871010e3229a190111e20921c72",
+          "message": "Show couples in the change style menu (no longer exclusive to all styles)",
+          "author_date": "2026-10-15T07:42:54-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "2970738719b2aac2994d75598add7aad242f812c",
+              "author_date": "2026-10-15T07:42:54-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Show couples in the change style menu (no longer exclusive to all styles)"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "visualstyles3",
+      "branch": "codex/cabby/visualstyles3",
+      "commit": "12834840a75b1b7a290b1529a9ac2dce190e02af",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "visualstyles3"
+      ],
+      "commits": [
+        {
+          "commit": "6bf16c57b09fac60a71fcafddcede537fd91c2cf",
+          "message": "Add drop-in VisualStyles",
+          "author_date": "2026-11-09T11:30:28-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "81d5a0f28aeaf32d47e9b8fb5165d612cf180860",
+              "author_date": "2026-11-09T11:30:28-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add drop-in VisualStyles"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "c4ec63d2aab40247861647c85a0285f635319860",
+          "message": "Load backgrounds by VisualStyle",
+          "author_date": "2026-11-09T11:31:27-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "bf19b881e4f69f2aa901b6fba619fa3c94aaf386",
+              "author_date": "2026-11-09T11:31:27-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Load backgrounds by VisualStyle"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "306e9a48454e2594d99493fbf977bb474a5bf2d0",
+          "message": "Use VisualStyle assets and text colors throughout the theme",
+          "author_date": "2026-11-09T11:32:05-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "7511f900ce832cb65a0233149c2ea19fa9ddc7e4",
+              "author_date": "2026-11-09T11:32:05-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Centralize VisualStyle text contrast"
+            },
+            {
+              "commit": "454c564262f4e7e87687b9c9baab6f53e279b840",
+              "author_date": "2026-11-11T19:31:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "rename variable"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "12834840a75b1b7a290b1529a9ac2dce190e02af",
+          "message": "Move sounds into VisualStyles",
+          "author_date": "2026-11-09T11:37:41-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "e0963555f08e0e2bcac30847a27efca93b99839d",
+              "author_date": "2026-11-09T11:37:41-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Move sounds into VisualStyles"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "music-wheel",
+      "branch": "codex/cabby/music-wheel",
+      "commit": "7cd8a57877f4debc0099b5ea85fc9c9fe86f309c",
+      "parent": "12834840a75b1b7a290b1529a9ac2dce190e02af",
+      "dependencies": [
+        "visualstyles3"
+      ],
+      "closure": [
+        "music-wheel",
+        "visualstyles3"
+      ],
+      "commits": [
+        {
+          "commit": "41cf98a4ee3be616890ccfcaec79499f5c88792a",
+          "message": "Add classic cursors and step artist displays",
+          "author_date": "2022-12-23T00:06:53-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "e4801a9614b6836bc2942e3f3dce2ffdc98b2eeb",
+              "author_date": "2022-12-23T00:06:53-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a new preference that allows you toggle between Classic and \"modern\"/new SelectMusic UI behavior. The name is still subject to change but the gist of its purpose is shown in this PR: https://github.com/Simply-Love/Simply-Love-SM5/pull/429"
+            },
+            {
+              "commit": "2e9e96308657311c09630337b355a88d12aa2261",
+              "author_date": "2022-10-18T14:13:03-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a new Theme Preference to toggle Density Graph and Tech display in ScreenSelectMusic"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "7cd8a57877f4debc0099b5ea85fc9c9fe86f309c",
+          "message": "Update music wheel layout and song information",
+          "author_date": "2022-12-23T00:06:53-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "e4801a9614b6836bc2942e3f3dce2ffdc98b2eeb",
+              "author_date": "2022-12-23T00:06:53-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a new preference that allows you toggle between Classic and \"modern\"/new SelectMusic UI behavior. The name is still subject to change but the gist of its purpose is shown in this PR: https://github.com/Simply-Love/Simply-Love-SM5/pull/429"
+            },
+            {
+              "commit": "b64630b92c1883dc525cfe30c69ea6ffc4b1acb4",
+              "author_date": "2026-03-07T17:25:03-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Implement quietly's UIUX design in an initial \"hybrid\" state, keeping the visual intact."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "achievements-unlocks",
+      "branch": "codex/cabby/achievements-unlocks",
+      "commit": "b9b82bd9e1e487f6fb7d7e34ce60a41cc070ac42",
+      "parent": "3ca15638ad53d8f59a6c153f060ff17985614f1c",
+      "dependencies": [
+        "profile-locking",
+        "profile-utilities",
+        "visualstyles3",
+        "sort-menu-views"
+      ],
+      "closure": [
+        "achievements-unlocks",
+        "profile-locking",
+        "profile-utilities",
+        "sort-menu-views",
+        "visualstyles3"
+      ],
+      "commits": [
+        {
+          "commit": "8754422e5ca3dc2c675b83072427b85a7af119fa",
+          "message": "Add achievement packs and profile achievement data",
+          "author_date": "2023-05-04T14:36:58-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "c619e0b401aa90a5fcc17f6c57299168378768e3",
+              "author_date": "2023-05-04T14:36:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Major changes,"
+            },
+            {
+              "commit": "b8b77780f674286dec2ec62121a109785c93c859",
+              "author_date": "2023-04-24T22:24:45-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "accolades"
+            },
+            {
+              "commit": "271453c3e898d8d1303e23ddebf53c88b1f8a47f",
+              "author_date": "2026-04-09T21:54:44-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add support for reading ITL achievements WIP"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "46b4b7c9b8ebc386c5be9fe637e3e76df2229f13",
+          "message": "Show achievement notifications during gameplay and evaluation",
+          "author_date": "2024-04-01T14:01:56-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "cbea3776d9c46b6701b46a410d44e55870ea8e33",
+              "author_date": "2024-04-01T14:01:56-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Trial improvements"
+            },
+            {
+              "commit": "b8b77780f674286dec2ec62121a109785c93c859",
+              "author_date": "2023-04-24T22:24:45-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "accolades"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "98754f12ec707141809201114344c69008cd9818",
+          "message": "Add unlock support",
+          "author_date": "2026-04-09T22:56:01-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "66fddd1240ef888cb8475496e98f9392054f7e16",
+              "author_date": "2026-04-09T22:56:01-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add unlock support"
+            },
+            {
+              "commit": "1dd2ed4dfd205c735b9bd7e961cce25d45123c4a",
+              "author_date": "2021-09-21T19:57:32-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Support for Squeaky Beds Unlock System"
+            },
+            {
+              "commit": "3093f2faafb56ae37bf0b40b4698f4c6eb55ac41",
+              "author_date": "2026-04-10T00:08:18-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Mostly functioning unlocks support"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "b9b82bd9e1e487f6fb7d7e34ce60a41cc070ac42",
+          "message": "Move Achievements to its own dedicated Screen",
+          "author_date": "2025-03-18T22:27:43-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "f7ead069a64c351616659763202619297a778a2d",
+              "author_date": "2025-03-18T22:27:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Move Achievements to its own dedicated Screen"
+            },
+            {
+              "commit": "064bbf45c899c50499b22298cc5fed8633398da3",
+              "author_date": "2026-01-12T23:34:26-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Remove Unnecssary files, Better P2 achievement support"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "screenshot-gallery",
+      "branch": "codex/cabby/screenshot-gallery",
+      "commit": "c32f67350687c597e67298d7f33a62313af35da1",
+      "parent": "b9b82bd9e1e487f6fb7d7e34ce60a41cc070ac42",
+      "dependencies": [
+        "visualstyles3",
+        "achievements-unlocks",
+        "sort-menu-views"
+      ],
+      "closure": [
+        "achievements-unlocks",
+        "profile-locking",
+        "profile-utilities",
+        "screenshot-gallery",
+        "sort-menu-views",
+        "visualstyles3"
+      ],
+      "commits": [
+        {
+          "commit": "3b0db0d0d645c21bbc45434dbdf10d0b347d6b13",
+          "message": "Save screenshots by profile and date",
+          "author_date": "2021-08-05T09:33:56-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "01cbd1aa773aca01ced4adca1efc55c26721c5a2",
+              "author_date": "2021-08-05T09:33:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Beginnings of Gallery"
+            },
+            {
+              "commit": "e747edbf0d18aa726154b45976240b1ec359df33",
+              "author_date": "2020-04-03T21:24:41-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Tutorial Groundworks"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "6a2f02435b6e6065a2f0383a4826f8e3802a32ac",
+          "message": "Add Gallery screen for profile screenshots",
+          "author_date": "2021-08-06T12:18:40-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "321bfa9b774a48a5d8accd2724fba891ab586878",
+              "author_date": "2021-08-06T12:18:40-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Screenshots Gallery Sort Option"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "c32f67350687c597e67298d7f33a62313af35da1",
+          "message": "Add Gallery to the SortMenu and preserve the menu timer",
+          "author_date": "2021-08-06T13:52:09-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "16342d12b7b58fbf81e6d2920047ea9a5cf6078c",
+              "author_date": "2021-08-06T13:52:09-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix Menu Timer, Stable working Gallery"
+            },
+            {
+              "commit": "321bfa9b774a48a5d8accd2724fba891ab586878",
+              "author_date": "2021-08-06T12:18:40-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Screenshots Gallery Sort Option"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "profile-select",
+      "branch": "codex/cabby/profile-select",
+      "commit": "6204271a9858e218d58e8fe9393994262e24a600",
+      "parent": "b9b82bd9e1e487f6fb7d7e34ce60a41cc070ac42",
+      "dependencies": [
+        "achievements-unlocks",
+        "profile-locking",
+        "profile-utilities",
+        "visualstyles3"
+      ],
+      "closure": [
+        "achievements-unlocks",
+        "profile-locking",
+        "profile-select",
+        "profile-utilities",
+        "sort-menu-views",
+        "visualstyles3"
+      ],
+      "commits": [
+        {
+          "commit": "57933d1da9b5ec19386d0ef989ef5ba728679ad7",
+          "message": "Rework profile data and scroller",
+          "author_date": "2022-08-08T13:55:43-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "d2f3ca9087cf7bcfb8a6e88ddd5243d1fe4f9a33",
+              "author_date": "2022-08-08T13:55:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Beginning of Select Profile Enhancements"
+            },
+            {
+              "commit": "eb3f26b51a2ff15e071f85a683724b5912afcc50",
+              "author_date": "2022-08-14T13:06:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Enhancements of Select Profile II"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "9b56a0e9d6ac6b6037d0ae471342f07c1186a5c8",
+          "message": "Update SelectProfile player panes and gameplay demo",
+          "author_date": "2022-08-14T13:06:43-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "eb3f26b51a2ff15e071f85a683724b5912afcc50",
+              "author_date": "2022-08-14T13:06:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Enhancements of Select Profile II"
+            },
+            {
+              "commit": "20fec276bf28ffa716325af117721708d35d7888",
+              "author_date": "2023-01-24T01:43:25-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Select Profile Redesign continuation"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "6204271a9858e218d58e8fe9393994262e24a600",
+          "message": "Handle profile locking and late joining in SelectProfile",
+          "author_date": "2026-05-20T14:18:12-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "b753c48a8ceb7f4767580a878a945e2325188169",
+              "author_date": "2026-05-20T14:18:12-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a session.lock for use determining if a profile is in use on another machine."
+            },
+            {
+              "commit": "6429bcdd081db3f2783ee750dee7eeb6cce3141c",
+              "author_date": "2026-05-24T14:27:53-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "unlock profile in more places"
+            },
+            {
+              "commit": "60c6eee0cff0946cc28ed84824293cd90889b003",
+              "author_date": "2025-01-02T17:53:27-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "i need rest"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "casual-overhaul",
+      "branch": "codex/cabby/casual-overhaul",
+      "commit": "afe5e72db5fef27385aa970a964701ae2526ce39",
+      "parent": "12834840a75b1b7a290b1529a9ac2dce190e02af",
+      "dependencies": [
+        "visualstyles3"
+      ],
+      "closure": [
+        "casual-overhaul",
+        "visualstyles3"
+      ],
+      "commits": [
+        {
+          "commit": "5e15d5a92b941e9a404c7afa1723d7edd7d0e78f",
+          "message": "Rework the casual music wheel",
+          "author_date": "2026-07-24T12:33:37-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "c4e5e043ac1b0aeb0fab5e563505c74956e01c4b",
+              "author_date": "2026-07-24T12:33:37-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "test"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "b1a0dbc69286413fa887aa85dfce318fddb97ab3",
+          "message": "Add player panes and gameplay demo to casual mode",
+          "author_date": "2026-07-24T20:23:19-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "71e854f9a2624633a47ef4c912916c43f4ea5062",
+              "author_date": "2026-07-24T20:23:19-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Casual Mode Overhaul Trials pt 2"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "a1ea130f1fe1d515ea7bc281255944d774df159f",
+          "message": "Add more controls to casual mode",
+          "author_date": "2026-07-31T17:29:52-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "9aed3484721c1c0da95010a3c126f4afd79bec17",
+              "author_date": "2026-07-31T17:29:52-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add more controls to casual mode"
+            },
+            {
+              "commit": "71e854f9a2624633a47ef4c912916c43f4ea5062",
+              "author_date": "2026-07-24T20:23:19-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Casual Mode Overhaul Trials pt 2"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "afe5e72db5fef27385aa970a964701ae2526ce39",
+          "message": "Update casual groups, timing windows, and column cues",
+          "author_date": "2026-07-31T17:25:24-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "07decc3ba1700d97b1951423dab76f0148689461",
+              "author_date": "2026-07-31T17:25:24-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add more to casual groups"
+            },
+            {
+              "commit": "65306a9a0840d011a7606c892c49609760d0b56c",
+              "author_date": "2019-11-14T19:19:32-05:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Increase Timing Windows in Casual for Normies"
+            },
+            {
+              "commit": "c46b7c0d47dcbdf58d2e679010180612e02d3e8c",
+              "author_date": "2022-04-30T17:37:51-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Column Cues are always on in Casual Mode, remove test message"
+            },
+            {
+              "commit": "ac2d89337d92b623d9d9cd07940551da6cb6d65b",
+              "author_date": "2026-02-01T01:02:46-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Re-increase timing windows in casual mode"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "modules",
+      "branch": "codex/cabby/modules",
+      "commit": "027598da7cda7304fefb314fe11a5fec1681cbca",
+      "parent": "19fe945e59f255945ef8c7bae3e3e445ab1d7a06",
+      "dependencies": [],
+      "closure": [
+        "modules"
+      ],
+      "commits": [
+        {
+          "commit": "8ec5dd3a01c3c1ba706b31bedaf67f7479eda8ef",
+          "message": "Load folder modules and share module discovery",
+          "author_date": "2026-11-09T14:25:08-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ae12154f42d7b9022eae496efb1863134277d1b5",
+              "author_date": "2026-11-09T14:25:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Load folder modules"
+            },
+            {
+              "commit": "0d5c702c7cd06e0db73b1f32d4dbfcb670cf1876",
+              "author_date": "2026-11-09T14:25:09-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Share module discovery"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "7244cdc6c4cd538e5bf2915114b007790ccd123e",
+          "message": "Add GitHub provider for module downloads",
+          "author_date": "2026-10-24T11:23:07-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "448e17a7f6c118487464d351f7114bc66ea5ea1b",
+              "author_date": "2026-10-24T11:23:07-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "POC Module Browser"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "027598da7cda7304fefb314fe11a5fec1681cbca",
+          "message": "Add Module Browser to the OperatorMenu",
+          "author_date": "2026-10-24T11:23:07-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "448e17a7f6c118487464d351f7114bc66ea5ea1b",
+              "author_date": "2026-10-24T11:23:07-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "POC Module Browser"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "extra-styles",
+      "branch": "codex/cabby/extra-styles",
+      "commit": "bb2689657470b822063242385fea2a3e55518ae3",
+      "parent": "604db29ffcc07ac9a98d61a544b347dbdea37c30",
+      "dependencies": [
+        "visualstyles3",
+        "modules"
+      ],
+      "closure": [
+        "extra-styles",
+        "modules",
+        "visualstyles3"
+      ],
+      "commits": [
+        {
+          "commit": "a6e8686a3360ec8c393bb2218a983f31a9789800",
+          "message": "Add extra VisualStyles as a module",
+          "author_date": "2026-11-09T14:32:08-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "08c2e7aa3846130b18d87feae59c5e8120aec876",
+              "author_date": "2026-11-09T14:32:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Move extra styles into a module"
+            },
+            {
+              "commit": "dcc7d59ce98ef6bd64970a674734b2525b657fe1",
+              "author_date": "2026-11-09T14:32:07-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add extra VisualStyles"
+            },
+            {
+              "commit": "ba4aaf01dd26118aece5d668b08221037aa78d9a",
+              "author_date": "2019-07-09T15:57:02-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Added Additional VisualStyles"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "bb2689657470b822063242385fea2a3e55518ae3",
+          "message": "Load module VisualStyles before initializing ThemePrefs",
+          "author_date": "2026-11-09T14:32:08-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "08c2e7aa3846130b18d87feae59c5e8120aec876",
+              "author_date": "2026-11-09T14:32:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Move extra styles into a module"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    }
+  ],
+  "linear": [
+    {
+      "feature": "legacy-artifacts",
+      "commit": "5d2eb8a681ece1e8709ad121e4f2e74c501e8bfc",
+      "commits": [
+        {
+          "commit": "89139706eb9fd38dc304e511944eb2c95291207e",
+          "message": "Keep remaining local development files",
+          "author_date": "2019-07-09T15:47:29-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "d0ad7c3a12c8516eb5a79f08052f57da393afb8b",
+              "author_date": "2019-07-09T15:47:29-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Creation of new psu branch"
+            },
+            {
+              "commit": "7caaf474a99219c548c944e4693a69dff11ce060",
+              "author_date": "2021-08-05T09:37:34-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "gitignore"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "5d2eb8a681ece1e8709ad121e4f2e74c501e8bfc",
+          "message": "Keep cabinet documentation and reference data",
+          "author_date": "2022-05-09T10:28:21-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "43f6f79c8690af353c8863daa8fdaa4bdf101e43",
+              "author_date": "2022-05-09T10:28:21-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add Documentation Images, Fix issue with previous merge where visualstyles were unavailable"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "judgments-fonts",
+      "commit": "341b8333c71b4924d8e7482de814693e1dbe98f4",
+      "commits": [
+        {
+          "commit": "98df8c3479cafabb236336d726fc2e0a1cb1a45b",
+          "message": "Add more judgment and hold judgment graphics",
+          "author_date": "2019-08-30T17:51:42-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "106d70ded8359aa792b054270c20a6ad8a922388",
+              "author_date": "2019-08-30T17:51:42-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Cabby judgement fonts and CasualMode songs"
+            },
+            {
+              "commit": "947d5eccba79db46f069bd5aceb19b9ee60cbe85",
+              "author_date": "2021-08-05T10:32:21-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix some font issues"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "341b8333c71b4924d8e7482de814693e1dbe98f4",
+          "message": "Add a bunch of fonts",
+          "author_date": "2024-03-23T20:41:19-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "c9e147b7b3481753d255e38ed416b58ff1aadb5e",
+              "author_date": "2024-03-23T20:41:19-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a bunch of fonts"
+            },
+            {
+              "commit": "106d70ded8359aa792b054270c20a6ad8a922388",
+              "author_date": "2019-08-30T17:51:42-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Cabby judgement fonts and CasualMode songs"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "cabinet-settings",
+      "commit": "ad6f94482d96421f711ed90b4907476e99a10f3b",
+      "commits": [
+        {
+          "commit": "7194354510e8ea0d5adcbab94d58d8f046ff8c63",
+          "message": "Update cabinet strings and theme settings",
+          "author_date": "2020-03-29T23:58:42-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ae5b4a87a498fcc3a3d9a304078975a968082428",
+              "author_date": "2020-03-29T23:58:42-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add our local changes to the en.ini back"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "8aaac841dc3842026723b2e7c7df5de4b98d7af2",
+          "message": "Clean up remaining gameplay and evaluation changes",
+          "author_date": "2023-08-23T16:43:39-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "edf5d5d95b6adf265c0d5a8c9b3e2262892498b4",
+              "author_date": "2023-08-23T16:43:39-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Handle getting the player's AF in Edit Mode in Player judgement"
+            },
+            {
+              "commit": "f04b244ca6e751a5a318008cea37a9ea096442bd",
+              "author_date": "2024-12-31T15:27:52-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Remaining support for Couples/Routine mode"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "ad6f94482d96421f711ed90b4907476e99a10f3b",
+          "message": "Restore cabinet defaults and editor settings",
+          "author_date": "2025-03-18T15:28:56-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ae018004635a4d8936251595198e2139fefbee6a",
+              "author_date": "2025-03-18T15:28:56-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Better support for AutoSetStyle (Treat it like its own Style), Merge fixes"
+            },
+            {
+              "commit": "251769addfe0625903f90264951a53dbb0122ca1",
+              "author_date": "2023-03-13T23:15:23-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "lamp test (this history will not exist soon)"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "background-colors",
+      "commit": "d90bb20f7b85a62a854d4e99ad1c307cb23b6659",
+      "commits": [
+        {
+          "commit": "ac692e348ac8b1d3874ae260edee428ecfee76b7",
+          "message": "Add BackgroundColor to saved player options",
+          "author_date": "2020-06-26T21:35:52-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "07e4da9a2ce3106e312819bb7dd89c06082aefd1",
+              "author_date": "2020-06-26T21:35:52-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Code Clean-up, Background Colors, and Black Lives Matter"
+            },
+            {
+              "commit": "ed2fba68499a9d1646449dc4fddc4a304060f7a6",
+              "author_date": "2024-03-23T10:57:39-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Readd BackgroundColor"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "d90bb20f7b85a62a854d4e99ad1c307cb23b6659",
+          "message": "Use the selected background color during gameplay",
+          "author_date": "2020-06-26T21:35:52-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "07e4da9a2ce3106e312819bb7dd89c06082aefd1",
+              "author_date": "2020-06-26T21:35:52-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Code Clean-up, Background Colors, and Black Lives Matter"
+            },
+            {
+              "commit": "174d3871be02896f0c0a704744b7596f26caf8c6",
+              "author_date": "2024-01-13T22:47:24-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Reduce the alpha of the StepStatistic Quads as it completely blocks background in all scenarios."
+            },
+            {
+              "commit": "72dd51df47f15223592ba283105f9f45541f932b",
+              "author_date": "2026-01-29T12:48:57-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Make StepStatistics' quads' alpha be based on the players' background filters"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "favorites",
+      "commit": "cfcef24890ea39ac54dd6e6070be36c1af2fb7ea",
+      "commits": [
+        {
+          "commit": "c7c417cabff9fd9b395730f39d706e1443c9c8ab",
+          "message": "Add cabinet favorite song lists",
+          "author_date": "2020-11-03T18:23:41-05:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "56f5aa3bfe9f61f3b66b250f63f76cbab5f7bd8d",
+              "author_date": "2020-11-03T18:23:41-05:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Well this actually worked, Gets the ability to favorite songs per profile funcitoning"
+            },
+            {
+              "commit": "776df02807bf87d9cf68dd41dc136f80232fa8e8",
+              "author_date": "2020-10-17T18:26:22-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Initial Commit for Profile Favorites"
+            },
+            {
+              "commit": "cbea3776d9c46b6701b46a410d44e55870ea8e33",
+              "author_date": "2024-04-01T14:01:56-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Trial improvements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "cfcef24890ea39ac54dd6e6070be36c1af2fb7ea",
+          "message": "Update favorites in the music wheel when they change",
+          "author_date": "2023-03-31T18:47:07-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "08b7b3868b42d50a4b8f4e9f9278030e2a43b284",
+              "author_date": "2023-03-31T18:47:07-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add support for Favorites in the music wheel and Evaluation screen."
+            },
+            {
+              "commit": "de41fde9d7f15ac7dae6df64d549b71a2242188f",
+              "author_date": "2022-12-23T10:17:31-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Give players a way to see if a song is in their favorites in the  MusicWheel."
+            },
+            {
+              "commit": "e0416919e8536980c48a15f97ac0ae4859bd7e49",
+              "author_date": "2026-01-12T22:14:07-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Rename FavoriteSongs to favorites for consistency with upstream"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "pump-scoring",
+      "commit": "728fff35eb44833b55e181d9d83fadf1dad37638",
+      "commits": [
+        {
+          "commit": "728fff35eb44833b55e181d9d83fadf1dad37638",
+          "message": "Adjust hold scoring and life changes for pump",
+          "author_date": "2020-12-02T22:17:09-05:00",
+          "author_name": "SheepyChris",
+          "author_email": "12992355+SheepyChris@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "2d2ab54d74f90a4b6252f6070feb5af7416f07a7",
+              "author_date": "2020-12-02T22:17:09-05:00",
+              "author_name": "SheepyChris",
+              "author_email": "12992355+SheepyChris@users.noreply.github.com",
+              "subject": "Workaround for Pump hold accuracy issue in SM5"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "animated-avatars",
+      "commit": "35c9113f9e373dabe18a0a510b413c8e9231c1fa",
+      "commits": [
+        {
+          "commit": "35c9113f9e373dabe18a0a510b413c8e9231c1fa",
+          "message": "Allow mp4 files to be used as profile avatars",
+          "author_date": "2021-04-02T21:18:45-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "64d7a8dbd61b386ffbe4d16b059b5630c3436b7c",
+              "author_date": "2021-04-02T21:18:45-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Allow Avatar \"images\" to be videos"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "attract-content",
+      "commit": "32a381b3eca608e8f660efb8fab14f52fed69054",
+      "commits": [
+        {
+          "commit": "32a381b3eca608e8f660efb8fab14f52fed69054",
+          "message": "Add everyone.dance actor",
+          "author_date": "2021-08-05T09:32:40-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "876debcc1a6279c62c86a0359f24948edc4d01b4",
+              "author_date": "2021-08-05T09:32:40-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Everyone.dance and beginnings"
+            },
+            {
+              "commit": "da5cddca5f0e6fde253461eaef5d06cb975aa8f4",
+              "author_date": "2021-08-05T09:33:24-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "More everyone.dance oop"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "credits-menu",
+      "commit": "7816b701c687d8c95a125ca73fb25bc2450577a8",
+      "commits": [
+        {
+          "commit": "06d26dd84023ed8307d01a076d4b79c6fe5a6b28",
+          "message": "Add custom acknowledgments screens and media",
+          "author_date": "2021-08-08T14:45:56-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "531d4028316fc9626ed8972ed8e3cee120d447ab",
+              "author_date": "2021-08-08T14:45:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Hitd/Acknowledgements"
+            },
+            {
+              "commit": "4ea131171d09143ff9476aa1495723dcde54e3a6",
+              "author_date": "2023-02-18T14:03:35-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix SL Acknowledgements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "7816b701c687d8c95a125ca73fb25bc2450577a8",
+          "message": "Add AcknowledgmentsMenu to the OperatorMenu",
+          "author_date": "2018-04-30T23:44:06-04:00",
+          "author_name": "Dan Guzek",
+          "author_email": "dguzek@gmail.com",
+          "original_sources": [
+            {
+              "commit": "1d7926c514cb98660c0442d1c294b15b6d42f55c",
+              "author_date": "2018-04-30T23:44:06-04:00",
+              "author_name": "Dan Guzek",
+              "author_email": "dguzek@gmail.com",
+              "subject": "add screens for SM credits and SL credits"
+            },
+            {
+              "commit": "531d4028316fc9626ed8972ed8e3cee120d447ab",
+              "author_date": "2021-08-08T14:45:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Hitd/Acknowledgements"
+            },
+            {
+              "commit": "4ea131171d09143ff9476aa1495723dcde54e3a6",
+              "author_date": "2023-02-18T14:03:35-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix SL Acknowledgements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "here-in-the-darkness",
+      "commit": "6537570775e16fc181612966477e1aaed8e76409",
+      "commits": [
+        {
+          "commit": "93059eb4de470ce42498c2b2f33aab0aaea308dd",
+          "message": "Add Here In The Darkness screens and media",
+          "author_date": "2021-08-08T14:45:56-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "531d4028316fc9626ed8972ed8e3cee120d447ab",
+              "author_date": "2021-08-08T14:45:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Hitd/Acknowledgements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "6537570775e16fc181612966477e1aaed8e76409",
+          "message": "Add HereInTheDarkness preference and screen metrics",
+          "author_date": "2021-09-21T14:40:06-04:00",
+          "author_name": "quietly turning",
+          "author_email": "quietly.turning@gmail.com",
+          "original_sources": [
+            {
+              "commit": "38c1c9caa68f66e5b43b952fa63108eaac9e37c2",
+              "author_date": "2021-09-21T14:40:06-04:00",
+              "author_name": "quietly turning",
+              "author_email": "quietly.turning@gmail.com",
+              "subject": "fix Lua errors for ScreenOptionsService"
+            },
+            {
+              "commit": "531d4028316fc9626ed8972ed8e3cee120d447ab",
+              "author_date": "2021-08-08T14:45:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Hitd/Acknowledgements"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "profile-utilities",
+      "commit": "c6cfeda3e182d57ac68e05414a869cae71e9a27b",
+      "commits": [
+        {
+          "commit": "c6cfeda3e182d57ac68e05414a869cae71e9a27b",
+          "message": "Add shared profile and rounding helpers",
+          "author_date": "2021-12-11T16:27:54-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "f9def0a8695a3141965b634b1289417c11231991",
+              "author_date": "2021-12-11T16:27:54-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "temp"
+            },
+            {
+              "commit": "eb3f26b51a2ff15e071f85a683724b5912afcc50",
+              "author_date": "2022-08-14T13:06:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Enhancements of Select Profile II"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "april-fools",
+      "commit": "4ef5d64a9c23cd0a4c23fc20d714ac84a4ea9a2e",
+      "commits": [
+        {
+          "commit": "3e7dfa507bcc13ff350404d4ec84dfa1e2da4d83",
+          "message": "Add sponsor screens and April Fools ad overlays",
+          "author_date": "2021-04-01T10:27:23-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "fa33cd18613f0ec7189cca9c698f94553e4b6303",
+              "author_date": "2021-04-01T10:27:23-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "The Adpocalypse rages on"
+            },
+            {
+              "commit": "f88d31dd1ef0a33174efeff5bcebe91de448662a",
+              "author_date": "2021-04-01T11:50:31-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Added Salem's Sponsor Message"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "4ef5d64a9c23cd0a4c23fc20d714ac84a4ea9a2e",
+          "message": "Add handling for April Fools ads between screens",
+          "author_date": "2021-04-02T21:01:22-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "386ebea9d024061e5a658d008d96f6d0f996ce19",
+              "author_date": "2021-04-02T21:01:22-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Only on April Fools Day"
+            },
+            {
+              "commit": "197ca32bbd179f06da49c75c59fe09195419f25b",
+              "author_date": "2021-04-02T21:02:20-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "April Fools"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "discord-presence",
+      "commit": "c1be41c12c2466c4717a9baced61b723060afba2",
+      "commits": [
+        {
+          "commit": "c1be41c12c2466c4717a9baced61b723060afba2",
+          "message": "Keep the old Discord presence module commented out for now",
+          "author_date": "2022-09-13T00:24:43-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "2703c15ede406dd6b5b20a351439f8f4bc149112",
+              "author_date": "2022-09-13T00:24:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Begin creation of discord presence module"
+            },
+            {
+              "commit": "2e83db3e5d2bfd183378fc1e531c20d9dee6c829",
+              "author_date": "2022-04-04T16:30:49-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix Visual Styles and Emojis, comment out discord code so people who dont have the SM build are okay."
+            },
+            {
+              "commit": "57ecfc9c472f72af1a7aa67dcbf04be957b91454",
+              "author_date": "2022-09-16T23:59:41-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Discord presencec is now in a \"stable\" state that I'm sorta happy with. A lot more work can be done to really clean this up, but as it stands it seems to work well."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "groovestats-fix",
+      "commit": "b5fdec4b2dbb9a2e5639898496c302635442606b",
+      "commits": [
+        {
+          "commit": "b5fdec4b2dbb9a2e5639898496c302635442606b",
+          "message": "Fix GrooveStats login text and loading spinner size in 4:3",
+          "author_date": "2022-12-22T19:30:40-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "305fd7c3818661285b6926f0666f8f9e1177ab4e",
+              "author_date": "2022-12-22T19:30:40-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Tidied up ScreenSelectMusic for 4:3 (at least in ITG mode)"
+            },
+            {
+              "commit": "6ba2d2e930be1b2c63761a7212c36c81876a09cc",
+              "author_date": "2026-01-10T18:19:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix visual issues"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "upsrt-preview",
+      "commit": "4f8a28bf0cbb021d3d14fd9cb300744671eab90b",
+      "commits": [
+        {
+          "commit": "4f8a28bf0cbb021d3d14fd9cb300744671eab90b",
+          "message": "Add UPSRT Preview",
+          "author_date": "2023-01-15T20:30:07-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "0ae2fdafd1a7c868134ded12d0c04abad10aa3a9",
+              "author_date": "2023-01-15T20:30:07-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add UPSRT3 Preview"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "random-wheel",
+      "commit": "b053aa2b4462a8a56bb11fb16d32f8c591c7090d",
+      "commits": [
+        {
+          "commit": "4300815b8d95b7001ca7a3c9bae1600404bc46fe",
+          "message": "Add RandomButtonBehavior and roulette timer behavior",
+          "author_date": "2023-01-26T20:50:36-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "aab7843881543d5e953e20b57c13763646144f59",
+              "author_date": "2023-01-26T20:50:36-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Prep for random/portal additions"
+            },
+            {
+              "commit": "dfd70e999e94a693055ce3429a31657deb6bdbc5",
+              "author_date": "2026-01-15T13:13:09-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix Routine mods sometimes not aligning. Ensure they're always the same."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "b053aa2b4462a8a56bb11fb16d32f8c591c7090d",
+          "message": "Update Random, Portal, and Roulette wheel items",
+          "author_date": "2026-01-31T20:14:04-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "c2952cb0250d7e3c951d46c7abee4f1f55f37efa",
+              "author_date": "2026-01-31T20:14:04-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Update colors of Random Music Wheel Items"
+            },
+            {
+              "commit": "a8fbed2b277d2ce6c3e0e4e87e5bc1653cbc9ced",
+              "author_date": "2026-01-31T21:55:47-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add roulette music"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "bookkeeping",
+      "commit": "00e24b1842af093dda7f8e8ffdcf72dc08cb8ae7",
+      "commits": [
+        {
+          "commit": "00e24b1842af093dda7f8e8ffdcf72dc08cb8ae7",
+          "message": "Add bookkeeping to the OperatorMenu",
+          "author_date": "2023-02-17T16:20:10-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "be87e8ab28caaa1f796bfeff49cfbeba3e6b687c",
+              "author_date": "2023-02-17T16:20:10-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add bookingkeeping and Sync test"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "sync-tools",
+      "commit": "94233b5a50383d0000ed8da14e5768aff2bf165c",
+      "commits": [
+        {
+          "commit": "94233b5a50383d0000ed8da14e5768aff2bf165c",
+          "message": "Add machine sync test to the OperatorMenu",
+          "author_date": "2023-02-17T16:20:10-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "be87e8ab28caaa1f796bfeff49cfbeba3e6b687c",
+              "author_date": "2023-02-17T16:20:10-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add bookingkeeping and Sync test"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "gauntlet-mode",
+      "commit": "9dc258e5b6d0283d2bbbac5d7956cc871a3a48ec",
+      "commits": [
+        {
+          "commit": "89096b8b813ebf93c7e4863329c0d25d0d553f5d",
+          "message": "Add battery life display for Gauntlet mode",
+          "author_date": "2024-04-01T08:49:39-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "784197dc418757cffddd0714123db86fed35ffbb",
+              "author_date": "2024-04-01T08:49:39-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "quick save as im in rush"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "9dc258e5b6d0283d2bbbac5d7956cc871a3a48ec",
+          "message": "Add Gauntlet to the play mode menu (still WIP)",
+          "author_date": "2024-10-24T21:38:49-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "2ffb9471f950103315cd137c13d96db536b7c9ee",
+              "author_date": "2024-10-24T21:38:49-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "wip stuff dont use me"
+            },
+            {
+              "commit": "538de861009c213c8a335029a27449731ee2322e",
+              "author_date": "2026-01-10T16:30:48-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Let's reword the Oni Description and actually prevent its usage"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "r-speed-mod",
+      "commit": "e3db460260bde2647b7da93f8d86cad8c39717f6",
+      "commits": [
+        {
+          "commit": "43d64de6b56ab4d2e73b3c647b6281f1b43d8c19",
+          "message": "Add R Mod kudos to mike",
+          "author_date": "2024-12-13T00:40:27-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "cb98c7c62b1812ce8b55c0b76a9fcbc06c31b7a1",
+              "author_date": "2024-12-13T00:40:27-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add R Mod kudos to mike"
+            },
+            {
+              "commit": "62ac2fdf4dba7133f3b9af52f881b76de6a379c7",
+              "author_date": "2026-07-04T19:49:46-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add missing R mod stuff"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "e3db460260bde2647b7da93f8d86cad8c39717f6",
+          "message": "Show R mod in PlayerOptions",
+          "author_date": "2024-12-13T00:40:27-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "cb98c7c62b1812ce8b55c0b76a9fcbc06c31b7a1",
+              "author_date": "2024-12-13T00:40:27-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add R Mod kudos to mike"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "chart-radar",
+      "commit": "dfe0b5b355bd0f3d6fa48094ee5acf0f513fd8f8",
+      "commits": [
+        {
+          "commit": "dfe0b5b355bd0f3d6fa48094ee5acf0f513fd8f8",
+          "message": "Add GrooveRadar graphics and layout",
+          "author_date": "2024-12-31T15:27:52-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "f04b244ca6e751a5a318008cea37a9ea096442bd",
+              "author_date": "2024-12-31T15:27:52-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Remaining support for Couples/Routine mode"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "score-pane",
+      "commit": "3bcfe12e5b404db98219ef01bd76f5cadba0874c",
+      "commits": [
+        {
+          "commit": "3bcfe12e5b404db98219ef01bd76f5cadba0874c",
+          "message": "Show world, player, and machine GS and EX scores in PaneDisplay",
+          "author_date": "2024-03-09T02:01:20-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "65855a1247f9c1846ee6f6295ff9888c9b4d212d",
+              "author_date": "2024-03-09T02:01:20-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix random bugs from merge/upstream, Adjust what is displayed in PaneDisplay"
+            },
+            {
+              "commit": "74f636fdfa2c331825b32314af680a1860816595",
+              "author_date": "2022-04-04T14:48:02-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "PaneDisplay was bothering me a lot, so this is a lil better."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "local-leaderboards",
+      "commit": "2f6c1bb2cb017ad85b880d73debbc1a970c58652",
+      "commits": [
+        {
+          "commit": "1767cf48a4ff31ff83a92c682b013c38b7ce46a8",
+          "message": "Add leaderboard on screen",
+          "author_date": "2024-03-12T04:35:48-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ce9acc373689ddd3ba3b74b6f19d215acf3c3823",
+              "author_date": "2024-03-12T04:35:48-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Allow viewing the Local Leaderboard in the music wheel"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            },
+            {
+              "commit": "f04b244ca6e751a5a318008cea37a9ea096442bd",
+              "author_date": "2024-12-31T15:27:52-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Remaining support for Couples/Routine mode"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "2f6c1bb2cb017ad85b880d73debbc1a970c58652",
+          "message": "Add handling for local leaderboards in SelectMusic",
+          "author_date": "2024-03-12T04:35:48-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ce9acc373689ddd3ba3b74b6f19d215acf3c3823",
+              "author_date": "2024-03-12T04:35:48-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Allow viewing the Local Leaderboard in the music wheel"
+            },
+            {
+              "commit": "4e8863f34a085ec42c6771bc9ce353f41f25b889",
+              "author_date": "2024-12-31T15:32:04-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Rename Local Leaderboard --> Machine's Bests. Use 2 spaces to avoid crampness"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "sort-menu-views",
+      "commit": "46fa2362373ea83c348701925f630aa2270fc3c6",
+      "commits": [
+        {
+          "commit": "46fa2362373ea83c348701925f630aa2270fc3c6",
+          "message": "Add a Views category to the SortMenu",
+          "author_date": "2024-12-31T21:47:55-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "363df09219c97e72d15082d49346f08168dcf8e4",
+              "author_date": "2024-12-31T21:47:55-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add Subcategories to the SortMenu"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "itl-ranking",
+      "commit": "6614d286116d5af9c17b5f4fb88f55fd05296ab5",
+      "commits": [
+        {
+          "commit": "6614d286116d5af9c17b5f4fb88f55fd05296ab5",
+          "message": "Re-add ITL Ranking Sort",
+          "author_date": "2026-03-31T20:32:02-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "eb391cc0e6ec18373a3ee5c34a45007477fa0b7c",
+              "author_date": "2026-03-31T20:32:02-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Re-add ITL Ranking Sort"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "profile-locking",
+      "commit": "26d5dc959f842259a95b5f32a0f47b974e3d5968",
+      "commits": [
+        {
+          "commit": "8429ce5e0aea1be6942f0fd0da472384cc5f2f07",
+          "message": "Add a session.lock for use determining if a profile is in use on another machine.",
+          "author_date": "2026-05-20T14:18:12-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "b753c48a8ceb7f4767580a878a945e2325188169",
+              "author_date": "2026-05-20T14:18:12-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a session.lock for use determining if a profile is in use on another machine."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "26d5dc959f842259a95b5f32a0f47b974e3d5968",
+          "message": "Clear stale profile locks on initialization",
+          "author_date": "2026-05-20T14:18:12-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "b753c48a8ceb7f4767580a878a945e2325188169",
+              "author_date": "2026-05-20T14:18:12-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a session.lock for use determining if a profile is in use on another machine."
+            },
+            {
+              "commit": "6429bcdd081db3f2783ee750dee7eeb6cce3141c",
+              "author_date": "2026-05-24T14:27:53-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "unlock profile in more places"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "package-export",
+      "commit": "2d2a167f531d0c8001dd6d41f568a4c77b54e6a0",
+      "commits": [
+        {
+          "commit": "11d3c0ffb52d7058747fc8f972baf834e68a7123",
+          "message": "Rework the Export Packages screen in Lua",
+          "author_date": "2026-06-26T21:08:30-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "4efeb7bdd4c2ce67c502fd5091381addbebe78bb",
+              "author_date": "2026-06-26T21:08:30-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "packages"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "2d2a167f531d0c8001dd6d41f568a4c77b54e6a0",
+          "message": "Add package export strings and screen metrics",
+          "author_date": "2026-06-26T21:08:30-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "4efeb7bdd4c2ce67c502fd5091381addbebe78bb",
+              "author_date": "2026-06-26T21:08:30-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "packages"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "recommendations",
+      "commit": "e382804e1e869ba7cf12536f2d862d40485b6a61",
+      "commits": [
+        {
+          "commit": "8fea6a58bd2aad0131aa279c2b49cdba1ba4a9ca",
+          "message": "Add recommendation curriculum",
+          "author_date": "2026-09-19T17:08:38-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "8c0fd9c9d66d9553b910e3df669ce3c0e758b3f2",
+              "author_date": "2026-09-19T17:08:38-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "0194421f269d839ba1e3115daca575fdaffcbe30",
+          "message": "Add local song recommendation model",
+          "author_date": "2026-09-19T17:08:38-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "8c0fd9c9d66d9553b910e3df669ce3c0e758b3f2",
+              "author_date": "2026-09-19T17:08:38-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs"
+            },
+            {
+              "commit": "a137a17f157a6a86b31b56dd544c115ba303927c",
+              "author_date": "2026-09-19T20:01:55-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs pt 2"
+            },
+            {
+              "commit": "b318af8e27e9cb9ab933ddd7561f3b1721ae6999",
+              "author_date": "2026-09-19T21:26:56-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs once again!"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "e382804e1e869ba7cf12536f2d862d40485b6a61",
+          "message": "Add recommendations to the music wheel",
+          "author_date": "2026-09-19T17:08:38-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "8c0fd9c9d66d9553b910e3df669ce3c0e758b3f2",
+              "author_date": "2026-09-19T17:08:38-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Test Recs"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "wheel-date-sorts",
+      "commit": "4eb6a5935c0c8fe20fb518bd5b4d75a274b594b5",
+      "commits": [
+        {
+          "commit": "4eb6a5935c0c8fe20fb518bd5b4d75a274b594b5",
+          "message": "Add sort by year and recently added to the theme",
+          "author_date": "2026-09-19T19:54:19-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "d5fa43e1c38d3b4fb455bee1d64c68064d2ebfec",
+              "author_date": "2026-09-19T19:54:19-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add sort by year stuffs"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "local-lobbies",
+      "commit": "311590e860c886de591ebe2e4c8b70bdaf802346",
+      "commits": [
+        {
+          "commit": "4ed7cd077af94e5ffe3c5776771ee40e63c6e195",
+          "message": "Add configurable host and port for local lobbies",
+          "author_date": "2026-09-30T21:30:54-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "da69f53900d4fcf958180d8478ac6f216e9b0f3d",
+              "author_date": "2026-09-30T21:30:54-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add local lobbies for ze space (hopefully less desyncing)"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "311590e860c886de591ebe2e4c8b70bdaf802346",
+          "message": "Add local lobbies to the SortMenu",
+          "author_date": "2026-09-30T21:30:54-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "da69f53900d4fcf958180d8478ac6f216e9b0f3d",
+              "author_date": "2026-09-30T21:30:54-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add local lobbies for ze space (hopefully less desyncing)"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "couples-menu",
+      "commit": "04ad8b901c51b4c69eb513d94593f3e40f4fb6ba",
+      "commits": [
+        {
+          "commit": "04ad8b901c51b4c69eb513d94593f3e40f4fb6ba",
+          "message": "Show couples in the change style menu (no longer exclusive to all styles)",
+          "author_date": "2026-10-15T07:42:54-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "2970738719b2aac2994d75598add7aad242f812c",
+              "author_date": "2026-10-15T07:42:54-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Show couples in the change style menu (no longer exclusive to all styles)"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "visualstyles3",
+      "commit": "2edab9ed56302136399020531a77ba9c435a016f",
+      "commits": [
+        {
+          "commit": "66636f4f118faa85047a09f3e5df6c2fe6158369",
+          "message": "Add drop-in VisualStyles",
+          "author_date": "2026-11-09T11:30:28-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "81d5a0f28aeaf32d47e9b8fb5165d612cf180860",
+              "author_date": "2026-11-09T11:30:28-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add drop-in VisualStyles"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "7047c4d6dfb9cbe3fb729dc49c5a756a050135cd",
+          "message": "Load backgrounds by VisualStyle",
+          "author_date": "2026-11-09T11:31:27-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "bf19b881e4f69f2aa901b6fba619fa3c94aaf386",
+              "author_date": "2026-11-09T11:31:27-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Load backgrounds by VisualStyle"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "e866ab7cf5630a263477171d04c9860d330f781c",
+          "message": "Use VisualStyle assets and text colors throughout the theme",
+          "author_date": "2026-11-09T11:32:05-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "7511f900ce832cb65a0233149c2ea19fa9ddc7e4",
+              "author_date": "2026-11-09T11:32:05-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Centralize VisualStyle text contrast"
+            },
+            {
+              "commit": "454c564262f4e7e87687b9c9baab6f53e279b840",
+              "author_date": "2026-11-11T19:31:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "rename variable"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "2edab9ed56302136399020531a77ba9c435a016f",
+          "message": "Move sounds into VisualStyles",
+          "author_date": "2026-11-09T11:37:41-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "e0963555f08e0e2bcac30847a27efca93b99839d",
+              "author_date": "2026-11-09T11:37:41-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Move sounds into VisualStyles"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "music-wheel",
+      "commit": "8e5208439191e90c6b099b9c112615d6e13dd7c0",
+      "commits": [
+        {
+          "commit": "ec277c0dd2c7b6188ec6bb9c28b1d1682ed124bf",
+          "message": "Add classic cursors and step artist displays",
+          "author_date": "2022-12-23T00:06:53-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "e4801a9614b6836bc2942e3f3dce2ffdc98b2eeb",
+              "author_date": "2022-12-23T00:06:53-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a new preference that allows you toggle between Classic and \"modern\"/new SelectMusic UI behavior. The name is still subject to change but the gist of its purpose is shown in this PR: https://github.com/Simply-Love/Simply-Love-SM5/pull/429"
+            },
+            {
+              "commit": "2e9e96308657311c09630337b355a88d12aa2261",
+              "author_date": "2022-10-18T14:13:03-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a new Theme Preference to toggle Density Graph and Tech display in ScreenSelectMusic"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "8e5208439191e90c6b099b9c112615d6e13dd7c0",
+          "message": "Update music wheel layout and song information",
+          "author_date": "2022-12-23T00:06:53-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "e4801a9614b6836bc2942e3f3dce2ffdc98b2eeb",
+              "author_date": "2022-12-23T00:06:53-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a new preference that allows you toggle between Classic and \"modern\"/new SelectMusic UI behavior. The name is still subject to change but the gist of its purpose is shown in this PR: https://github.com/Simply-Love/Simply-Love-SM5/pull/429"
+            },
+            {
+              "commit": "b64630b92c1883dc525cfe30c69ea6ffc4b1acb4",
+              "author_date": "2026-03-07T17:25:03-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Implement quietly's UIUX design in an initial \"hybrid\" state, keeping the visual intact."
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "achievements-unlocks",
+      "commit": "04c8a2c0e6efb46b3aaf88447bcc12ac12ea6864",
+      "commits": [
+        {
+          "commit": "543035e62471bb5b51275ecfc2f9e0ce66be69f8",
+          "message": "Add achievement packs and profile achievement data",
+          "author_date": "2023-05-04T14:36:58-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "c619e0b401aa90a5fcc17f6c57299168378768e3",
+              "author_date": "2023-05-04T14:36:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Major changes,"
+            },
+            {
+              "commit": "b8b77780f674286dec2ec62121a109785c93c859",
+              "author_date": "2023-04-24T22:24:45-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "accolades"
+            },
+            {
+              "commit": "271453c3e898d8d1303e23ddebf53c88b1f8a47f",
+              "author_date": "2026-04-09T21:54:44-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add support for reading ITL achievements WIP"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "9dc9810c9ec6e1ed791ee026f362497ff70cde29",
+          "message": "Show achievement notifications during gameplay and evaluation",
+          "author_date": "2024-04-01T14:01:56-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "cbea3776d9c46b6701b46a410d44e55870ea8e33",
+              "author_date": "2024-04-01T14:01:56-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Trial improvements"
+            },
+            {
+              "commit": "b8b77780f674286dec2ec62121a109785c93c859",
+              "author_date": "2023-04-24T22:24:45-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "accolades"
+            },
+            {
+              "commit": "700b6ab94b3b09a9a078780f6b9b00c6a52b3072",
+              "author_date": "2026-04-10T16:22:58-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add leaderboard on screen"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "468be8dd29e26e6271f20885ea54ebdfc3567eac",
+          "message": "Add unlock support",
+          "author_date": "2026-04-09T22:56:01-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "66fddd1240ef888cb8475496e98f9392054f7e16",
+              "author_date": "2026-04-09T22:56:01-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add unlock support"
+            },
+            {
+              "commit": "1dd2ed4dfd205c735b9bd7e961cce25d45123c4a",
+              "author_date": "2021-09-21T19:57:32-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Support for Squeaky Beds Unlock System"
+            },
+            {
+              "commit": "3093f2faafb56ae37bf0b40b4698f4c6eb55ac41",
+              "author_date": "2026-04-10T00:08:18-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Mostly functioning unlocks support"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "04c8a2c0e6efb46b3aaf88447bcc12ac12ea6864",
+          "message": "Move Achievements to its own dedicated Screen",
+          "author_date": "2025-03-18T22:27:43-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "f7ead069a64c351616659763202619297a778a2d",
+              "author_date": "2025-03-18T22:27:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Move Achievements to its own dedicated Screen"
+            },
+            {
+              "commit": "064bbf45c899c50499b22298cc5fed8633398da3",
+              "author_date": "2026-01-12T23:34:26-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Remove Unnecssary files, Better P2 achievement support"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "screenshot-gallery",
+      "commit": "fda7f5a46c681ebc85f554ea7cad403e65410c4f",
+      "commits": [
+        {
+          "commit": "0e999d7ae9f74ca6d80a28a6c50177e07e7b67dd",
+          "message": "Save screenshots by profile and date",
+          "author_date": "2021-08-05T09:33:56-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "01cbd1aa773aca01ced4adca1efc55c26721c5a2",
+              "author_date": "2021-08-05T09:33:56-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Beginnings of Gallery"
+            },
+            {
+              "commit": "e747edbf0d18aa726154b45976240b1ec359df33",
+              "author_date": "2020-04-03T21:24:41-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Tutorial Groundworks"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "88da1e9005fb9c76c30489616fec0ba6d095fb74",
+          "message": "Add Gallery screen for profile screenshots",
+          "author_date": "2021-08-06T12:18:40-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "321bfa9b774a48a5d8accd2724fba891ab586878",
+              "author_date": "2021-08-06T12:18:40-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Screenshots Gallery Sort Option"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "fda7f5a46c681ebc85f554ea7cad403e65410c4f",
+          "message": "Add Gallery to the SortMenu and preserve the menu timer",
+          "author_date": "2021-08-06T13:52:09-04:00",
+          "author_name": "Lamar Cooley",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "16342d12b7b58fbf81e6d2920047ea9a5cf6078c",
+              "author_date": "2021-08-06T13:52:09-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Fix Menu Timer, Stable working Gallery"
+            },
+            {
+              "commit": "321bfa9b774a48a5d8accd2724fba891ab586878",
+              "author_date": "2021-08-06T12:18:40-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Screenshots Gallery Sort Option"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "profile-select",
+      "commit": "6e613b623f465c8c7f54660edee8e081bb0f9125",
+      "commits": [
+        {
+          "commit": "a04316917142e3e97d7aacf1f36059243ad09b26",
+          "message": "Rework profile data and scroller",
+          "author_date": "2022-08-08T13:55:43-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "d2f3ca9087cf7bcfb8a6e88ddd5243d1fe4f9a33",
+              "author_date": "2022-08-08T13:55:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Beginning of Select Profile Enhancements"
+            },
+            {
+              "commit": "eb3f26b51a2ff15e071f85a683724b5912afcc50",
+              "author_date": "2022-08-14T13:06:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Enhancements of Select Profile II"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "10c6edba13d78fa86d16a928c7a7eb95e120da16",
+          "message": "Update SelectProfile player panes and gameplay demo",
+          "author_date": "2022-08-14T13:06:43-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "eb3f26b51a2ff15e071f85a683724b5912afcc50",
+              "author_date": "2022-08-14T13:06:43-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Enhancements of Select Profile II"
+            },
+            {
+              "commit": "20fec276bf28ffa716325af117721708d35d7888",
+              "author_date": "2023-01-24T01:43:25-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Select Profile Redesign continuation"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "6e613b623f465c8c7f54660edee8e081bb0f9125",
+          "message": "Handle profile locking and late joining in SelectProfile",
+          "author_date": "2026-05-20T14:18:12-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "b753c48a8ceb7f4767580a878a945e2325188169",
+              "author_date": "2026-05-20T14:18:12-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add a session.lock for use determining if a profile is in use on another machine."
+            },
+            {
+              "commit": "6429bcdd081db3f2783ee750dee7eeb6cce3141c",
+              "author_date": "2026-05-24T14:27:53-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "unlock profile in more places"
+            },
+            {
+              "commit": "60c6eee0cff0946cc28ed84824293cd90889b003",
+              "author_date": "2025-01-02T17:53:27-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "i need rest"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "casual-overhaul",
+      "commit": "5f7e9c3c893b51b67825ae42fa5cc34367be314c",
+      "commits": [
+        {
+          "commit": "1327490b76925a03d881d70537caa4a81a2539e5",
+          "message": "Rework the casual music wheel",
+          "author_date": "2026-07-24T12:33:37-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "c4e5e043ac1b0aeb0fab5e563505c74956e01c4b",
+              "author_date": "2026-07-24T12:33:37-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "test"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "d8fc693560f69c19dba45bd0e626e2d248f3d4e0",
+          "message": "Add player panes and gameplay demo to casual mode",
+          "author_date": "2026-07-24T20:23:19-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "71e854f9a2624633a47ef4c912916c43f4ea5062",
+              "author_date": "2026-07-24T20:23:19-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Casual Mode Overhaul Trials pt 2"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "48d8c46a2bf716d074c87e546a016a87da7d0e33",
+          "message": "Add more controls to casual mode",
+          "author_date": "2026-07-31T17:29:52-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "9aed3484721c1c0da95010a3c126f4afd79bec17",
+              "author_date": "2026-07-31T17:29:52-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add more controls to casual mode"
+            },
+            {
+              "commit": "71e854f9a2624633a47ef4c912916c43f4ea5062",
+              "author_date": "2026-07-24T20:23:19-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Casual Mode Overhaul Trials pt 2"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "5f7e9c3c893b51b67825ae42fa5cc34367be314c",
+          "message": "Update casual groups, timing windows, and column cues",
+          "author_date": "2026-07-31T17:25:24-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "07decc3ba1700d97b1951423dab76f0148689461",
+              "author_date": "2026-07-31T17:25:24-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add more to casual groups"
+            },
+            {
+              "commit": "65306a9a0840d011a7606c892c49609760d0b56c",
+              "author_date": "2019-11-14T19:19:32-05:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Increase Timing Windows in Casual for Normies"
+            },
+            {
+              "commit": "c46b7c0d47dcbdf58d2e679010180612e02d3e8c",
+              "author_date": "2022-04-30T17:37:51-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Column Cues are always on in Casual Mode, remove test message"
+            },
+            {
+              "commit": "ac2d89337d92b623d9d9cd07940551da6cb6d65b",
+              "author_date": "2026-02-01T01:02:46-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Re-increase timing windows in casual mode"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "modules",
+      "commit": "0fc4c3a467037cd64f9e87c7ce3062ccabc3f7d5",
+      "commits": [
+        {
+          "commit": "76241a89487b7dd1420d32e1411d80674aeb4bb1",
+          "message": "Load folder modules and share module discovery",
+          "author_date": "2026-11-09T14:25:08-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "ae12154f42d7b9022eae496efb1863134277d1b5",
+              "author_date": "2026-11-09T14:25:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Load folder modules"
+            },
+            {
+              "commit": "0d5c702c7cd06e0db73b1f32d4dbfcb670cf1876",
+              "author_date": "2026-11-09T14:25:09-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Share module discovery"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "4b3a2dec132964cd2ade5f29515b4974fb8daff8",
+          "message": "Add GitHub provider for module downloads",
+          "author_date": "2026-10-24T11:23:07-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "448e17a7f6c118487464d351f7114bc66ea5ea1b",
+              "author_date": "2026-10-24T11:23:07-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "POC Module Browser"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "0fc4c3a467037cd64f9e87c7ce3062ccabc3f7d5",
+          "message": "Add Module Browser to the OperatorMenu",
+          "author_date": "2026-10-24T11:23:07-04:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "448e17a7f6c118487464d351f7114bc66ea5ea1b",
+              "author_date": "2026-10-24T11:23:07-04:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "POC Module Browser"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    },
+    {
+      "feature": "extra-styles",
+      "commit": "e1a7f6070f927234651ac82ea1eb4670e2bf3a9e",
+      "commits": [
+        {
+          "commit": "0112ccb50e70082069e25bf18fd4b1e004ca8cf7",
+          "message": "Add extra VisualStyles as a module",
+          "author_date": "2026-11-09T14:32:08-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "08c2e7aa3846130b18d87feae59c5e8120aec876",
+              "author_date": "2026-11-09T14:32:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Move extra styles into a module"
+            },
+            {
+              "commit": "dcc7d59ce98ef6bd64970a674734b2525b657fe1",
+              "author_date": "2026-11-09T14:32:07-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Add extra VisualStyles"
+            },
+            {
+              "commit": "ba4aaf01dd26118aece5d668b08221037aa78d9a",
+              "author_date": "2019-07-09T15:57:02-04:00",
+              "author_name": "Lamar Cooley",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Added Additional VisualStyles"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        },
+        {
+          "commit": "e1a7f6070f927234651ac82ea1eb4670e2bf3a9e",
+          "message": "Load module VisualStyles before initializing ThemePrefs",
+          "author_date": "2026-11-09T14:32:08-05:00",
+          "author_name": "Crash Cringle",
+          "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+          "original_sources": [
+            {
+              "commit": "08c2e7aa3846130b18d87feae59c5e8120aec876",
+              "author_date": "2026-11-09T14:32:08-05:00",
+              "author_name": "Crash Cringle",
+              "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+              "subject": "Move extra styles into a module"
+            }
+          ],
+          "date_basis": "Original introduction of this logical step; later listed fixes remain condensed into it."
+        }
+      ]
+    }
+  ],
+  "tip": "e1a7f6070f927234651ac82ea1eb4670e2bf3a9e",
+  "tree": "e32bf37e96581517016797490343cceebd2b68b5",
+  "history_rewrite": {
+    "previous_integration": "b6aaaa95334d19b4001d2281e1f2243d5e01374b",
+    "feature_commits": 74,
+    "previous_feature_commits": 39
+  },
+  "date_rewrite": {
+    "previous_integration": "4135bbde4bbe5997c07eaddf2c92bb2c7b64f5ea",
+    "ordering": "Original author date of the first logical step among ready independent feature blocks; prerequisites and coherent internal steps stay first.",
+    "author_dates": "Original source author dates and identities; source hashes recorded per step.",
+    "committer_dates": "Date of this local cleanup",
+    "feature_commits": 74
+  },
+  "engine_history_binding": {
+    "branch": "codex/cabby/recommendation-api",
+    "commit": "9792e8a24f421d603f11b3f7aa2d956a2beec5d3",
+    "parent": "2b3bf05e07dcd434b2b7c1d63d5ac4222bb6f146",
+    "original_source": {
+      "commit": "3403464b99bceff6fe8436467ff0af31b5ad69ac",
+      "author_date": "2026-09-19T19:50:53-04:00",
+      "author_name": "Crash Cringle",
+      "author_email": "30600688+CrashCringle12@users.noreply.github.com",
+      "subject": "potential api changes for recs"
+    }
+  }
+}
