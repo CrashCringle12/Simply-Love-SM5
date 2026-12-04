@@ -20,4 +20,8 @@ return {
 		logoZoom = SCREEN_HEIGHT * 0.317 / twoHeight,
 		infoY = SCREEN_HEIGHT * -0.427,
 	},
+	sounds = {
+		menuMusic = "Return Of The Mack 8bit.ogg",
+		evaluationMusic = "Return of the Mack 64.ogg",
+	}
 }
