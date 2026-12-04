@@ -1,5 +1,4 @@
 local player = ...
-local pn = ToEnumShortString(player)
 
 if GAMESTATE:IsCourseMode() then return end
 
@@ -17,18 +16,17 @@ return LoadFont("Common Normal")..{
 			self:horizalign(right)
 		end
 
-        local textColor = Color.White
-        if ThemePrefs.Get("RainbowMode") and not HolidayCheer() then
-			textColor = Color.Black
-		end
+        local textColor = GetTextColorOverBackground()
         self:diffuse(textColor)
     end,
 	OnCommand=function(self)
         local textZoom = 0.7
-        self:settext(GenerateBreakdownText(pn, 0))
+        local steps = GAMESTATE:GetCurrentSteps(player)
+        local breakdown = steps:GetStreamBreakdown(player)
+        self:settext(GenerateBreakdownText(breakdown, 0))
         local minimization_level = 1
         while self:GetWidth() > (width/textZoom) and minimization_level < 4 do
-            self:settext(GenerateBreakdownText(pn, minimization_level))
+            self:settext(GenerateBreakdownText(breakdown, minimization_level))
             minimization_level = minimization_level + 1
         end
     end,

@@ -5,6 +5,7 @@ local af = Def.ActorFrame{
 	-- time ScreenGameplay loads, it should have a properly animated entrance.
 	InitCommand=function(self)
 		SL.Global.GameplayReloadCheck = false
+		self:queuecommand("CheckAnySongsAvailable")
 		generateFavoritesForMusicWheel()
 
 		-- While other SM versions don't need this, Outfox resets the
@@ -29,6 +30,27 @@ local af = Def.ActorFrame{
 		-- })
 		-- MESSAGEMAN:Broadcast("AchievementUnlockedP1")
 		-- MESSAGEMAN:Broadcast("AchievementUnlockedP2")
+	end,
+
+	CheckAnySongsAvailableCommand=function(self)
+		if PREFSMAN:GetPreference("EventMode") or GAMESTATE:GetCoinMode() == "CoinMode_Home" then
+			return
+		end
+
+		local screen = SCREENMAN:GetTopScreen()
+		local wheel = screen and screen:GetMusicWheel()
+
+		if not wheel then
+			self:sleep(0.1):queuecommand("CheckAnySongsAvailable")
+			return
+		end
+
+		if wheel:HasSongs() then
+			return
+		end
+
+		screen:SetNextScreenName(Branch.AllowScreenEvalSummary())
+		screen:StartTransitioningScreen("SM_GoToNextScreen")
 	end,
 
 	PlayerProfileSetMessageCommand=function(self, params)

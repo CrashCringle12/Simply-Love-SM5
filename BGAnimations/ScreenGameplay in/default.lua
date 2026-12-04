@@ -1,5 +1,5 @@
 -- code for setting the PlayerOptions string (needed to counteract ITG mod charts)
--- and the MeasureCounter has been abstracted out to a different file to keep this one simpler.
+-- has been abstracted out to a different file to keep this one simpler.
 local InitializeMeasureCounterAndModsLevel = LoadActor("./MeasureCounterAndModsLevel.lua")
 
 local text = ""
@@ -7,13 +7,13 @@ local SongNumberInCourse = 0
 local SongsInCourse
 local style = ThemePrefs.Get("VisualStyle")
 local assets = {
-	splode     = THEME:GetPathG("", "_VisualStyles/"..style.."/GameplayIn splode"),
-	minisplode = THEME:GetPathG("", "_VisualStyles/"..style.."/GameplayIn minisplode")
+	splode     = VisualStyleAsset("GameplayIn splode"),
+	minisplode = VisualStyleAsset("GameplayIn minisplode")
 }
 
 if IsSpooky() then
-	assets.splode     = THEME:GetPathG("", "_VisualStyles/Spooky/ExtraSpooky/Bats")
-	assets.minisplode = THEME:GetPathG("", "_VisualStyles/Spooky/ExtraSpooky/Bats")
+	assets.splode     = VisualStyles.Asset("Spooky", "ExtraSpooky/Bats")
+	assets.minisplode = VisualStyles.Asset("Spooky", "ExtraSpooky/Bats")
 end
 
 if GAMESTATE:IsCourseMode() then
@@ -27,7 +27,7 @@ else
 	text = THEME:GetString("Stage", "Event")
 end
 
-InitializeMeasureCounterAndModsLevel(SongNumberInCourse)
+InitializeMeasureCounterAndModsLevel()
 
 -------------------------------------------------------------------------
 
@@ -89,7 +89,7 @@ af[#af+1] = LoadFont("Common Bold")..{
 	end,
 	CurrentSongChangedMessageCommand=function(self)
 		if GAMESTATE:IsCourseMode() then
-			InitializeMeasureCounterAndModsLevel(SongNumberInCourse)
+			InitializeMeasureCounterAndModsLevel()
 			SongNumberInCourse = SongNumberInCourse + 1
 			self:settext(("%s %d / %d"):format(THEME:GetString("Stage", "Stage"), SongNumberInCourse, SongsInCourse))
 		end

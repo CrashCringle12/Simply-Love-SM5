@@ -526,9 +526,7 @@ return Def.ActorFrame {
                             color("#283239aa"))
                     end
                 },
-                LoadActor(THEME:GetPathG("", "_VisualStyles/" ..
-                                             ThemePrefs.Get("VisualStyle") ..
-                                             "/SelectColor")) .. {
+                LoadActor(VisualStyleAsset("SelectColor")) .. {
                     InitCommand = function(self)
                         self:align(0, 0):zoom(0.09):diffusealpha(0.9):xy(13, 8)
                     end
