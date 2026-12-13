@@ -164,17 +164,20 @@ function provider.List(callback)
 				return
 			end
 			local modules = {}
+			local entries = {}
 			for _, file in ipairs(tree.tree) do
 				if file.type == "blob" and file.mode ~= "120000" and file.path:match("%.lua$") then
 					local folder, name = file.path:match("^([^/]+)/([^/]+)$")
 					if not file.path:find("/", 1, true) or
 						(folder and (name == "default.lua" or name == folder .. ".lua")) then
-						modules[#modules+1] = {
-							Id=folder or file.path, EntryPoint=file.path, Source=file.sha, Files={}
-						}
+						local id = folder or file.path
+						if not entries[id] or name == "default.lua" then
+							entries[id] = { Id=id, EntryPoint=file.path, Source=file.sha, Files={} }
+						end
 					end
 				end
 			end
+			for _, module in pairs(entries) do modules[#modules+1] = module end
 			for _, module in ipairs(modules) do
 				for _, file in ipairs(tree.tree) do
 					if file.type == "blob" and file.mode ~= "120000" and
@@ -195,9 +198,10 @@ function provider.List(callback)
 				local module = modules[index]
 				if not module then callback(modules); return end
 				operation:Request(api .. "/git/blobs/" .. module.Source, "application/vnd.github.raw+json", nil,
-					function(source)
-						module.Info = source and ReadModuleInfo(source.body) or {}
-						module.Usage = source and ReadUsage(source.body) or nil
+					function(source, error, detail)
+						if not source then callback(nil, error, detail); return end
+						module.Info = ReadModuleInfo(source.body)
+						module.Usage = ReadUsage(source.body)
 						index = index + 1
 						ReadNext()
 					end)
