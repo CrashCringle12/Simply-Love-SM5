@@ -66,7 +66,9 @@ local installDirectory = THEME:GetCurrentThemeDirectory() .. "Modules/"
 local margin = 24
 local top = 92
 local rowHeight = 47
-local rowCount = 6
+local panelBottom = _screen.h-76
+local rowCount = math.max(1, math.floor((panelBottom-top-24)/rowHeight))
+local actionY = panelBottom-top-30
 local leftWidth = math.floor(_screen.w * 0.35)
 local rightX = margin + leftWidth + 20
 local rightWidth = _screen.w - rightX - margin
@@ -179,7 +181,7 @@ local function Refresh()
 		local installed = Installed(module)
 		details:GetChild("Install"):settext(busy and Text("Downloading") or
 			(confirming and Text(installed and "ConfirmUninstall" or "ConfirmInstall") or
-			Text(installed and "Uninstall" or "Install")))
+			Text(installed and (module.PreviewOnly and "Uninstall" or "Installed") or "Install")))
 	end
 	frame:GetChild("Count"):settext(#modules > 0 and (selected .. " / " .. #modules) or "")
 	frame:GetChild("Status"):settext(status)
@@ -203,8 +205,13 @@ local function LoadCatalog()
 					SafePath(module.EntryPoint) and module.EntryPoint:match("%.lua$") and
 					type(module.Files) == "table" and #module.Files > 0
 				local hasEntryPoint = false
+				local paths = {}
 				for _, file in ipairs(valid and module.Files or {}) do
-					valid = valid and SafePath(file.Path)
+					if type(file) ~= "table" or not SafePath(file.Path) or paths[file.Path] then
+						valid = false
+						break
+					end
+					paths[file.Path] = true
 					hasEntryPoint = hasEntryPoint or file.Path == module.EntryPoint
 				end
 				if valid and hasEntryPoint then modules[#modules+1] = module end
@@ -296,6 +303,11 @@ input = function(event)
 	if firstPress and not busy and event.DeviceInput and
 		event.DeviceInput.button == "DeviceButton_left mouse button" then
 		local x, y = INPUTFILTER:GetMouseX(), INPUTFILTER:GetMouseY()
+		if x >= rightX and x <= rightX+rightWidth and
+			y >= top+actionY-6 and y <= top+actionY+28 then
+			ChangeInstallation()
+			return true
+		end
 		for _, actors in ipairs(rows) do
 			if actors.frame:GetVisible() then
 				local rowX, rowY = actors.frame:GetX(), actors.frame:GetY()
@@ -310,7 +322,8 @@ input = function(event)
 			end
 		end
 	end
-	if button == "Back" and firstPress then
+	if firstPress and (button == "Back" or (event.DeviceInput and
+		event.DeviceInput.button == "DeviceButton_escape")) then
 		if confirming then
 			confirming = false
 			status = ""
@@ -354,7 +367,7 @@ local af = Def.ActorFrame{
 
 af[#af+1] = Def.Quad{
 	InitCommand=function(self)
-		self:xy(_screen.cx, 243):zoomto(_screen.w-margin*2, 322)
+		self:xy(_screen.cx, (top-10+panelBottom)/2):zoomto(_screen.w-margin*2, panelBottom-top+10)
 		self:diffuse(DarkUI() and color("#10151B") or color("#17212B"))
 	end
 }
@@ -406,7 +419,7 @@ local fields = {
 	{ "Name", 10, 1 }, { "Filename", 35, 0.65 },
 	{ "Author", 64, 0.75 }, { "Version", 84, 0.75 },
 	{ "Description", 124, 0.8 }, { "Managers", 208, 0.65 }, { "Hosts", 244, 0.65 },
-	{ "Install", 290, 0.85 }
+	{ "Install", actionY, 0.85 }
 }
 for _, field in ipairs(fields) do
 	details[#details+1] = Def.BitmapText{
@@ -428,18 +441,18 @@ end
 af[#af+1] = details
 af[#af+1] = Def.BitmapText{
 	Name="Count", Font="Common Normal",
-	InitCommand=function(self) self:xy(margin+leftWidth/2, 391):zoom(0.65) end
+	InitCommand=function(self) self:xy(margin+leftWidth/2, panelBottom-13):zoom(0.65) end
 }
 af[#af+1] = Def.BitmapText{
 	Name="Status", Font="Common Normal",
 	InitCommand=function(self)
-		self:xy(_screen.cx, 422):zoom(0.7):_wrapwidthpixels(_screen.w-margin*2):maxheight(35/0.7)
+		self:xy(_screen.cx, _screen.h-51):zoom(0.7):_wrapwidthpixels(_screen.w-margin*2):maxheight(35/0.7)
 	end
 }
 af[#af+1] = Def.BitmapText{
 	Font="Common Normal",
 	InitCommand=function(self)
-		self:xy(_screen.cx, 462):zoom(0.65):maxwidth((_screen.w-margin*2)/0.65):settext(Text("HelpText"))
+		self:xy(_screen.cx, _screen.h-18):zoom(0.65):maxwidth((_screen.w-margin*2)/0.65):settext(Text("HelpText"))
 	end
 }
 
