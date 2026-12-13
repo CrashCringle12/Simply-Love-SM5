@@ -717,6 +717,13 @@ local Overrides = {
 	},
 	-------------------------------------------------------------------------
 	MeasureLines = {
+        -- Preserve profile values while displaying meter-relative names.
+        Choices = function() return {
+            THEME:GetString("OptionNames", "Off"),
+            THEME:GetString("OptionNames", "Measure"),
+            THEME:GetString("OptionNames", "Meter Beat"),
+            THEME:GetString("OptionNames", "Half Meter Beat")
+        } end,
 		Values = { "Off", "Measure", "Quarter", "Eighth" },
 	},
 	-------------------------------------------------------------------------

@@ -201,7 +201,7 @@ af2[#af2+1] = Def.ActorFrame{
 		RedrawCommand=function(self)
 			local textZoom = 0.8
 			local steps = GAMESTATE:GetCurrentSteps(player)
-			local breakdown = steps and steps:GetStreamBreakdown(player)
+			local breakdown = steps and GetChartStreamBreakdown(steps, player)
 			self:settext(GenerateBreakdownText(breakdown, 0))
 			local minimization_level = 1
 			while self:GetWidth() > (width/textZoom) and minimization_level < 4 do
@@ -298,7 +298,7 @@ for i, row in ipairs(layout) do
 					local techCounts = steps:GetTechCounts(player)
 					self:settext(techCounts:GetValue("TechCountsCategory_"..col))
 				else
-					local breakdown = steps:GetStreamBreakdown(player)
+					local breakdown = GetChartStreamBreakdown(steps, player)
 					local streamMeasures = breakdown.TotalStream
 					local totalMeasures = streamMeasures + breakdown.TotalBreak
 					if streamMeasures == 0 then

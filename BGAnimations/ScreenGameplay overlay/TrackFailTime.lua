@@ -107,7 +107,10 @@ local af = Def.Actor{
 				graphLabel = totalSeconds - deathSecond
 			end
 
-			local currentMeasure = math.floor(playerState:GetSongPosition():GetSongBeatVisible()/4)
+			local steps = GetCurrentChartSteps(player)
+			local measureData = GetChartMeasureData(steps, player)
+			local currentMeasure = math.floor(GetChartMeasurePosition(
+        measureData, playerState:GetSongPosition():GetSongBeatVisible()))
 
 			local storage = SL[pn].Stages.Stats[SL.Global.Stages.PlayedThisGame + 1]
 
@@ -116,19 +119,18 @@ local af = Def.Actor{
 			storage.GraphPercentage = graphPercentage
 			storage.GraphLabel = graphLabel
 
-			local steps = GetCurrentChartSteps(player)
-			local notesPerMeasure = steps:GetNotesPerMeasure(player)
+			local notesPerMeasure = measureData.Densities
+			storage.DeathMeasures = nil
 			local measureCounter = SL[pn].ActiveModifiers.MeasureCounter
 			local notesThreshold = measureCounter and measureCounter ~= "None" and tonumber(measureCounter:match("%d+"))
 
-			-- find out if this measure was a stream (16ths or higher)
-			-- TODO: Use notesThreshold instead of hardcoding 16.
-			if notesThreshold and notesPerMeasure[currentMeasure+1] and notesPerMeasure[currentMeasure+1] >= 16 then
+			-- Use the selected density threshold, normalized to four quarter notes.
+			if notesThreshold and notesPerMeasure[currentMeasure+1] and notesPerMeasure[currentMeasure+1] >= notesThreshold then
 				local measures = GetStreamSequences(notesPerMeasure, notesThreshold)
 
 				-- find out which measure the fail was 
 				for i=1,#measures do
-					if currentMeasure >= measures[i].streamStart and currentMeasure < measures[i].streamEnd  then
+					if not measures[i].isBreak and currentMeasure >= measures[i].streamStart and currentMeasure < measures[i].streamEnd then
 						local streamRun = currentMeasure - measures[i].streamStart + 1
 						local streamTotal = measures[i].streamEnd - measures[i].streamStart
 						storage.DeathMeasures = string.format("%s/%s", streamRun, streamTotal)

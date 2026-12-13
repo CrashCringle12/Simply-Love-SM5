@@ -1,3 +1,54 @@
+-- Musical-measure analysis is separate from the engine's legacy four-beat cache.
+-- Keep the most recently requested chart per player; do not parse during updates.
+local musicalMeasureCache = {}
+GetChartMeasureData = function(steps, player)
+  if not steps then return {Starts={}, Ends={}, Densities={}} end
+  local timing = steps:GetTimingData()
+  local parts = {tostring(steps:GetHash())}
+  for _, method in ipairs({"GetTimeSignatures", "GetWarps", "GetFakes"}) do
+    if timing[method] then
+      for _, segment in ipairs(timing[method](timing)) do
+        parts[#parts+1] = type(segment) == "table" and table.concat(segment, "=") or tostring(segment)
+      end
+    end
+    parts[#parts+1] = method
+  end
+  local key = table.concat(parts, ";")
+  local cached = musicalMeasureCache[player]
+  if cached and cached.steps == steps and cached.key == key then return cached.data end
+  local data
+  if steps.GetMusicalMeasureData then
+    data = steps:GetMusicalMeasureData(player)
+  else
+    -- Compatibility with unpatched engines: their analysis only provides 4-beat blocks.
+    data = {Starts={}, Ends={}, Densities=steps:GetNotesPerMeasure(player),
+            Breakdown=steps:GetStreamBreakdown(player)}
+    for i in ipairs(data.Densities) do
+      data.Starts[i], data.Ends[i] = (i-1)*4, i*4
+    end
+  end
+  musicalMeasureCache[player] = {steps=steps, key=key, data=data}
+  return data
+end
+
+GetChartStreamBreakdown = function(steps, player)
+  return GetChartMeasureData(steps, player).Breakdown
+end
+
+-- Zero-based musical measure position. Signature changes start a new measure.
+GetChartMeasurePosition = function(data, beat)
+  if #data.Starts == 0 then return 0 end
+  if beat < data.Starts[1] then
+    return (beat-data.Starts[1]) / (data.Ends[1]-data.Starts[1])
+  end
+  local low, high = 1, #data.Starts
+  while low < high do
+    local middle = math.floor((low+high+1)/2)
+    if data.Starts[middle] <= beat then low = middle else high = middle-1 end
+  end
+  return low-1 + (beat-data.Starts[low])/(data.Ends[low]-data.Starts[low])
+end
+
 -- ----------------------------------------------------------------
 -- This file (SL-ChartParserHelpers.lua) contains helpers for deriving
 -- auxiliary data from a chart's engine-cached notes-per-measure values.
@@ -41,7 +92,7 @@ GetStreamSequences = function(notesPerMeasure, notesThreshold)
 	end
 
 	-- Which sequences of measures are considered a stream?
-	for k, curVal in pairs(streamMeasures) do
+	for k, curVal in ipairs(streamMeasures) do
 		local nextVal = streamMeasures[k+1] and streamMeasures[k+1] or -1
 
 		-- Are we still in sequence?

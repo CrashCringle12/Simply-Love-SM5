@@ -25,7 +25,7 @@ return LoadFont("Common Normal")..{
 	OnCommand=function(self)
         local textZoom = 0.7
         local steps = GAMESTATE:GetCurrentSteps(player)
-        local breakdown = steps:GetStreamBreakdown(player)
+        local breakdown = GetChartStreamBreakdown(steps, player)
         self:settext(GenerateBreakdownText(breakdown, 0))
         local minimization_level = 1
         while self:GetWidth() > (width/textZoom) and minimization_level < 4 do

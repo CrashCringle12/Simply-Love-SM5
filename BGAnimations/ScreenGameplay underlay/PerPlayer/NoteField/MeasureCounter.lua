@@ -12,7 +12,7 @@ end
 -- -----------------------------------------------------------------------
 
 local PlayerState = GAMESTATE:GetPlayerState(player)
-local measures, prevMeasure, streamIndex
+local measures, measureData, prevMeasure, streamIndex
 -- Collection of the BitmapText actors used for the measure counters.
 local bmt = {}
 
@@ -25,29 +25,16 @@ local lookAhead = mods.HideLookahead and 0 or 3
 -- We'll want to reset each of these values for each new song in the case of CourseMode
 local InitializeMeasureCounter = function()
 	local steps = GetCurrentChartSteps(player)
-	local notesPerMeasure = steps:GetNotesPerMeasure(player)
+	measureData = GetChartMeasureData(steps, player)
+	local notesPerMeasure = measureData.Densities
 	local notesThreshold = tonumber(mods.MeasureCounter:match("%d+"))
 	measures = GetStreamSequences(notesPerMeasure, notesThreshold)
 	streamIndex = 1
-	prevMeasure = -1
+	prevMeasure = nil
 
 	for actor in ivalues(bmt) do
 		actor:visible(true)
 	end
-end
-
--- Returns whether or not we've reached the end of this stream segment.
-local IsEndOfStream = function(currMeasure, Measures, streamIndex)
-	if Measures[streamIndex] == nil then return false end
-
-	-- a "segment" can be either stream or rest
-	local segmentStart = Measures[streamIndex].streamStart
-	local segmentEnd   = Measures[streamIndex].streamEnd
-
-	local currStreamLength = segmentEnd - segmentStart
-	local currCount = math.floor(currMeasure - segmentStart) + 1
-
-	return currCount > currStreamLength
 end
 
 local GetTextForMeasure = function(currMeasure, Measures, streamIndex, isLookAhead)
@@ -56,13 +43,13 @@ local GetTextForMeasure = function(currMeasure, Measures, streamIndex, isLookAhe
 			-- Measures[1] is guaranteed to exist as we check for non-empty tables at the start of Update() below.
 			if not Measures[1].isBreak then
 				-- currMeasure can be negative. If the first thing is a stream, then denote that "negative space" as a rest.
-				return "(" .. math.floor(currMeasure * -1) + 1 .. ")"
+				return "(" .. -currMeasure .. ")"
 			else
 				-- If the first thing is a break, then add the negative space to the existing break count
 				local segmentStart = Measures[1].streamStart
 				local segmentEnd   = Measures[1].streamEnd
 				local currStreamLength = segmentEnd - segmentStart
-				return "(" .. math.floor(currMeasure * -1) + 1 + currStreamLength .. ")"
+				return "(" .. -currMeasure + currStreamLength .. ")"
 			end
 		else
 			if not Measures[1].isBreak then
@@ -104,17 +91,14 @@ local Update = function(self, delta)
 	-- Check to make sure we even have any streams populated to display.
 	if not measures or #measures == 0 then return end
 
-	-- Things to look into:
-	-- 1. Does PlayerState:GetSongPosition() take split timing into consideration?  Do we need to?
-	-- 2. This assumes each measure is comprised of exactly 4 beats.  Is it safe to assume this?
-	local currMeasure = (math.floor(PlayerState:GetSongPosition():GetSongBeatVisible()))/4
+	local currMeasure = math.floor(GetChartMeasurePosition(
+    measureData, PlayerState:GetSongPosition():GetSongBeatVisible()))
 
-	-- If a new measure has occurred
-	if currMeasure > prevMeasure then
+	if currMeasure ~= prevMeasure then
 		prevMeasure = currMeasure
-
-		-- If we've reached the end of the stream, we want to get values for the next stream.
-		if IsEndOfStream(currMeasure, measures, streamIndex) then
+		-- Recompute the segment after seeks, backwards movement, and skipped bars.
+		streamIndex = 1
+		while measures[streamIndex] and currMeasure >= measures[streamIndex].streamEnd do
 			streamIndex = streamIndex + 1
 		end
 
@@ -126,12 +110,18 @@ local Update = function(self, delta)
 			local adjustedIndex = lookAhead+2-i
 			local text = GetTextForMeasure(currMeasure, measures, streamIndex + i - 1, isLookAhead)
 			bmt[adjustedIndex]:settext(text)
+            local displayIndex = streamIndex + i - 1
+            if currMeasure < 0 and not measures[1].isBreak then
+                displayIndex = displayIndex - 1
+            end
+            local segment = measures[displayIndex]
+			bmt[adjustedIndex]:visible(text ~= "")
 			-- We can hit nil when we've run out of streams/breaks for the song. Just hide these BMTs.
-			if measures[streamIndex + i - 1] == nil then
+			if text == "" then
 				bmt[adjustedIndex]:visible(false)
 
 			-- rest count
-			elseif measures[streamIndex + i - 1].isBreak then
+			elseif not segment or segment.isBreak then
 				-- Make rest lookaheads be lighter than active rests.
 				if not isLookAhead then
 					bmt[adjustedIndex]:diffuse(0.5, 0.5, 0.5 ,1)
