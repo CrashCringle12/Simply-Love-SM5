@@ -1,4 +1,4 @@
-local api = "https://api.github.com/repos/Simply-Love/Simply-Love-Modules"
+local api = "https://api.github.com/repos/CrashCringle12/Simply-Love-Modules"
 local provider = {}
 
 local function NewOperation()
@@ -61,7 +61,7 @@ local function ReadString(source, position)
 	end
 end
 
-local function ReadHosts(source, position)
+local function ReadStringList(source, position)
 	if source:sub(position, position) ~= "{" then return end
 	local hosts = {}
 	position = position + 1
@@ -83,9 +83,40 @@ local function ReadHosts(source, position)
 	end
 end
 
+local function ReadRequirements(source, position)
+	if source:sub(position, position) ~= "{" then return { Invalid=true } end
+	local requirements = {}
+	position = position + 1
+	while position <= #source do
+		local rest = source:sub(position)
+		local space = rest:match("^[%s,]+")
+		if space then
+			position = position + #space
+		elseif rest:sub(1, 1) == "}" then
+			return requirements, position+1
+		elseif rest:sub(1, 2) == "--" then
+			local comment, finish = ReadString(source, position+2)
+			position = comment and finish or (source:find("\n", position, true) or #source)+1
+		else
+			local field, offset = rest:match("^([%a_][%w_]*)%s*=%s*()")
+			if not field then break end
+			local value, finish
+			if field == "Modules" then
+				value, finish = ReadStringList(source, position+offset-1)
+			elseif field == "Game" or field == "MinGameVersion" or field == "MaxGameVersion" then
+				value, finish = ReadString(source, position+offset-1)
+			end
+			if not value then break end
+			requirements[field] = value
+			position = finish
+		end
+	end
+	return { Invalid=true }
+end
+
 local function ReadModuleInfo(source)
 	local info = {}
-	local fields = { Name=true, Description=true, Author=true, Version=true, Updated=true, RequiredHosts=true }
+	local fields = { Name=true, Description=true, Author=true, Version=true, Updated=true, RequiredHosts=true, Requirements=true }
 	local _, position = source:find("%f[%w_]ModuleInfo%s*=%s*{")
 	if position then
 		position = position + 1
@@ -102,7 +133,11 @@ local function ReadModuleInfo(source)
 				if not field then break end
 				local value, finish = ReadString(source, position+offset-1)
 				if not value and field == "RequiredHosts" then
-					value, finish = ReadHosts(source, position+offset-1)
+					value, finish = ReadStringList(source, position+offset-1)
+				end
+				if field == "Requirements" then
+					value, finish = ReadRequirements(source, position+offset-1)
+					if not finish then info.Requirements = value; break end
 				end
 				if not value then break end
 				if fields[field] then info[field] = value end
@@ -117,7 +152,10 @@ local function ReadModuleInfo(source)
 			if finish then
 				info[field] = ReadString(source, finish+1)
 				if not info[field] and field == "RequiredHosts" then
-					info[field] = ReadHosts(source, finish+1)
+					info[field] = ReadStringList(source, finish+1)
+				end
+				if field == "Requirements" then
+					info[field] = ReadRequirements(source, finish+1)
 				end
 			end
 		end

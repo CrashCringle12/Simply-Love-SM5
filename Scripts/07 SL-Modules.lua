@@ -18,3 +18,80 @@ function GetModuleEntries()
 	end
 	return entries
 end
+
+-- Compare release versions, including prereleases such as 1.4.0-BETA.
+local function ParseModuleVersion(version)
+	if type(version) ~= "string" then return end
+	local major, minor, patch, suffix = version:match("^(%d+)%.(%d+)%.(%d+)(.*)$")
+	if not major then return end
+	suffix = suffix:gsub("%+.*$", "")
+	if suffix ~= "" and not suffix:match("^%-[%w.%-]+$") then return end
+	local result = { tonumber(major), tonumber(minor), tonumber(patch), Prerelease={} }
+	for part in suffix:gmatch("[^.]+") do
+		if #result.Prerelease == 0 then part = part:sub(2) end
+		result.Prerelease[#result.Prerelease+1] = part
+	end
+	return result
+end
+
+local function CompareModuleVersions(a, b)
+	for i=1,3 do
+		if a[i] ~= b[i] then return a[i] < b[i] and -1 or 1 end
+	end
+	local left, right = a.Prerelease, b.Prerelease
+	if #left == 0 and #right > 0 then return 1 end
+	if #right == 0 and #left > 0 then return -1 end
+	for i=1,math.max(#left, #right) do
+		if not left[i] then return -1 end
+		if not right[i] then return 1 end
+		if left[i] ~= right[i] then
+			local x, y = tonumber(left[i]), tonumber(right[i])
+			if x and y then return x < y and -1 or 1 end
+			if x then return -1 end
+			if y then return 1 end
+			return left[i] < right[i] and -1 or 1
+		end
+	end
+	return 0
+end
+
+-- Requirements describe installation eligibility; they do not execute code.
+function GetModuleRequirementErrors(info)
+	local requirements = info and info.Requirements
+	if requirements == nil then return {} end
+	local function Text(key) return THEME:GetString("ScreenSelectModule", key) end
+	if type(requirements) ~= "table" or requirements.Invalid then return { Text("InvalidRequirements") } end
+	local errors = {}
+	for key in pairs(requirements) do
+		if key ~= "Game" and key ~= "MinGameVersion" and key ~= "MaxGameVersion" and key ~= "Modules" then
+			return { Text("InvalidRequirements") }
+		end
+	end
+	if requirements.Game ~= nil then
+		if type(requirements.Game) ~= "string" then return { Text("InvalidRequirements") } end
+		if requirements.Game ~= ProductFamily() then errors[#errors+1] = Text("RequiresGame") .. ": " .. requirements.Game end
+	end
+	local current = ParseModuleVersion(ProductVersion())
+	for _, bound in ipairs({ "MinGameVersion", "MaxGameVersion" }) do
+		if requirements[bound] ~= nil then
+			local version = ParseModuleVersion(requirements[bound])
+			if not current or not version then return { Text("InvalidRequirements") } end
+			local comparison = CompareModuleVersions(current, version)
+			if (bound == "MinGameVersion" and comparison < 0) or (bound == "MaxGameVersion" and comparison > 0) then
+				errors[#errors+1] = Text(bound) .. ": " .. requirements[bound]
+			end
+		end
+	end
+	if requirements.Modules ~= nil then
+		if type(requirements.Modules) ~= "table" then return { Text("InvalidRequirements") } end
+		local installed = {}
+		for _, entry in ipairs(GetModuleEntries()) do installed[entry.Name] = true end
+		for _, id in ipairs(requirements.Modules) do
+			if type(id) ~= "string" or id == "" or id:find("[/\\:%c]") or id == "." or id == ".." then
+				return { Text("InvalidRequirements") }
+			end
+			if not installed[id] then errors[#errors+1] = Text("RequiresModule") .. ": " .. id end
+		end
+	end
+	return errors
+end

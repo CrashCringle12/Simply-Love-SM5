@@ -1,14 +1,15 @@
 local provider = LoadActor("./Provider.lua")
 -- Temporary display data for testing the module browser.
 local testData = {
-	Enabled = true,
+	Enabled = false,
 	-- Set true to show only the dummy entries, without contacting GitHub.
 	OnlyDummyModules = false,
 
 	-- Add as many entries as needed to test scrolling and text layout.
-	-- Install/uninstall controls only toggle an in-memory state for these entries.
+	-- Installation only changes an in-memory state for these entries.
 	-- Dummies can also set Usage={Managers={"GAMESTATE", "NETWORK"}, UsesNetwork=true}.
 	-- Hosts go in Info.RequiredHosts={"api.example.com"}.
+	-- Requirements go in Info.Requirements={Modules={"OtherModule.lua"}, MinGameVersion="1.2.0"}.
 	Modules = {
 		{
 			Id = "ArrowCloud",
@@ -144,8 +145,10 @@ local function Refresh()
 			actors.name:settext(name and name ~= "" and name or module.Id:gsub("%.lua$", ""))
 			SetVersionText(actors.version, module, false)
 			local installed = Installed(module)
-			actors.action:diffuse(installed and color("#F05B65") or color("#5CD98A"))
-			if installed then
+			local unavailable = module.InstallError or #GetModuleRequirementErrors(module.Info) > 0
+			actors.action:visible(not installed)
+			actors.action:diffuse(unavailable and color("#F05B65") or color("#5CD98A"))
+			if unavailable then
 				actors.firstBar:xy(0, 0):zoomto(3, 15):rotationz(45)
 				actors.secondBar:xy(0, 0):zoomto(3, 15):rotationz(-45)
 			else
@@ -179,12 +182,15 @@ local function Refresh()
 		details:GetChild("Hosts"):settext(Text("RequiredHosts") .. ":\n" .. hostText)
 		details:GetChild("Hosts"):diffuse(network and color("#F4BE63") or color("#999999"))
 		local installed = Installed(module)
+		local errors = GetModuleRequirementErrors(module.Info)
 		details:GetChild("Install"):settext(busy and Text("Downloading") or
-			(confirming and Text(installed and "ConfirmUninstall" or "ConfirmInstall") or
-			Text(installed and (module.PreviewOnly and "Uninstall" or "Installed") or "Install")))
+			Text(installed and "Installed" or (#errors > 0 and "RequirementsNotMet" or (confirming and "ConfirmInstall" or "Install"))))
+		if status == "" then
+			frame:GetChild("Status"):settext(#errors > 0 and table.concat(errors, "; ") or (module.InstallError or ""))
+		end
 	end
 	frame:GetChild("Count"):settext(#modules > 0 and (selected .. " / " .. #modules) or "")
-	frame:GetChild("Status"):settext(status)
+	if status ~= "" or not module then frame:GetChild("Status"):settext(status) end
 end
 
 local function LoadCatalog()
@@ -234,14 +240,18 @@ local function ChangeInstallation()
 	local module = modules[selected]
 	if not module or busy then return end
 	local installed = Installed(module)
-	if installed and not module.PreviewOnly then
-		status = Text("UninstallUnavailable")
+	if installed then return end
+	local errors = GetModuleRequirementErrors(module.Info)
+	if #errors > 0 then
+		confirming = false
+		status = table.concat(errors, "; ")
 		Refresh()
 		return
 	end
-	if not installed and not module.PreviewOnly then
+	if not module.PreviewOnly then
 		for _, file in ipairs(module.Files) do
 			if FILEMAN:DoesFileExist(installDirectory .. file.Path) then
+				module.InstallError = Text("ExistingFiles")
 				status = Text("ExistingFiles")
 				Refresh()
 				return
@@ -250,18 +260,20 @@ local function ChangeInstallation()
 	end
 	if not confirming then
 		confirming = true
-		status = Text(installed and "UninstallNotice" or "InstallNotice")
+		status = Text("InstallNotice")
 		Refresh()
 		return
 	end
 	confirming = false
 	if module.PreviewOnly then
-		module.TestInstalled = not installed
-		status = Text(installed and "UninstalledNotice" or "InstalledNotice")
+		module.TestInstalled = true
+		module.InstallError = nil
+		status = Text("InstalledNotice")
 		Refresh()
 		return
 	end
 	busy = true
+	module.InstallError = nil
 	status = Text("Downloading")
 	Refresh()
 	local staged = {}
@@ -290,7 +302,8 @@ local function ChangeInstallation()
 			end
 		end
 		busy = false
-		status = success and Text("InstalledNotice") or ErrorText(error or "WriteError", detail)
+		module.InstallError = not success and ErrorText(error or "WriteError", detail) or nil
+		status = success and Text("InstalledNotice") or module.InstallError
 		Refresh()
 	end)
 end
