@@ -313,6 +313,13 @@ input = function(event)
 	local button = event.GameButton
 	local firstPress = event.type == "InputEventType_FirstPress"
 	if not firstPress and event.type ~= "InputEventType_Repeat" then return false end
+	if firstPress and event.DeviceInput then
+		if event.DeviceInput.button == "DeviceButton_mousewheel up" then
+			button = "MenuUp"
+		elseif event.DeviceInput.button == "DeviceButton_mousewheel down" then
+			button = "MenuDown"
+		end
+	end
 	if firstPress and not busy and event.DeviceInput and
 		event.DeviceInput.button == "DeviceButton_left mouse button" then
 		local x, y = INPUTFILTER:GetMouseX(), INPUTFILTER:GetMouseY()
