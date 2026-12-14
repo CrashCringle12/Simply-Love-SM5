@@ -3,6 +3,8 @@ local NumPanes = SL.Global.GameMode=="Casual" and 1 or 8
 
 local InputHandler = nil
 local EventOverlayInputHandler = nil
+local moduleOverlayOpen = false
+local eventOverlayPending = false
 
 if ThemePrefs.Get("WriteCustomScores") then
 	WriteScores()
@@ -21,6 +23,7 @@ if SL.Global.GameMode ~= "Casual" then
 		PROFILEMAN:SaveMachineProfile()
 	end
 	t.DirectInputToEngineCommand=function(self)
+		if moduleOverlayOpen then return end
 		SCREENMAN:GetTopScreen():RemoveInputCallback(EventOverlayInputHandler)
 		SCREENMAN:GetTopScreen():AddInputCallback(InputHandler)
 
@@ -29,12 +32,34 @@ if SL.Global.GameMode ~= "Casual" then
 		end
 	end
 	t.DirectInputToEventOverlayHandlerCommand=function(self)
+		if moduleOverlayOpen then
+			eventOverlayPending = true
+			return
+		end
 		SCREENMAN:GetTopScreen():RemoveInputCallback(InputHandler)
 		SCREENMAN:GetTopScreen():AddInputCallback(EventOverlayInputHandler)
 
 		for player in ivalues(PlayerNumber) do
 			SCREENMAN:set_input_redirected(player, true)
 		end
+	end
+	-- Module overlays provide their own input callback while these handlers are paused.
+	t.DirectInputToModuleOverlayCommand=function(self)
+		moduleOverlayOpen = true
+		SCREENMAN:GetTopScreen():RemoveInputCallback(InputHandler)
+		SCREENMAN:GetTopScreen():RemoveInputCallback(EventOverlayInputHandler)
+		for player in ivalues(PlayerNumber) do
+			SCREENMAN:set_input_redirected(player, true)
+		end
+	end
+	t.DirectInputFromModuleOverlayCommand=function(self)
+		if not moduleOverlayOpen then return end
+		moduleOverlayOpen = false
+		local eventOverlay = self:GetChild("AutoSubmitMaster")
+		eventOverlay = eventOverlay and eventOverlay:GetChild("EventOverlay")
+		local resumeEvent = eventOverlayPending or (eventOverlay and eventOverlay:GetVisible())
+		eventOverlayPending = false
+		self:playcommand(resumeEvent and "DirectInputToEventOverlayHandler" or "DirectInputToEngine")
 	end
 else
 	t.OnCommand=function(self)

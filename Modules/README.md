@@ -26,6 +26,32 @@ t[Branch.GameplayScreen()] = Def.ActorFrame {
 return t
 ```
 
+## Evaluation panes
+
+Listen for `EvaluationPanes` to change the ordered list before panes load:
+
+```lua
+t.ScreenEvaluationStage = Def.ActorFrame{
+    ModuleCommand=function(self) end,
+    EvaluationPanesMessageCommand=function(self, params)
+        table.insert(params.Panes, {
+            Name="MyModuleScores",
+            Load=function(args) return LoadActor("/"..THEME:GetCurrentThemeDirectory().."Modules/MyModule/Scores.lua", args) end
+        })
+    end
+}
+```
+
+Each definition needs a unique `Name` and a `Load` function. `args` contains
+the player, controller side, and optional shared computed data. Return `nil`
+to omit a pane. The theme handles horizontal placement and Left/Right navigation.
+
+For a popup with its own input callback, call `DirectInputToModuleOverlay`
+on evaluation's `ScreenEval Common` actor before opening it. Call
+`DirectInputFromModuleOverlay` after closing it. These commands pause the
+theme's pane/event input handlers and restore them afterward. Check that
+the commands exist when supporting themes without these hooks.
+
 ## Module information
 
 Modules can include a `ModuleInfo` table alongside their screen actors:
