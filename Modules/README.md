@@ -133,5 +133,6 @@ reopening the browser. Ctrl+R forces a refresh; an open browser refreshes when
 the cache expires. A failed refresh keeps the cached list and shows the error.
 Files are staged under `Save/ModuleBrowser/`; supporting files are copied
 before the entry point. Installed modules are not overwritten.
+Newly installed modules load when you leave the module browser.
 
 In the above example, we will simply SystemMessage a string once we load `ScreenSelectMusic` and `ScreenGameplay` respectively.

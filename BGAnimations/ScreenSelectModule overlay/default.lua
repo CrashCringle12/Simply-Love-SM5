@@ -1,58 +1,27 @@
 local provider = LoadActor("./Provider.lua")
 -- Temporary display data for testing the module browser.
 local testData = {
-	Enabled = false,
+	Enabled = true,
 	-- Set true to show only the dummy entries, without contacting GitHub.
 	OnlyDummyModules = false,
-
-	-- Add as many entries as needed to test scrolling and text layout.
-	-- Installation only changes an in-memory state for these entries.
-	-- Dummies can also set Usage={Managers={"GAMESTATE", "NETWORK"}, UsesNetwork=true}.
-	-- Hosts go in Info.RequiredHosts={"api.example.com"}.
-	-- Requirements go in Info.Requirements={Modules={"OtherModule.lua"}, MinGameVersion="1.2.0"}.
 	Modules = {
 		{
-			Id = "ArrowCloud",
+			Id = "IncompatibleExample",
 			Info = {
-				Name = "Arrow Cloud Integration",
-				Description = "This is a Test Description of Arrow Cloud. Yinga Finga Binga apple sauce",
-				Author = "Wafles",
-				Version = "1.2",
-				Updated = "2026-10-24"
-			}
+				Name = "Incompatible Module Example",
+				Description = "A preview entry that is always incompatible with ITGmania. It cannot be installed.",
+				Author = "Example",
+				Version = "1.0.0",
+				Updated = "2026-12-15",
+				Incompatible = { Game="ITGmania", Modules={ "UnsupportedModuleShop.lua" } },
+				RequiredHosts = {
+					"first.example.com", "second.example.com", "third.example.com",
+					"fourth.example.com", "fifth.example.com", "sixth.example.com",
+				},
+			},
 		},
-		{
-			Id = "LongDescription",
-			Installed = true,
-			Info = {
-				Name = "Rainbow Brackets",
-				Description = "What will we do with the drunken sailor? MUSTARDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD ok testeroni bagels APPLESSSSSSSSSSSS. i am the cringle man.",
-				Author = "Ghost of Christmas",
-				Version = "2.0-preview",
-				Updated = "2026-10-24"
-			}
-		}
 	},
-
-	-- Keys are the real module IDs shown by the provider (usually filenames).
-	-- Only the fields specified here override the displayed information.
-	-- Downloads and installation paths are unchanged.
-	Overrides = {
-		["ITLRankingSort.lua"] = {
-			Name = "ITL Ranking Sort",
-			Description = "Test description for an existing module.",
-			Author = "Crash Cringle",
-			Version = "2.3",
-			Updated = "2026-05-12"
-		},
-		["ScreenSwitcher.lua"] = {
-			Name = "Screen Switcher",
-			Description = "Test description for an existing module.",
-			Author = "Test Author",
-			Version = "1.2",
-			Updated = "2026-10-24"
-		}
-	}
+	Overrides = {},
 }
 local modules = {}
 local selected = 1
@@ -65,6 +34,7 @@ local active = true
 local status = ""
 local refreshAt = math.huge
 local controlButtons = {}
+local reloadModules = false
 local installDirectory = THEME:GetCurrentThemeDirectory() .. "Modules/"
 local margin = 24
 local top = 92
@@ -75,6 +45,7 @@ local actionY = panelBottom-top-30
 local leftWidth = math.floor(_screen.w * 0.35)
 local rightX = margin + leftWidth + 20
 local rightWidth = _screen.w - rightX - margin
+local hostListHeight = 64
 local rows = {}
 local input
 
@@ -317,6 +288,7 @@ local function ChangeInstallation()
 		end
 		if success then
 			module.Installed = true
+			reloadModules = true
 			SL.ModuleInfo[module.Id] = module.Info or {}
 			RegisterModuleHosts(module.Info)
 		end
@@ -419,6 +391,13 @@ local af = Def.ActorFrame{
 		self:SetUpdateFunction(nil)
 		if operation then operation:Cancel() end
 		if screen then screen:RemoveInputCallback(input) end
+		if reloadModules then
+			reloadModules = false
+			-- Rebuild the system overlay so its module loader picks up the installed files.
+			THEME:ReloadMetrics()
+			SCREENMAN:ReloadOverlayScreens()
+			MESSAGEMAN:Broadcast("ScreenChanged")
+		end
 	end
 }
 
@@ -474,8 +453,8 @@ local details = Def.ActorFrame{
 }
 local fields = {
 	{ "Name", 10, 1 }, { "Filename", 35, 0.65 },
-	{ "Author", 64, 0.75 }, { "Version", 84, 0.75 },
-	{ "Description", 124, 0.8 }, { "Managers", 208, 0.65 },
+	{ "Author", 58, 0.75 }, { "Version", 78, 0.75 },
+	{ "Description", 108, 0.8 }, { "Managers", 162, 0.65 },
 	{ "Install", actionY, 0.85 }
 }
 for _, field in ipairs(fields) do
@@ -485,7 +464,7 @@ for _, field in ipairs(fields) do
 		InitCommand=function(self)
 			self:y(field[2]):halign(0):valign(0):zoom(field[3])
 			if field[1] == "Description" then
-				self:_wrapwidthpixels(rightWidth):maxheight(72/field[3])
+				self:_wrapwidthpixels(rightWidth):maxheight(48/field[3])
 			elseif field[1] == "Managers" then
 				self:_wrapwidthpixels(rightWidth):maxheight(28/field[3])
 			else
@@ -497,17 +476,17 @@ for _, field in ipairs(fields) do
 end
 details[#details+1] = Def.ActorFrame{
 	Name="Hosts",
-	InitCommand=function(self) self:y(244) end,
+	InitCommand=function(self) self:y(194) end,
 	Def.BitmapText{
 		Name="Title", Font="Common Normal", Text=Text("RequiredHosts") .. ":",
 		InitCommand=function(self) self:align(0, 0):zoom(0.65):maxwidth(rightWidth/0.65) end,
 	},
-	-- Mask the scrolling list above and below its original 36-pixel area.
+	-- Show four hosts before scrolling the rest of the list.
 	Def.Quad{
 		InitCommand=function(self) self:y(16):align(0, 1):zoomto(rightWidth, _screen.h):MaskSource() end,
 	},
 	Def.Quad{
-		InitCommand=function(self) self:y(36):align(0, 0):zoomto(rightWidth, _screen.h):MaskSource() end,
+		InitCommand=function(self) self:y(16+hostListHeight):align(0, 0):zoomto(rightWidth, _screen.h):MaskSource() end,
 	},
 	Def.BitmapText{
 		Name="List", Font="Common Normal",
@@ -516,7 +495,7 @@ details[#details+1] = Def.ActorFrame{
 			if self.moduleId == params.Id and self:GetText() == params.Text then return end
 			self.moduleId = params.Id
 			self:stoptweening():y(16):settext(params.Text)
-			self.travel = math.max(0, self:GetZoomedHeight()-20)
+			self.travel = math.max(0, self:GetZoomedHeight()-hostListHeight)
 			self:playcommand("Scroll")
 		end,
 		ScrollCommand=function(self)
