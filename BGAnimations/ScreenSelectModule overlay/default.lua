@@ -63,6 +63,8 @@ local busy = false
 local confirming = false
 local active = true
 local status = ""
+local refreshAt = math.huge
+local controlButtons = {}
 local installDirectory = THEME:GetCurrentThemeDirectory() .. "Modules/"
 local margin = 24
 local top = 92
@@ -87,7 +89,8 @@ end
 
 local function Installed(module)
 	if module.PreviewOnly then return module.TestInstalled end
-	return module.Installed or FILEMAN:DoesFileExist(installDirectory .. module.EntryPoint)
+	return module.Installed or (SL.ModuleInfo and SL.ModuleInfo[module.Id] ~= nil) or
+		FILEMAN:DoesFileExist(installDirectory .. module.EntryPoint)
 end
 
 local function ApplyTestData(list)
@@ -145,8 +148,9 @@ local function Refresh()
 			actors.name:settext(name and name ~= "" and name or module.Id:gsub("%.lua$", ""))
 			SetVersionText(actors.version, module, false)
 			local installed = Installed(module)
-			local unavailable = module.InstallError or #GetModuleRequirementErrors(module.Info) > 0
-			actors.action:visible(not installed)
+			local conflicts = GetModuleRequirementErrors(module.Info, true)
+			local unavailable = module.InstallError or #GetModuleRequirementErrors(module.Info) > 0 or #conflicts > 0
+			actors.action:visible(not installed or #conflicts > 0)
 			actors.action:diffuse(unavailable and color("#F05B65") or color("#5CD98A"))
 			if unavailable then
 				actors.firstBar:xy(0, 0):zoomto(3, 15):rotationz(45)
@@ -179,12 +183,16 @@ local function Refresh()
 		local network = #hosts > 0 or (usage and usage.UsesNetwork)
 		local hostText = #hosts > 0 and table.concat(hosts, "\n") or
 			(network and ("! " .. Text("HostsUndeclared")) or Text("NotDeclared"))
-		details:GetChild("Hosts"):settext(Text("RequiredHosts") .. ":\n" .. hostText)
+		details:GetChild("Hosts"):GetChild("List"):playcommand("Set", { Id=module.Id, Text=hostText })
 		details:GetChild("Hosts"):diffuse(network and color("#F4BE63") or color("#999999"))
 		local installed = Installed(module)
 		local errors = GetModuleRequirementErrors(module.Info)
+		local conflicts = GetModuleRequirementErrors(module.Info, true)
+		for _, conflict in ipairs(conflicts) do errors[#errors+1] = conflict end
 		details:GetChild("Install"):settext(busy and Text("Downloading") or
-			Text(installed and "Installed" or (#errors > 0 and "RequirementsNotMet" or (confirming and "ConfirmInstall" or "Install"))))
+			Text(#conflicts > 0 and "Incompatible" or (installed and "Installed" or
+			(#errors > 0 and "RequirementsNotMet" or (confirming and "ConfirmInstall" or "Install")))))
+		details:GetChild("Install"):diffuse(#conflicts > 0 and color("#F05B65") or GetCurrentColor())
 		if status == "" then
 			frame:GetChild("Status"):settext(#errors > 0 and table.concat(errors, "; ") or (module.InstallError or ""))
 		end
@@ -193,14 +201,16 @@ local function Refresh()
 	if status ~= "" or not module then frame:GetChild("Status"):settext(status) end
 end
 
-local function LoadCatalog()
+local function LoadCatalog(force)
+	local selectedId = modules[selected] and modules[selected].Id
 	busy = true
 	status = Text("Loading")
 	Refresh()
-	local function ReceiveCatalog(list, error, detail)
+	local function ReceiveCatalog(list, error, detail, expires)
 		if not active then return end
 		operation = nil
 		busy = false
+		refreshAt = expires or GetTimeSinceStart()+3600
 		if not list then
 			modules = {}
 			status = ErrorText(error, detail)
@@ -226,13 +236,16 @@ local function LoadCatalog()
 		end
 		ApplyTestData(modules)
 		selected = 1
+		for index, module in ipairs(modules) do
+			if module.Id == selectedId then selected = index; break end
+		end
 		if list and #modules == 0 and not error then status = Text("Empty") end
 		Refresh()
 	end
 	if testData.Enabled and testData.OnlyDummyModules then
 		ReceiveCatalog({})
 	else
-		operation = provider.List(ReceiveCatalog)
+		operation = provider.List(ReceiveCatalog, force)
 	end
 end
 
@@ -242,6 +255,7 @@ local function ChangeInstallation()
 	local installed = Installed(module)
 	if installed then return end
 	local errors = GetModuleRequirementErrors(module.Info)
+	for _, conflict in ipairs(GetModuleRequirementErrors(module.Info, true)) do errors[#errors+1] = conflict end
 	if #errors > 0 then
 		confirming = false
 		status = table.concat(errors, "; ")
@@ -303,6 +317,7 @@ local function ChangeInstallation()
 		end
 		if success then
 			module.Installed = true
+			SL.ModuleInfo[module.Id] = module.Info or {}
 			RegisterModuleHosts(module.Info)
 		end
 		busy = false
@@ -314,9 +329,22 @@ end
 
 input = function(event)
 	if not active or SCREENMAN:GetTopScreen() ~= screen or screen:IsTransitioning() then return false end
+	local device = event.DeviceInput and event.DeviceInput.button
+	if device == "DeviceButton_left ctrl" or device == "DeviceButton_right ctrl" then
+		controlButtons[device] = event.type ~= "InputEventType_Release"
+		return true
+	end
 	local button = event.GameButton
 	local firstPress = event.type == "InputEventType_FirstPress"
 	if not firstPress and event.type ~= "InputEventType_Repeat" then return false end
+	if firstPress and device == "DeviceButton_r" and
+		(controlButtons["DeviceButton_left ctrl"] or controlButtons["DeviceButton_right ctrl"]) then
+		if not busy then
+			confirming = false
+			LoadCatalog(true)
+		end
+		return true
+	end
 	if firstPress and event.DeviceInput then
 		if event.DeviceInput.button == "DeviceButton_mousewheel up" then
 			button = "MenuUp"
@@ -380,10 +408,15 @@ local af = Def.ActorFrame{
 		screen = SCREENMAN:GetTopScreen()
 		screen:AddInputCallback(input)
 		self:queuecommand("LoadCatalog")
+		self:SetUpdateFunction(function()
+			if active and SCREENMAN:GetTopScreen() == screen and not busy and not confirming and
+				GetTimeSinceStart() >= refreshAt then LoadCatalog() end
+		end)
 	end,
 	LoadCatalogCommand=function(self) LoadCatalog() end,
 	OffCommand=function(self)
 		active = false
+		self:SetUpdateFunction(nil)
 		if operation then operation:Cancel() end
 		if screen then screen:RemoveInputCallback(input) end
 	end
@@ -442,7 +475,7 @@ local details = Def.ActorFrame{
 local fields = {
 	{ "Name", 10, 1 }, { "Filename", 35, 0.65 },
 	{ "Author", 64, 0.75 }, { "Version", 84, 0.75 },
-	{ "Description", 124, 0.8 }, { "Managers", 208, 0.65 }, { "Hosts", 244, 0.65 },
+	{ "Description", 124, 0.8 }, { "Managers", 208, 0.65 },
 	{ "Install", actionY, 0.85 }
 }
 for _, field in ipairs(fields) do
@@ -453,8 +486,8 @@ for _, field in ipairs(fields) do
 			self:y(field[2]):halign(0):valign(0):zoom(field[3])
 			if field[1] == "Description" then
 				self:_wrapwidthpixels(rightWidth):maxheight(72/field[3])
-			elseif field[1] == "Managers" or field[1] == "Hosts" then
-				self:_wrapwidthpixels(rightWidth):maxheight((field[1] == "Managers" and 28 or 36)/field[3])
+			elseif field[1] == "Managers" then
+				self:_wrapwidthpixels(rightWidth):maxheight(28/field[3])
 			else
 				self:maxwidth(rightWidth/field[3])
 			end
@@ -462,6 +495,38 @@ for _, field in ipairs(fields) do
 		end
 	}
 end
+details[#details+1] = Def.ActorFrame{
+	Name="Hosts",
+	InitCommand=function(self) self:y(244) end,
+	Def.BitmapText{
+		Name="Title", Font="Common Normal", Text=Text("RequiredHosts") .. ":",
+		InitCommand=function(self) self:align(0, 0):zoom(0.65):maxwidth(rightWidth/0.65) end,
+	},
+	-- Mask the scrolling list above and below its original 36-pixel area.
+	Def.Quad{
+		InitCommand=function(self) self:y(16):align(0, 1):zoomto(rightWidth, _screen.h):MaskSource() end,
+	},
+	Def.Quad{
+		InitCommand=function(self) self:y(36):align(0, 0):zoomto(rightWidth, _screen.h):MaskSource() end,
+	},
+	Def.BitmapText{
+		Name="List", Font="Common Normal",
+		InitCommand=function(self) self:align(0, 0):y(16):zoom(0.65):_wrapwidthpixels(rightWidth):MaskDest() end,
+		SetCommand=function(self, params)
+			if self.moduleId == params.Id and self:GetText() == params.Text then return end
+			self.moduleId = params.Id
+			self:stoptweening():y(16):settext(params.Text)
+			self.travel = math.max(0, self:GetZoomedHeight()-20)
+			self:playcommand("Scroll")
+		end,
+		ScrollCommand=function(self)
+			if self.travel <= 0 then return end
+			self:sleep(1.5):linear(self.travel/12):y(16-self.travel)
+				:sleep(1.5):linear(self.travel/12):y(16):queuecommand("Scroll")
+		end,
+		OffCommand=function(self) self:stoptweening() end,
+	},
+}
 af[#af+1] = details
 af[#af+1] = Def.BitmapText{
 	Name="Count", Font="Common Normal",

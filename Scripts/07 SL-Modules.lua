@@ -65,41 +65,63 @@ local function CompareModuleVersions(a, b)
 end
 
 -- Requirements describe installation eligibility; they do not execute code.
-function GetModuleRequirementErrors(info)
-	local requirements = info and info.Requirements
+function GetModuleRequirementErrors(info, incompatible)
+	local requirements = info and info[incompatible and "Incompatible" or "Requirements"]
 	if requirements == nil then return {} end
 	local function Text(key) return THEME:GetString("ScreenSelectModule", key) end
-	if type(requirements) ~= "table" or requirements.Invalid then return { Text("InvalidRequirements") } end
+	local invalid = Text(incompatible and "InvalidIncompatible" or "InvalidRequirements")
+	if type(requirements) ~= "table" or requirements.Invalid then return { invalid } end
 	local errors = {}
 	for key in pairs(requirements) do
 		if key ~= "Game" and key ~= "MinGameVersion" and key ~= "MaxGameVersion" and key ~= "Modules" then
-			return { Text("InvalidRequirements") }
+			return { invalid }
 		end
 	end
+	local gameMatches = true
 	if requirements.Game ~= nil then
-		if type(requirements.Game) ~= "string" then return { Text("InvalidRequirements") } end
-		if requirements.Game ~= ProductFamily() then errors[#errors+1] = Text("RequiresGame") .. ": " .. requirements.Game end
+		if type(requirements.Game) ~= "string" then return { invalid } end
+		gameMatches = requirements.Game == ProductFamily()
+		if not incompatible and not gameMatches then errors[#errors+1] = Text("RequiresGame") .. ": " .. requirements.Game end
 	end
 	local current = ParseModuleVersion(ProductVersion())
+	local versionMatches = true
+	local versions, bounds = {}, {}
 	for _, bound in ipairs({ "MinGameVersion", "MaxGameVersion" }) do
 		if requirements[bound] ~= nil then
 			local version = ParseModuleVersion(requirements[bound])
-			if not current or not version then return { Text("InvalidRequirements") } end
+			if not current or not version then return { invalid } end
+			versions[bound] = version
+			bounds[#bounds+1] = Text(bound) .. ": " .. requirements[bound]
 			local comparison = CompareModuleVersions(current, version)
 			if (bound == "MinGameVersion" and comparison < 0) or (bound == "MaxGameVersion" and comparison > 0) then
-				errors[#errors+1] = Text(bound) .. ": " .. requirements[bound]
+				versionMatches = false
+				if not incompatible then errors[#errors+1] = Text(bound) .. ": " .. requirements[bound] end
 			end
 		end
 	end
+	if incompatible then
+		if versions.MinGameVersion and versions.MaxGameVersion and
+			CompareModuleVersions(versions.MinGameVersion, versions.MaxGameVersion) > 0 then return { invalid } end
+		if (requirements.Game or #bounds > 0) and gameMatches and versionMatches then
+			local description = requirements.Game or ProductFamily()
+			if #bounds > 0 then description = description .. " (" .. table.concat(bounds, "; ") .. ")" end
+			errors[#errors+1] = Text("IncompatibleGame") .. ": " .. description
+		end
+	end
 	if requirements.Modules ~= nil then
-		if type(requirements.Modules) ~= "table" then return { Text("InvalidRequirements") } end
+		if type(requirements.Modules) ~= "table" then return { invalid } end
 		local installed = {}
+		for id in pairs(SL.ModuleInfo or {}) do installed[id] = true end
 		for _, entry in ipairs(GetModuleEntries()) do installed[entry.Name] = true end
 		for _, id in ipairs(requirements.Modules) do
 			if type(id) ~= "string" or id == "" or id:find("[/\\:%c]") or id == "." or id == ".." then
-				return { Text("InvalidRequirements") }
+				return { invalid }
 			end
-			if not installed[id] then errors[#errors+1] = Text("RequiresModule") .. ": " .. id end
+			if incompatible and installed[id] then
+				errors[#errors+1] = Text("IncompatibleModule") .. ": " .. id
+			elseif not incompatible and not installed[id] then
+				errors[#errors+1] = Text("RequiresModule") .. ": " .. id
+			end
 		end
 	end
 	return errors

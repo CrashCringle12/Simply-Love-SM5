@@ -120,7 +120,7 @@ end
 
 local function ReadModuleInfo(source)
 	local info = {}
-	local fields = { Name=true, Description=true, Author=true, Version=true, Updated=true, RequiredHosts=true, Requirements=true }
+	local fields = { Name=true, Description=true, Author=true, Version=true, Updated=true, RequiredHosts=true, Requirements=true, Incompatible=true }
 	local _, position = source:find("%f[%w_]ModuleInfo%s*=%s*{")
 	if position then
 		position = position + 1
@@ -139,9 +139,9 @@ local function ReadModuleInfo(source)
 				if not value and field == "RequiredHosts" then
 					value, finish = ReadStringList(source, position+offset-1)
 				end
-				if field == "Requirements" then
+				if field == "Requirements" or field == "Incompatible" then
 					value, finish = ReadRequirements(source, position+offset-1)
-					if not finish then info.Requirements = value; break end
+					if not finish then info[field] = value; break end
 				end
 				if not value then break end
 				if fields[field] then info[field] = value end
@@ -158,7 +158,7 @@ local function ReadModuleInfo(source)
 				if not info[field] and field == "RequiredHosts" then
 					info[field] = ReadStringList(source, finish+1)
 				end
-				if field == "Requirements" then
+				if field == "Requirements" or field == "Incompatible" then
 					info[field] = ReadRequirements(source, finish+1)
 				end
 			end
@@ -202,8 +202,25 @@ local function RawUrl(commit, path)
 	return "https://raw.githubusercontent.com/" .. repository .. "/" .. commit .. "/" .. encoded
 end
 
-function provider.List(callback)
+function provider.List(callback, force)
 	local operation = NewOperation()
+	SL.ModuleCatalogs = SL.ModuleCatalogs or {}
+	local key = table.concat({ repository, branch, directory }, "\n")
+	local cached = SL.ModuleCatalogs[key]
+	if not force and cached and GetTimeSinceStart()-cached.Time < 3600 then
+		callback(DeepCopy(cached.Modules), nil, nil, cached.Time+3600)
+		return operation
+	end
+	local receive = callback
+	callback = function(modules, error, detail)
+		local now = GetTimeSinceStart()
+		if modules then
+			SL.ModuleCatalogs[key] = { Modules=DeepCopy(modules), Time=now }
+		elseif cached then
+			modules = DeepCopy(cached.Modules)
+		end
+		receive(modules, error, detail, now+3600)
+	end
 	NETWORK:RegisterHost("api.github.com")
 	NETWORK:RegisterHost("raw.githubusercontent.com")
 	local function ReadTree(commit)

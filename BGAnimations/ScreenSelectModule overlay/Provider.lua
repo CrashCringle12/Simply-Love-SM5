@@ -1,6 +1,6 @@
 local provider = {}
 
-function provider.List(callback)
+function provider.List(callback, force)
 	local providers = {
 		LoadActor(THEME:GetPathB("ScreenSelectModule", "overlay/GitHub.lua")),
 	}
@@ -13,19 +13,22 @@ function provider.List(callback)
 	local modules, ids = {}, {}
 	local index = 1
 	local failure, failureDetail
+	local refreshAt = GetTimeSinceStart()+3600
 	local function ReadNext()
 		if operation.cancelled then return end
 		local source = providers[index]
 		if not source then
-			callback(#modules > 0 and modules or (not failure and {} or nil), failure, failureDetail)
+			callback(#modules > 0 and modules or (not failure and {} or nil), failure, failureDetail, refreshAt)
 			return
 		end
 		local current = index
-		local request = source.List(function(list, error, detail)
+		local request = source.List(function(list, error, detail, expires)
 			if operation.cancelled then return end
-			if not list then
+			if expires then refreshAt = math.min(refreshAt, expires) end
+			if error then
 				failure, failureDetail = error, detail
-			else
+			end
+			if list then
 				for _, module in ipairs(list) do
 					if not ids[module.Id] then
 						ids[module.Id] = true
@@ -36,7 +39,7 @@ function provider.List(callback)
 			end
 			index = index + 1
 			ReadNext()
-		end)
+		end, force)
 		if index == current then operation.request = request end
 	end
 	ReadNext()

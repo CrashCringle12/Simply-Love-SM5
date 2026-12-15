@@ -73,6 +73,20 @@ without executing the module. Missing fields display as Unknown; the list
 uses the filename when Name is missing. The loader also exposes installed
 metadata through `SL.ModuleInfo[filename]` (or the folder name for folder modules).
 
+`Requirements` and `Incompatible` accept `Modules`, `Game`, `MinGameVersion`,
+and `MaxGameVersion`. Requirements must be satisfied to install a module.
+An installed module listed in `Incompatible.Modules` blocks installation.
+The game and version fields together describe an incompatible version range;
+both bounds are inclusive. Either type of conflict shows an X and its reason.
+
+```lua
+Incompatible = {
+    Modules = { "OtherModule.lua" },
+    Game = "ITGmania",
+    MaxGameVersion = "1.2.0"
+}
+```
+
 `RequiredHosts` lists the hosts the module may contact. These declarations
 are shown with an exclamation mark; they do not grant network permission.
 The browser also lists engine managers referenced directly in the entry
@@ -98,7 +112,7 @@ for downloads. Duplicate module IDs use the first provider's entry.
 
 Providers return a table with two functions:
 
-- `List(callback)`: calls `callback(modules, errorKey, detail)`. Each module
+- `List(callback, force)`: calls `callback(modules, errorKey, detail, refreshAt)`. Each module
   contains `Id`, `EntryPoint` (relative to Modules), `Files` (tables with a
   relative `Path`), and `Info` (the metadata above). Optional `Usage` contains
   `Managers` (a list of names) and `UsesNetwork` (a boolean) from a source scan.
@@ -114,6 +128,9 @@ The GitHub provider reads the branch reference and file tree through the API,
 then reads module metadata from `raw.githubusercontent.com`. Browsing does not
 download module assets or archives. Installation downloads only the selected
 module's files from the same commit through `raw.githubusercontent.com`.
+Catalogs are cached for one hour during the game session, including when
+reopening the browser. Ctrl+R forces a refresh; an open browser refreshes when
+the cache expires. A failed refresh keeps the cached list and shows the error.
 Files are staged under `Save/ModuleBrowser/`; supporting files are copied
 before the entry point. Installed modules are not overwritten.
 
