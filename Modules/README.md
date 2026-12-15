@@ -88,7 +88,9 @@ Incompatible = {
 ```
 
 `RequiredHosts` lists the hosts the module may contact. These declarations
-are shown with an exclamation mark; they do not grant network permission.
+are shown with an exclamation mark. Installing or loading a module also adds
+these hosts to Network Permissions.
+Registration does not grant permission; approve hosts in the operator menu.
 The browser also lists engine managers referenced directly in the entry
 file, excluding comments and strings. This scan does not follow aliases
 through helper files or resolve generated hostnames. A reference to

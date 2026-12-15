@@ -384,7 +384,7 @@ input = function(event)
 			end
 		end
 	end
-	if firstPress and (button == "Back" or (event.DeviceInput and
+	if firstPress and (button == "Back" or button == "Select" or (event.DeviceInput and
 		event.DeviceInput.button == "DeviceButton_escape")) then
 		if confirming then
 			confirming = false
