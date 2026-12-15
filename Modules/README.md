@@ -110,8 +110,11 @@ Both functions return an operation with `Cancel()`. Providers pass requests
 through `NETWORK` so the engine handles host permission. Browsing must not
 execute module code.
 
-The GitHub provider downloads each file by its listed blob SHA. Downloads
-are staged under `Save/ModuleBrowser/`; supporting files are copied before
-the entry point. Installed modules are not overwritten by the browser.
+The GitHub provider reads the branch reference and file tree through the API,
+then reads module metadata from `raw.githubusercontent.com`. Browsing does not
+download module assets or archives. Installation downloads only the selected
+module's files from the same commit through `raw.githubusercontent.com`.
+Files are staged under `Save/ModuleBrowser/`; supporting files are copied
+before the entry point. Installed modules are not overwritten.
 
 In the above example, we will simply SystemMessage a string once we load `ScreenSelectMusic` and `ScreenGameplay` respectively.

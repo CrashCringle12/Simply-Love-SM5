@@ -1,5 +1,6 @@
 local options = ... or {}
-local api = "https://api.github.com/repos/" .. (options.Repository or "CrashCringle12/Simply-Love-Modules")
+local repository = options.Repository or "CrashCringle12/Simply-Love-Modules"
+local api = "https://api.github.com/repos/" .. repository
 local branch = options.Branch or "main"
 local directory = options.Directory and options.Directory:gsub("/+$", "") .. "/" or ""
 local provider = {}
@@ -194,67 +195,90 @@ local function ReadUsage(source)
 	return { Managers=names, UsesNetwork=managers.NETWORK == true }
 end
 
+local function RawUrl(commit, path)
+	local encoded = (path:gsub("[^%w%-%._~/]", function(character)
+		return string.format("%%%02X", string.byte(character))
+	end))
+	return "https://raw.githubusercontent.com/" .. repository .. "/" .. commit .. "/" .. encoded
+end
+
 function provider.List(callback)
 	local operation = NewOperation()
-	operation:Request(api .. "/git/trees/" .. branch .. "?recursive=1", "application/vnd.github+json", nil,
-		function(response, error, detail)
-			if not response then callback(nil, error, detail); return end
-			local success, tree = pcall(JsonDecode, response.body)
-			if not success or type(tree) ~= "table" or type(tree.tree) ~= "table" or tree.truncated then
-				callback(nil, "InvalidCatalog")
-				return
-			end
-			local files = {}
-			for _, file in ipairs(tree.tree) do
-				if file.path:sub(1, #directory) == directory then
-					file.path = file.path:sub(#directory+1)
-					files[#files+1] = file
+	NETWORK:RegisterHost("api.github.com")
+	NETWORK:RegisterHost("raw.githubusercontent.com")
+	local function ReadTree(commit)
+		operation:Request(api .. "/git/trees/" .. commit .. "?recursive=1", "application/vnd.github+json", nil,
+			function(response, error, detail)
+				if not response then callback(nil, error, detail); return end
+				local success, tree = pcall(JsonDecode, response.body)
+				if not success or type(tree) ~= "table" or type(tree.tree) ~= "table" or tree.truncated then
+					callback(nil, "InvalidCatalog")
+					return
 				end
-			end
-			local modules = {}
-			local entries = {}
-			for _, file in ipairs(files) do
-				if file.type == "blob" and file.mode ~= "120000" and file.path:match("%.lua$") then
-					local folder, name = file.path:match("^([^/]+)/([^/]+)$")
-					if not file.path:find("/", 1, true) or
-						(folder and (name == "default.lua" or name == folder .. ".lua")) then
-						local id = folder or file.path
-						if not entries[id] or name == "default.lua" then
-							entries[id] = { Id=id, EntryPoint=file.path, Source=file.sha, Files={} }
+				local files = {}
+				for _, file in ipairs(tree.tree) do
+					if file.path:sub(1, #directory) == directory then
+						file.path = file.path:sub(#directory+1)
+						files[#files+1] = file
+					end
+				end
+				local modules = {}
+				local entries = {}
+				for _, file in ipairs(files) do
+					if file.type == "blob" and file.mode ~= "120000" and file.path:match("%.lua$") then
+						local folder, name = file.path:match("^([^/]+)/([^/]+)$")
+						if not file.path:find("/", 1, true) or
+							(folder and (name == "default.lua" or name == folder .. ".lua")) then
+							local id = folder or file.path
+							if not entries[id] or name == "default.lua" then
+								entries[id] = { Id=id, EntryPoint=file.path, Source=file.sha, Commit=commit, Files={} }
+							end
 						end
 					end
 				end
-			end
-			for _, module in pairs(entries) do modules[#modules+1] = module end
-			for _, module in ipairs(modules) do
-				for _, file in ipairs(files) do
-					if file.type == "blob" and file.mode ~= "120000" and
-						(file.path == module.EntryPoint or file.path:sub(1, #module.Id+1) == module.Id .. "/") then
-						module.Files[#module.Files+1] = { Path=file.path, Source=file.sha }
+				for _, module in pairs(entries) do modules[#modules+1] = module end
+				for _, module in ipairs(modules) do
+					for _, file in ipairs(files) do
+						if file.type == "blob" and file.mode ~= "120000" and
+							(file.path == module.EntryPoint or file.path:sub(1, #module.Id+1) == module.Id .. "/") then
+							module.Files[#module.Files+1] = { Path=file.path, Source=file.sha }
+						end
 					end
-				end
-				-- Install the entry point last so an incomplete download stays inactive.
-				table.sort(module.Files, function(a, b)
-					if a.Path == module.EntryPoint then return false end
-					if b.Path == module.EntryPoint then return true end
-					return a.Path < b.Path
-				end)
-			end
-			table.sort(modules, function(a, b) return a.Id:lower() < b.Id:lower() end)
-			local index = 1
-			local function ReadNext()
-				local module = modules[index]
-				if not module then callback(modules); return end
-				operation:Request(api .. "/git/blobs/" .. module.Source, "application/vnd.github.raw+json", nil,
-					function(source, error, detail)
-						if not source then callback(nil, error, detail); return end
-						module.Info = ReadModuleInfo(source.body)
-						module.Usage = ReadUsage(source.body)
-						index = index + 1
-						ReadNext()
+					-- Install the entry point last so an incomplete download stays inactive.
+					table.sort(module.Files, function(a, b)
+						if a.Path == module.EntryPoint then return false end
+						if b.Path == module.EntryPoint then return true end
+						return a.Path < b.Path
 					end)
+				end
+				table.sort(modules, function(a, b) return a.Id:lower() < b.Id:lower() end)
+				local index = 1
+				local function ReadNext()
+					local module = modules[index]
+					if not module then callback(modules); return end
+					operation:Request(RawUrl(commit, directory .. module.EntryPoint), "text/plain", nil,
+						function(source, error, detail)
+							if not source then callback(nil, error, detail); return end
+							module.Info = ReadModuleInfo(source.body)
+							module.Usage = ReadUsage(source.body)
+							index = index + 1
+							ReadNext()
+						end)
+				end
+				ReadNext()
+			end)
+	end
+	operation:Request(api .. "/git/ref/heads/" .. branch, "application/vnd.github+json", nil,
+		function(response, error, detail)
+			if not response then callback(nil, error, detail); return end
+			local success, reference = pcall(JsonDecode, response.body)
+			local object = success and type(reference) == "table" and reference.object
+			if type(object) ~= "table" or object.type ~= "commit" or
+				type(object.sha) ~= "string" or not object.sha:match("^[%da-f]+$") then
+				callback(nil, "InvalidCatalog")
+				return
 			end
-			ReadNext()
+			ReadTree(object.sha)
 		end)
 	return operation
 end
@@ -266,7 +290,7 @@ function provider.Download(module, onFile, callback)
 		local file = module.Files[index]
 		if not file then callback(true); return end
 		local filename = "module-browser-" .. file.Source
-		operation:Request(api .. "/git/blobs/" .. file.Source, "application/vnd.github.raw+json", filename,
+		operation:Request(RawUrl(module.Commit, directory .. file.Path), "application/octet-stream", filename,
 			function(response, error, detail)
 				if not response then callback(false, error, detail); return end
 				-- Download files only exist during the response callback.
