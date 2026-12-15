@@ -87,7 +87,7 @@ end
 
 local function Installed(module)
 	if module.PreviewOnly then return module.TestInstalled end
-	return FILEMAN:DoesFileExist(installDirectory .. module.EntryPoint)
+	return module.Installed or FILEMAN:DoesFileExist(installDirectory .. module.EntryPoint)
 end
 
 local function ApplyTestData(list)
@@ -301,7 +301,10 @@ local function ChangeInstallation()
 					FILEMAN:Copy(staged[module.EntryPoint], installDirectory .. module.EntryPoint)
 			end
 		end
-		if success then RegisterModuleHosts(module.Info) end
+		if success then
+			module.Installed = true
+			RegisterModuleHosts(module.Info)
+		end
 		busy = false
 		module.InstallError = not success and ErrorText(error or "WriteError", detail) or nil
 		status = success and Text("InstalledNotice") or module.InstallError
