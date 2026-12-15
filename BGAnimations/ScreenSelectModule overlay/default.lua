@@ -301,6 +301,7 @@ local function ChangeInstallation()
 					FILEMAN:Copy(staged[module.EntryPoint], installDirectory .. module.EntryPoint)
 			end
 		end
+		if success then RegisterModuleHosts(module.Info) end
 		busy = false
 		module.InstallError = not success and ErrorText(error or "WriteError", detail) or nil
 		status = success and Text("InstalledNotice") or module.InstallError

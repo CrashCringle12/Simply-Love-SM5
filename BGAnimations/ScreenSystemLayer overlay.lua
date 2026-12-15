@@ -211,6 +211,7 @@ local function LoadModules()
 			if status then
 				if type(ret) == "table" then
 					SL.ModuleInfo[file] = type(ret.ModuleInfo) == "table" and ret.ModuleInfo or {}
+					RegisterModuleHosts(SL.ModuleInfo[file])
 					for screenName, actor in pairs(ret) do
 						if screenName ~= "ModuleInfo" and type(actor) == "table" then
 							if modules[screenName] == nil then

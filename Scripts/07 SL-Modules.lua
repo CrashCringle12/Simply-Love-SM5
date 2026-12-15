@@ -19,6 +19,15 @@ function GetModuleEntries()
 	return entries
 end
 
+-- Declared hosts will appear in the list of hosts for an operator to review and approve.
+function RegisterModuleHosts(info)
+	if not NETWORK or type(NETWORK.RegisterHost) ~= "function" or
+		type(info) ~= "table" or type(info.RequiredHosts) ~= "table" then return end
+	for _, host in ipairs(info.RequiredHosts) do
+		if type(host) == "string" then NETWORK:RegisterHost(host) end
+	end
+end
+
 -- Compare release versions, including prereleases such as 1.4.0-BETA.
 local function ParseModuleVersion(version)
 	if type(version) ~= "string" then return end
