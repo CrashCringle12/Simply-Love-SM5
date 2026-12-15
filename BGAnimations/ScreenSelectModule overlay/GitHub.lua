@@ -1,4 +1,7 @@
-local api = "https://api.github.com/repos/CrashCringle12/Simply-Love-Modules"
+local options = ... or {}
+local api = "https://api.github.com/repos/" .. (options.Repository or "CrashCringle12/Simply-Love-Modules")
+local branch = options.Branch or "main"
+local directory = options.Directory and options.Directory:gsub("/+$", "") .. "/" or ""
 local provider = {}
 
 local function NewOperation()
@@ -193,7 +196,7 @@ end
 
 function provider.List(callback)
 	local operation = NewOperation()
-	operation:Request(api .. "/git/trees/main?recursive=1", "application/vnd.github+json", nil,
+	operation:Request(api .. "/git/trees/" .. branch .. "?recursive=1", "application/vnd.github+json", nil,
 		function(response, error, detail)
 			if not response then callback(nil, error, detail); return end
 			local success, tree = pcall(JsonDecode, response.body)
@@ -201,9 +204,16 @@ function provider.List(callback)
 				callback(nil, "InvalidCatalog")
 				return
 			end
+			local files = {}
+			for _, file in ipairs(tree.tree) do
+				if file.path:sub(1, #directory) == directory then
+					file.path = file.path:sub(#directory+1)
+					files[#files+1] = file
+				end
+			end
 			local modules = {}
 			local entries = {}
-			for _, file in ipairs(tree.tree) do
+			for _, file in ipairs(files) do
 				if file.type == "blob" and file.mode ~= "120000" and file.path:match("%.lua$") then
 					local folder, name = file.path:match("^([^/]+)/([^/]+)$")
 					if not file.path:find("/", 1, true) or
@@ -217,7 +227,7 @@ function provider.List(callback)
 			end
 			for _, module in pairs(entries) do modules[#modules+1] = module end
 			for _, module in ipairs(modules) do
-				for _, file in ipairs(tree.tree) do
+				for _, file in ipairs(files) do
 					if file.type == "blob" and file.mode ~= "120000" and
 						(file.path == module.EntryPoint or file.path:sub(1, #module.Id+1) == module.Id .. "/") then
 						module.Files[#module.Files+1] = { Path=file.path, Source=file.sha }

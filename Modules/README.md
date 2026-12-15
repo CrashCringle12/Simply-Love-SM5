@@ -91,6 +91,11 @@ The browser's `Provider.lua` selects the catalog implementation. The current
 moving the catalog to another host; the screen and installer are independent
 of GitHub.
 
+Modules can append providers through `ModuleProvidersMessageCommand`, using
+`params.Providers`. `GitHub.lua` accepts `Repository`, `Branch`, and `Directory`
+options. The browser combines their catalogs and uses each module's provider
+for downloads. Duplicate module IDs use the first provider's entry.
+
 Providers return a table with two functions:
 
 - `List(callback)`: calls `callback(modules, errorKey, detail)`. Each module

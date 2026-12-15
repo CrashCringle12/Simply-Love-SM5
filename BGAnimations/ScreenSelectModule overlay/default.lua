@@ -222,11 +222,11 @@ local function LoadCatalog()
 				end
 				if valid and hasEntryPoint then modules[#modules+1] = module end
 			end
-			status = ""
+			status = error and ErrorText(error, detail) or ""
 		end
 		ApplyTestData(modules)
 		selected = 1
-		if list and #modules == 0 then status = Text("Empty") end
+		if list and #modules == 0 and not error then status = Text("Empty") end
 		Refresh()
 	end
 	if testData.Enabled and testData.OnlyDummyModules then
