@@ -13,7 +13,12 @@ local testData = {
 				Author = "Example",
 				Version = "1.0.0",
 				Updated = "2026-12-15",
-				Incompatible = { Game="ITGmania", Modules={ "UnsupportedModuleShop.lua" } },
+				Requirements = { Modules={ "BPMChangeIndicator.lua", "UnsupportedModuleShop.lua" } },
+				Incompatible = {
+					Game="ITGmania",
+					Modules={ "UnsupportedModuleShop.lua", "BPMChangeIndicator.lua", "ITLRankingSort.lua",
+						"ScreenSwitcher.lua", "SRPGSuperPlaylists3000.lua" },
+				},
 				RequiredHosts = {
 					"first.example.com", "second.example.com", "third.example.com",
 					"fourth.example.com", "fifth.example.com", "sixth.example.com",
@@ -154,11 +159,44 @@ local function Refresh()
 		local network = #hosts > 0 or (usage and usage.UsesNetwork)
 		local hostText = #hosts > 0 and table.concat(hosts, "\n") or
 			(network and ("! " .. Text("HostsUndeclared")) or Text("NotDeclared"))
-		details:GetChild("Hosts"):GetChild("List"):playcommand("Set", { Id=module.Id, Text=hostText })
-		details:GetChild("Hosts"):diffuse(network and color("#F4BE63") or color("#999999"))
 		local installed = Installed(module)
 		local errors = GetModuleRequirementErrors(module.Info)
 		local conflicts = GetModuleRequirementErrors(module.Info, true)
+		local requiredModules, incompatibleWith = {}, {}
+		local requirements = module.Info and module.Info.Requirements
+		for _, id in ipairs(type(requirements) == "table" and type(requirements.Modules) == "table" and requirements.Modules or {}) do
+			if type(id) == "string" then requiredModules[#requiredModules+1] = id end
+		end
+		local incompatible = module.Info and module.Info.Incompatible
+		if type(incompatible) == "table" then
+			for _, id in ipairs(type(incompatible.Modules) == "table" and incompatible.Modules or {}) do
+				if type(id) == "string" then incompatibleWith[#incompatibleWith+1] = id end
+			end
+			if incompatible.Game or incompatible.MinGameVersion or incompatible.MaxGameVersion then
+				local game = type(incompatible.Game) == "string" and incompatible.Game or ProductFamily()
+				for _, bound in ipairs({ "MinGameVersion", "MaxGameVersion" }) do
+					if type(incompatible[bound]) == "string" then game = game .. "\n" .. Text(bound) .. ": " .. incompatible[bound] end
+				end
+				incompatibleWith[#incompatibleWith+1] = game
+			end
+		end
+		if #incompatibleWith == 0 and #conflicts > 0 then incompatibleWith = conflicts end
+		local columns = {
+			{ Name="Hosts", Visible=network == true, Text=hostText, Color=color("#F4BE63") },
+			{ Name="RequiredModules", Visible=#requiredModules > 0, Text=table.concat(requiredModules, "\n"), Color=color("#CCCCCC") },
+			{ Name="Incompatible", Visible=#incompatibleWith > 0, Text=table.concat(incompatibleWith, "\n"),
+				Color=#conflicts > 0 and color("#F05B65") or color("#AAAAAA") },
+		}
+		local count = 0
+		for _, column in ipairs(columns) do if column.Visible then count = count + 1 end end
+		local width = count > 0 and (rightWidth-12*(count-1))/count or rightWidth
+		local x = 0
+		for _, column in ipairs(columns) do
+			details:GetChild(column.Name):x(x):playcommand("Set", {
+				Id=module.Id, Text=column.Text, Width=width, Color=column.Color, Visible=column.Visible,
+			})
+			if column.Visible then x = x + width + 12 end
+		end
 		for _, conflict in ipairs(conflicts) do errors[#errors+1] = conflict end
 		details:GetChild("Install"):settext(busy and Text("Downloading") or
 			Text(#conflicts > 0 and "Incompatible" or (installed and "Installed" or
@@ -474,38 +512,57 @@ for _, field in ipairs(fields) do
 		end
 	}
 end
-details[#details+1] = Def.ActorFrame{
-	Name="Hosts",
-	InitCommand=function(self) self:y(194) end,
-	Def.BitmapText{
-		Name="Title", Font="Common Normal", Text=Text("RequiredHosts") .. ":",
-		InitCommand=function(self) self:align(0, 0):zoom(0.65):maxwidth(rightWidth/0.65) end,
-	},
-	-- Show four hosts before scrolling the rest of the list.
-	Def.Quad{
-		InitCommand=function(self) self:y(16):align(0, 1):zoomto(rightWidth, _screen.h):MaskSource() end,
-	},
-	Def.Quad{
-		InitCommand=function(self) self:y(16+hostListHeight):align(0, 0):zoomto(rightWidth, _screen.h):MaskSource() end,
-	},
-	Def.BitmapText{
-		Name="List", Font="Common Normal",
-		InitCommand=function(self) self:align(0, 0):y(16):zoom(0.65):_wrapwidthpixels(rightWidth):MaskDest() end,
+local function MetadataList(name, title)
+	return Def.ActorFrame{
+		Name=name,
+		InitCommand=function(self) self:y(194) end,
 		SetCommand=function(self, params)
-			if self.moduleId == params.Id and self:GetText() == params.Text then return end
-			self.moduleId = params.Id
-			self:stoptweening():y(16):settext(params.Text)
-			self.travel = math.max(0, self:GetZoomedHeight()-hostListHeight)
-			self:playcommand("Scroll")
+			self:visible(params.Visible):diffuse(params.Color)
+			if not params.Visible then
+				self:GetChild("List"):stoptweening()
+				self:GetChild("List").moduleId = nil
+				return
+			end
+			self:GetChild("Title"):maxwidth(params.Width/0.65)
+			self:GetChild("TopMask"):zoomto(params.Width, _screen.h)
+			self:GetChild("BottomMask"):zoomto(params.Width, _screen.h)
+			self:GetChild("List"):playcommand("Set", params)
 		end,
-		ScrollCommand=function(self)
-			if self.travel <= 0 then return end
-			self:sleep(1.5):linear(self.travel/12):y(16-self.travel)
-				:sleep(1.5):linear(self.travel/12):y(16):queuecommand("Scroll")
-		end,
-		OffCommand=function(self) self:stoptweening() end,
-	},
-}
+		Def.BitmapText{
+			Name="Title", Font="Common Normal", Text=Text(title) .. ":",
+			InitCommand=function(self) self:align(0, 0):zoom(0.65) end,
+		},
+		-- Show four lines before scrolling the rest of the list.
+		Def.Quad{
+			Name="TopMask",
+			InitCommand=function(self) self:y(16):align(0, 1):MaskSource() end,
+		},
+		Def.Quad{
+			Name="BottomMask",
+			InitCommand=function(self) self:y(16+hostListHeight):align(0, 0):MaskSource() end,
+		},
+		Def.BitmapText{
+			Name="List", Font="Common Normal",
+			InitCommand=function(self) self:align(0, 0):y(16):zoom(0.65):MaskDest() end,
+			SetCommand=function(self, params)
+				if self.moduleId == params.Id and self:GetText() == params.Text and self.width == params.Width then return end
+				self.moduleId, self.width = params.Id, params.Width
+				self:stoptweening():y(16):_wrapwidthpixels(params.Width):maxwidth(params.Width/0.65):settext(params.Text)
+				self.travel = math.max(0, self:GetZoomedHeight()-hostListHeight)
+				self:playcommand("Scroll")
+			end,
+			ScrollCommand=function(self)
+				if self.travel <= 0 then return end
+				self:sleep(1.5):linear(self.travel/12):y(16-self.travel)
+					:sleep(1.5):linear(self.travel/12):y(16):queuecommand("Scroll")
+			end,
+			OffCommand=function(self) self:stoptweening() end,
+		},
+	}
+end
+details[#details+1] = MetadataList("Hosts", "RequiredHosts")
+details[#details+1] = MetadataList("RequiredModules", "RequiredModules")
+details[#details+1] = MetadataList("Incompatible", "IncompatibleWith")
 af[#af+1] = details
 af[#af+1] = Def.BitmapText{
 	Name="Count", Font="Common Normal",
