@@ -1,31 +1,10 @@
 local provider = LoadActor("./Provider.lua")
 -- Temporary display data for testing the module browser.
 local testData = {
-	Enabled = true,
+	Enabled = false,
 	-- Set true to show only the dummy entries, without contacting GitHub.
 	OnlyDummyModules = false,
-	Modules = {
-		{
-			Id = "IncompatibleExample",
-			Info = {
-				Name = "Incompatible Module Example",
-				Description = "A preview entry that is always incompatible with ITGmania. It cannot be installed.",
-				Author = "Example",
-				Version = "1.0.0",
-				Updated = "2026-12-15",
-				Requirements = { Modules={ "BPMChangeIndicator.lua", "UnsupportedModuleShop.lua" } },
-				Incompatible = {
-					Game="ITGmania",
-					Modules={ "UnsupportedModuleShop.lua", "BPMChangeIndicator.lua", "ITLRankingSort.lua",
-						"ScreenSwitcher.lua", "SRPGSuperPlaylists3000.lua" },
-				},
-				RequiredHosts = {
-					"first.example.com", "second.example.com", "third.example.com",
-					"fourth.example.com", "fifth.example.com", "sixth.example.com",
-				},
-			},
-		},
-	},
+	Modules = {},
 	Overrides = {},
 }
 local modules = {}
