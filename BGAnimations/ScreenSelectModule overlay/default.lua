@@ -341,28 +341,6 @@ input = function(event)
 			button = "MenuDown"
 		end
 	end
-	if firstPress and not busy and event.DeviceInput and
-		event.DeviceInput.button == "DeviceButton_left mouse button" then
-		local x, y = INPUTFILTER:GetMouseX(), INPUTFILTER:GetMouseY()
-		if x >= rightX and x <= rightX+rightWidth and
-			y >= top+actionY-6 and y <= top+actionY+28 then
-			ChangeInstallation()
-			return true
-		end
-		for _, actors in ipairs(rows) do
-			if actors.frame:GetVisible() then
-				local rowX, rowY = actors.frame:GetX(), actors.frame:GetY()
-				if x >= rowX and x <= rowX+leftWidth and y >= rowY and y <= rowY+rowHeight-3 then
-					if selected ~= actors.index then confirming = false end
-					selected = actors.index
-					status = ""
-					if x >= rowX+leftWidth-28 then ChangeInstallation() else confirming = false end
-					Refresh()
-					return true
-				end
-			end
-		end
-	end
 	if firstPress and (button == "Back" or button == "Select" or (event.DeviceInput and
 		event.DeviceInput.button == "DeviceButton_escape")) then
 		if confirming then
