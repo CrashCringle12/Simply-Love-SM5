@@ -1,7 +1,7 @@
 local paneWidth = math.min(450, _screen.w-40)
 local paneHeight = 350
 local borderWidth = 2
-local screen = "ScreenNetworkPermission"
+local screen = Var("LoadingScreen") or "ScreenOperatorPin"
 local spacingX = THEME:GetMetric(screen, "KeySpacingX")
 local spacingY = THEME:GetMetric(screen, "KeySpacingY")
 
