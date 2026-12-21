@@ -102,17 +102,24 @@ folder. Newly installed modules load on the next theme reload or game restart.
 
 ## Catalog provider
 
-The browser's `Provider.lua` selects the catalog implementation. The current
-`GitHub.lua` reads Simply-Love/Simply-Love-Modules. Replace that provider when
+The browser's `Provider.lua` lists installed modules through `Local.lua` first,
+then reads the default online catalog through `GitHub.lua`. Replace the online provider when
 moving the catalog to another host; the screen and installer are independent
 of GitHub.
 
 Modules can append providers through `ModuleProvidersMessageCommand`, using
-`params.Providers`. `GitHub.lua` accepts `Repository`, `Branch`, and `Directory`
+`params.Providers`. `GitHub.lua` accepts `Name`, `Repository`, `Branch`, and `Directory`
 options. The browser combines their catalogs and uses each module's provider
-for downloads. Duplicate module IDs use the first provider's entry.
+for downloads. Installed modules appear once, using their local metadata.
+Module IDs match by filename or folder name, ignoring case.
 
-Providers return a table with two functions:
+The default catalog takes priority when providers list the same module.
+Other providers' entries are tinted amber and show their source. If multiple
+additional providers list the same ID without a default catalog entry, the
+browser shows a conflict and blocks installation until one provider is disabled.
+Matching a catalog entry does not verify the contents of an installed module.
+
+Providers return a table with an optional display `Name` and two functions:
 
 - `List(callback, force)`: calls `callback(modules, errorKey, detail, refreshAt)`. Each module
   contains `Id`, `EntryPoint` (relative to Modules), `Files` (tables with a

@@ -3,7 +3,7 @@ local repository = options.Repository or "CrashCringle12/Simply-Love-Modules"
 local api = "https://api.github.com/repos/" .. repository
 local branch = options.Branch or "main"
 local directory = options.Directory and options.Directory:gsub("/+$", "") .. "/" or ""
-local provider = {}
+local provider = { Name=options.Name or repository .. " (" .. branch .. ")" }
 
 local function NewOperation()
 	local operation = { cancelled=false }

@@ -96,15 +96,18 @@ local function Refresh()
 		actors.frame:visible(module ~= nil)
 		if module then
 			actors.index = index
-			actors.background:diffuse(index == selected and GetCurrentColor() or color("#20252B"))
+			actors.background:diffuse(index == selected and GetCurrentColor() or
+				color(module.ThirdParty and "#30281C" or "#20252B"))
 			actors.background:diffusealpha(index == selected and 0.3 or 1)
 			actors.marker:visible(index == selected)
 			local name = module.Info and module.Info.Name
 			actors.name:settext(name and name ~= "" and name or module.Id:gsub("%.lua$", ""))
+			actors.name:diffuse(module.ThirdParty and color("#F4BE63") or Color.White)
 			SetVersionText(actors.version, module, false)
 			local installed = Installed(module)
 			local conflicts = GetModuleRequirementErrors(module.Info, true)
-			local unavailable = module.InstallError or #GetModuleRequirementErrors(module.Info) > 0 or #conflicts > 0
+			local unavailable = module.InstallError or module.ProviderConflict or
+				#GetModuleRequirementErrors(module.Info) > 0 or #conflicts > 0
 			actors.action:visible(not installed or #conflicts > 0)
 			actors.action:diffuse(unavailable and color("#F05B65") or color("#5CD98A"))
 			if unavailable then
@@ -121,7 +124,11 @@ local function Refresh()
 	if module then
 		local details = frame:GetChild("Details")
 		details:GetChild("Name"):settext(Info(module, "Name"))
-		details:GetChild("Filename"):settext(module.EntryPoint or module.Id)
+		details:GetChild("Name"):diffuse(module.ThirdParty and color("#F4BE63") or Color.White)
+		local source = module.ProviderName or Text("Unknown")
+		if module.ThirdParty then source = source .. " (" .. Text("UnverifiedSource") .. ")" end
+		details:GetChild("Filename"):settext((module.EntryPoint or module.Id) ..
+			" · " .. Text("Provider") .. ": " .. source)
 		details:GetChild("Author"):settext(Text("Author") .. ": " .. Info(module, "Author"))
 		SetVersionText(details:GetChild("Version"), module, true)
 		details:GetChild("Description"):settext(Info(module, "Description"))
@@ -177,12 +184,18 @@ local function Refresh()
 			if column.Visible then x = x + width + 12 end
 		end
 		for _, conflict in ipairs(conflicts) do errors[#errors+1] = conflict end
-		details:GetChild("Install"):settext(busy and Text("Downloading") or
+		if module.ProviderConflict then errors[#errors+1] = Text("ProviderConflict") end
+		local explanation = table.concat(errors, "; ")
+		if module.Catalogs and #module.Catalogs > 1 then
+			explanation = explanation .. (explanation ~= "" and "; " or "") ..
+				Text("DuplicateProviders") .. ": " .. table.concat(module.Catalogs, ", ")
+		end
+		details:GetChild("Install"):settext(busy and not installed and Text("Downloading") or
 			Text(#conflicts > 0 and "Incompatible" or (installed and "Installed" or
 			(#errors > 0 and "RequirementsNotMet" or (confirming and "ConfirmInstall" or "Install")))))
 		details:GetChild("Install"):diffuse(#conflicts > 0 and color("#F05B65") or GetCurrentColor())
 		if status == "" then
-			frame:GetChild("Status"):settext(#errors > 0 and table.concat(errors, "; ") or (module.InstallError or ""))
+			frame:GetChild("Status"):settext(explanation ~= "" and explanation or (module.InstallError or ""))
 		end
 	end
 	frame:GetChild("Count"):settext(#modules > 0 and (selected .. " / " .. #modules) or "")
@@ -194,10 +207,10 @@ local function LoadCatalog(force)
 	busy = true
 	status = Text("Loading")
 	Refresh()
-	local function ReceiveCatalog(list, error, detail, expires)
+	local function ReceiveCatalog(list, error, detail, expires, loading)
 		if not active then return end
-		operation = nil
-		busy = false
+		if not loading then operation = nil end
+		busy = loading == true
 		refreshAt = expires or GetTimeSinceStart()+3600
 		if not list then
 			modules = {}
@@ -220,7 +233,7 @@ local function LoadCatalog(force)
 				end
 				if valid and hasEntryPoint then modules[#modules+1] = module end
 			end
-			status = error and ErrorText(error, detail) or ""
+			status = loading and Text("Loading") or (error and ErrorText(error, detail) or "")
 		end
 		ApplyTestData(modules)
 		selected = 1
@@ -244,6 +257,7 @@ local function ChangeInstallation()
 	if installed then return end
 	local errors = GetModuleRequirementErrors(module.Info)
 	for _, conflict in ipairs(GetModuleRequirementErrors(module.Info, true)) do errors[#errors+1] = conflict end
+	if module.ProviderConflict then errors[#errors+1] = Text("ProviderConflict") end
 	if #errors > 0 then
 		confirming = false
 		status = table.concat(errors, "; ")
