@@ -91,9 +91,11 @@ Incompatible = {
 are shown with an exclamation mark. Installing or loading a module also adds
 these hosts to Network Permissions.
 Registration does not grant permission; approve hosts in the operator menu.
-The browser also lists engine managers referenced directly in the entry
-file, excluding comments and strings. This scan does not follow aliases
-through helper files or resolve generated hostnames. A reference to
+The browser also lists directly referenced engine managers, excluding comments
+and strings. Local folder modules are scanned across all Lua files, including
+subfolders. Online listings scan the entry point; installation scans the
+remaining Lua files from the existing downloads.
+The scan does not resolve aliases or generated hostnames. A reference to
 `NETWORK` without declared hosts is marked as missing host information.
 
 Modules may be a single Lua file or a folder containing `default.lua` or a
@@ -124,7 +126,8 @@ Providers return a table with an optional display `Name` and two functions:
 - `List(callback, force)`: calls `callback(modules, errorKey, detail, refreshAt)`. Each module
   contains `Id`, `EntryPoint` (relative to Modules), `Files` (tables with a
   relative `Path`), and `Info` (the metadata above). Optional `Usage` contains
-  `Managers` (a list of names) and `UsesNetwork` (a boolean) from a source scan.
+  `Managers` (a list of names), `UsesNetwork` (a boolean), and `Complete`
+  (whether all Lua files were scanned) from a source scan.
 - `Download(module, onFile, callback)`: downloads the selected module, calls
   `onFile(path, temporaryFile, index, total)` for each file, then calls
   `callback(success, errorKey, detail)`. Stop if `onFile` returns false.
