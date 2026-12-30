@@ -716,14 +716,27 @@ local Overrides = {
 		Values = { "MeasureCounterLeft", "MeasureCounterUp", "HideLookahead" },
 	},
 	-------------------------------------------------------------------------
+	TimeSignatureNoteColoring = {
+		Values = { "Off", "On" },
+		LoadSelections = function(self, list, pn)
+			local mods, playeroptions = GetModsAndPlayerOptions(pn)
+			list[playeroptions:TimeSignatureNoteColoring() and 2 or 1] = true
+			return list
+		end,
+		SaveSelections = function(self, list, pn)
+			local mods, playeroptions = GetModsAndPlayerOptions(pn)
+			playeroptions:TimeSignatureNoteColoring(list[2] == true)
+		end,
+	},
+	-------------------------------------------------------------------------
 	MeasureLines = {
-        -- Preserve profile values while displaying meter-relative names.
-        Choices = function() return {
-            THEME:GetString("OptionNames", "Off"),
-            THEME:GetString("OptionNames", "Measure"),
-            THEME:GetString("OptionNames", "Meter Beat"),
-            THEME:GetString("OptionNames", "Half Meter Beat")
-        } end,
+		-- Keep existing profile values for time signature-relative choices.
+		Choices = function() return {
+			THEME:GetString("SLPlayerOptions", "Off"),
+			THEME:GetString("SLPlayerOptions", "Measure"),
+			THEME:GetString("SLPlayerOptions", "Beat"),
+			THEME:GetString("SLPlayerOptions", "Half Beat")
+		} end,
 		Values = { "Off", "Measure", "Quarter", "Eighth" },
 	},
 	-------------------------------------------------------------------------
